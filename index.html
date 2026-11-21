@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinh Phục Cơ Sở Vật Chất & Cơ Chế Di Truyền Cấp Độ Phân Tử (40 Câu)</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts tiếng Việt sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        lab: {
+                            950: '#04091a',
+                            900: '#0a122e',
+                            800: '#131f4a',
+                            700: '#1d2d6b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(circle at 15% 20%, #131f4a 0%, #091026 48%, #040817 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng lưới phòng thí nghiệm công nghệ cao */
+        .lab-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Hiệu ứng trôi nổi cho các mô hình DNA, RNA, Ribosome nền */
+        @keyframes floatMolecule {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(6deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.25; filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.4)); }
+            50% { opacity: 0.48; filter: drop-shadow(0 0 18px rgba(99, 102, 241, 0.6)); }
+        }
+
+        @keyframes slideRibosome {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(28px); }
+        }
+
+        .molecule-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatMolecule 10s infinite ease-in-out, pulseGlow 6s infinite ease-in-out;
+        }
+
+        .ribosome-move {
+            animation: slideRibosome 7s infinite ease-in-out;
+        }
+
+        /* Thẻ kính mờ phòng thí nghiệm (Glassmorphism) */
+        .glass-panel {
+            background: rgba(15, 23, 54, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Nút bấm 3D phát sáng */
+        .btn-cyber {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 #065f46, 0 10px 25px rgba(16, 185, 129, 0.35);
+        }
+        .btn-cyber:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #065f46, 0 14px 30px rgba(16, 185, 129, 0.5);
+        }
+        .btn-cyber:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #065f46;
+        }
+
+        /* Nút đáp án 3D */
+        .btn-choice {
+            transition: all 0.18s ease;
+            box-shadow: 0 4px 0 rgba(30, 41, 82, 0.9);
+        }
+        .btn-choice:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(79, 70, 229, 0.8), 0 8px 20px rgba(99, 102, 241, 0.2);
+        }
+        .btn-choice:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(30, 41, 82, 0.9);
+        }
+
+        /* Hiệu ứng rung khi sai */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shakeError 0.45s ease-in-out;
+        }
+
+        /* Hiệu ứng nảy khi đúng */
+        @keyframes popCorrect {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popCorrect 0.38s ease-out;
+        }
+
+        /* Hiệu ứng sóng giọng nói */
+        @keyframes voicePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.16); }
+        }
+        .speaking-active {
+            animation: voicePulse 0.75s infinite ease-in-out;
+        }
+
+        /* Canvas pháo giấy phân tử */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Thanh cuộn tối màu hiện đại */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #091026;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #312e81;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="lab-grid-bg flex flex-col justify-between relative selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Canvas pháo giấy / hạt phân tử -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ================= CÁC MÔ HÌNH PHÂN TỬ TRANG TRÍ NỀN (SVG) ================= -->
+    <!-- 1. Chuỗi xoắn kép DNA bên trái -->
+    <div class="molecule-float top-14 left-4 w-24 h-64 text-emerald-400 hidden sm:block" style="animation-delay: 0s;">
+        <svg viewBox="0 0 100 260" fill="none" stroke="currentColor" stroke-width="3.5">
+            <path d="M25,10 C75,45 75,85 25,120 C-25,155 -25,195 25,230" stroke="#34d399"/>
+            <path d="M75,10 C25,45 25,85 75,120 C125,155 125,195 75,230" stroke="#818cf8"/>
+            <line x1="35" y1="28" x2="65" y2="28" stroke="#fbbf24" stroke-dasharray="4 3"/>
+            <line x1="48" y1="52" x2="52" y2="52" stroke="#38bdf8"/>
+            <line x1="35" y1="78" x2="65" y2="78" stroke="#fbbf24" stroke-dasharray="4 3"/>
+            <line x1="20" y1="142" x2="80" y2="142" stroke="#34d399"/>
+            <line x1="15" y1="172" x2="85" y2="172" stroke="#818cf8"/>
+            <line x1="25" y1="202" x2="75" y2="202" stroke="#fbbf24"/>
+            <circle cx="25" cy="10" r="4" fill="#34d399"/>
+            <circle cx="75" cy="10" r="4" fill="#818cf8"/>
+            <circle cx="25" cy="120" r="4" fill="#34d399"/>
+            <circle cx="75" cy="120" r="4" fill="#818cf8"/>
+        </svg>
+    </div>
+
+    <!-- 2. Phân tử mRNA & Ribosome đang trượt bên phải -->
+    <div class="molecule-float bottom-16 right-4 w-56 h-32 text-indigo-400 hidden md:block" style="animation-delay: 2.5s;">
+        <svg viewBox="0 0 220 120" fill="none">
+            <!-- Sợi mRNA -->
+            <path d="M10,75 Q60,65 110,75 T210,75" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <!-- Các vạch codon trên mRNA -->
+            <line x1="35" y1="72" x2="35" y2="62" stroke="#fbbf24" stroke-width="2.5"/>
+            <line x1="50" y1="70" x2="50" y2="60" stroke="#34d399" stroke-width="2.5"/>
+            <line x1="65" y1="70" x2="65" y2="60" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="135" y1="76" x2="135" y2="66" stroke="#fbbf24" stroke-width="2.5"/>
+            <line x1="150" y1="77" x2="150" y2="67" stroke="#f472b6" stroke-width="2.5"/>
+            <!-- Phức hợp Ribosome tiểu phần lớn & nhỏ trượt trên mRNA -->
+            <g class="ribosome-move">
+                <ellipse cx="105" cy="56" rx="34" ry="22" fill="rgba(99, 102, 241, 0.35)" stroke="#818cf8" stroke-width="2.5"/>
+                <ellipse cx="105" cy="84" rx="26" ry="12" fill="rgba(16, 185, 129, 0.35)" stroke="#34d399" stroke-width="2.5"/>
+                <!-- Chuỗi polypeptide đang mọc ra -->
+                <circle cx="105" cy="28" r="5" fill="#fbbf24"/>
+                <circle cx="114" cy="19" r="5" fill="#34d399"/>
+                <circle cx="125" cy="14" r="5" fill="#f472b6"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ================= HEADER THANH CÔNG CỤ PHÒNG LAB ================= -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 glass-panel px-3.5 py-2 rounded-2xl">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-indigo-600 flex items-center justify-center text-xl shadow-md">
+                🧬
+            </div>
+            <div>
+                <h1 class="font-extrabold text-emerald-300 text-xs sm:text-sm tracking-wide uppercase">
+                    Molecular Genetics Lab
+                </h1>
+                <p class="text-[11px] text-slate-300 hidden sm:block">
+                    Cơ sở vật chất & Cơ chế di truyền cấp độ phân tử
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Bật/Tắt Giọng nói tiếng Việt -->
+            <button id="btn-toggle-voice" onclick="toggleVoice()"
+                class="glass-panel hover:border-emerald-400/60 text-emerald-300 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+                <span id="voice-icon" class="text-base">🗣️</span>
+                <span id="voice-text" class="hidden md:inline">Giọng nói: Bật</span>
+            </button>
+
+            <!-- Bật/Tắt Âm thanh hiệu ứng -->
+            <button id="btn-toggle-sound" onclick="toggleSound()"
+                class="glass-panel hover:border-indigo-400/60 text-indigo-200 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+                <span id="sound-icon" class="text-base">🔊</span>
+                <span id="sound-text" class="hidden md:inline">Âm thanh: Bật</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= KHU VỰC NỘI DUNG CHÍNH ================= -->
+    <main class="relative z-10 flex-grow flex items-center justify-center w-full max-w-5xl mx-auto px-4 py-4">
+
+        <!-- ================================================================
+             MÀN HÌNH 1: CHÀO MỪNG & CẤU HÌNH PHÒNG THÍ NGHIỆM
+             ================================================================ -->
+        <section id="screen-start" class="w-full max-w-4xl glass-panel rounded-3xl p-6 sm:p-9">
+            <div class="text-center mb-7">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                    <span>🔬</span>
+                    <span>Sinh Học Phân Tử Phổ Thông • 40 Câu Hỏi Chuẩn</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight mb-3">
+                    CHINH PHỤC CƠ SỞ VẬT CHẤT & <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">
+                        CƠ CHẾ DI TRUYỀN CẤP ĐỘ PHÂN TỬ
+                    </span>
+                </h2>
+
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    Khám phá thế giới <strong>Gene, Mã di truyền, Tái bản DNA, Phiên mã, Dịch mã, Đột biến & Công nghệ Gene</strong> qua hệ thống 40 câu hỏi lý thuyết và bài tập tính toán có hướng dẫn giải từng bước.
+                </p>
+            </div>
+
+            <!-- Khu vực cấu hình chế độ chơi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-7">
+                <!-- Cột trái: Thông tin thí sinh & Số lượng câu -->
+                <div class="lg:col-span-5 bg-slate-900/70 border border-indigo-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <label for="player-name" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1.5">
+                            Tên nhà nghiên cứu:
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-lg">🧑‍🔬</span>
+                            <input type="text" id="player-name" maxlength="28" placeholder="Nhập tên của bạn..."
+                                class="w-full pl-11 pr-4 py-2.5 bg-slate-950/90 border border-indigo-400/40 rounded-xl text-white font-bold placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
+                            Số lượng câu hỏi (Khi chọn Tất cả chuyên đề):
+                        </label>
+                        <div class="grid grid-cols-3 gap-2" id="count-selector">
+                            <button type="button" data-count="40" onclick="selectQuestionLimit(40)"
+                                class="count-btn py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer transition">
+                                Trọn bộ 40
+                            </button>
+                            <button type="button" data-count="20" onclick="selectQuestionLimit(20)"
+                                class="count-btn py-2 rounded-xl font-extrabold text-xs sm:text-sm border border-slate-700 bg-slate-950/60 text-slate-300 hover:border-indigo-400 cursor-pointer transition">
+                                Bộ 20 câu
+                            </button>
+                            <button type="button" data-count="10" onclick="selectQuestionLimit(10)"
+                                class="count-btn py-2 rounded-xl font-extrabold text-xs sm:text-sm border border-slate-700 bg-slate-950/60 text-slate-300 hover:border-indigo-400 cursor-pointer transition">
+                                Nhanh 10 câu
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tùy chọn xáo trộn -->
+                    <div class="space-y-2 pt-1 border-t border-slate-800">
+                        <label class="flex items-center gap-2.5 cursor-pointer select-none text-xs sm:text-sm font-semibold text-slate-200 hover:text-emerald-300">
+                            <input type="checkbox" id="opt-shuffle-q" checked class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
+                            <span>🔀 Xáo trộn ngẫu nhiên thứ tự câu hỏi</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 cursor-pointer select-none text-xs sm:text-sm font-semibold text-slate-200 hover:text-emerald-300">
+                            <input type="checkbox" id="opt-shuffle-ans" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
+                            <span>🎲 Xáo trộn thứ tự các đáp án A, B, C, D</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Chọn chế độ toàn bộ hoặc luyện tập từng chuyên đề -->
+                <div class="lg:col-span-7 bg-slate-900/70 border border-indigo-500/30 rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">
+                            📚 Chọn Chế Độ Chơi / Chuyên Đề Luyện Tập:
+                        </span>
+                        <span id="selected-mode-count" class="text-xs font-bold text-amber-300 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+                            40 câu hỏi
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="topic-selector-grid">
+                        <!-- Nút Toàn bộ 6 chuyên đề -->
+                        <button type="button" data-topic="ALL" onclick="selectTopic('ALL')"
+                            class="topic-btn sm:col-span-2 text-left p-3 rounded-xl border-2 border-emerald-400 bg-gradient-to-r from-emerald-500/20 to-indigo-500/20 flex items-center justify-between cursor-pointer transition">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xl">🏆</span>
+                                <div>
+                                    <div class="font-extrabold text-sm text-white">Toàn Bộ 6 Chuyên Đề (Tổng Hợp)</div>
+                                    <div class="text-[11px] text-emerald-300">Bao quát toàn bộ lý thuyết & bài tập tính toán</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-bold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-lg">40 câu</span>
+                        </button>
+
+                        <!-- 6 Chuyên đề riêng lẻ -->
+                        <button type="button" data-topic="1" onclick="selectTopic('1')"
+                            class="topic-btn text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60 hover:border-indigo-400 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <div class="font-bold text-xs text-slate-100">CĐ 1: Khái niệm & Cấu trúc Gene</div>
+                                <div class="text-[10px] text-slate-400">3 vùng gene, phân mảnh vs không phân mảnh</div>
+                            </div>
+                            <span class="font-mono text-[11px] font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded">5 câu</span>
+                        </button>
+
+                        <button type="button" data-topic="2" onclick="selectTopic('2')"
+                            class="topic-btn text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60 hover:border-indigo-400 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <div class="font-bold text-xs text-slate-100">CĐ 2: Mã di truyền & Tái bản DNA</div>
+                                <div class="text-[10px] text-slate-400">Đặc điểm mã, enzyme tái bản, Okazaki</div>
+                            </div>
+                            <span class="font-mono text-[11px] font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded">8 câu</span>
+                        </button>
+
+                        <button type="button" data-topic="3" onclick="selectTopic('3')"
+                            class="topic-btn text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60 hover:border-indigo-400 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <div class="font-bold text-xs text-slate-100">CĐ 3: Phiên mã, Dịch mã & Operon Lac</div>
+                                <div class="text-[10px] text-slate-400">mRNA, tRNA, Ribosome & điều hòa gene</div>
+                            </div>
+                            <span class="font-mono text-[11px] font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded">7 câu</span>
+                        </button>
+
+                        <button type="button" data-topic="4" onclick="selectTopic('4')"
+                            class="topic-btn text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60 hover:border-indigo-400 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <div class="font-bold text-xs text-slate-100">CĐ 4: Đột biến & Công nghệ Gene</div>
+                                <div class="text-[10px] text-slate-400">Đột biến điểm, 5-BU, DNA tái tổ hợp</div>
+                            </div>
+                            <span class="font-mono text-[11px] font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded">6 câu</span>
+                        </button>
+
+                        <button type="button" data-topic="5" onclick="selectTopic('5')"
+                            class="topic-btn text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60 hover:border-amber-400 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <div class="font-bold text-xs text-amber-300">CĐ 5: Bài tập Gene & Tái bản DNA</div>
+                                <div class="text-[10px] text-slate-400">Tính N, L, M, C, H, A-T-G-C & N_mt</div>
+                            </div>
+                            <span class="font-mono text-[11px] font-bold text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded">8 câu</span>
+                        </button>
+
+                        <button type="button" data-topic="6" onclick="selectTopic('6')"
+                            class="topic-btn text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60 hover:border-amber-400 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <div class="font-bold text-xs text-amber-300">CĐ 6: Bài tập Phiên mã & Dịch mã</div>
+                                <div class="text-[10px] text-slate-400">Tính rN, rA-rU-rG-rC, số codon & axit amin</div>
+                            </div>
+                            <span class="font-mono text-[11px] font-bold text-amber-300 bg-amber-950/70 px-2 py-0.5 rounded">6 câu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="startGame()"
+                    class="btn-cyber w-full sm:w-auto px-12 py-4 bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-400 text-slate-950 font-black text-base sm:text-lg rounded-2xl cursor-pointer inline-flex items-center justify-center gap-3">
+                    <span>KHỞI ĐỘNG THÍ NGHIỆM</span>
+                    <span class="text-xl">🚀</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             MÀN HÌNH 2: GIAO DIỆN LÀM BÀI TRẮC NGHIỆM
+             ================================================================ -->
+        <section id="screen-quiz" class="hidden w-full max-w-4xl">
+            <!-- Thanh trạng thái trên cùng -->
+            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-indigo-600 text-white font-mono font-bold text-xs sm:text-sm px-3 py-1 rounded-xl shadow">
+                            Câu <span id="q-current">1</span>/<span id="q-total">40</span>
+                        </span>
+                        <span id="q-topic-badge" class="bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 font-bold text-xs px-3 py-1 rounded-xl">
+                            Chuyên đề 1
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-2.5">
+                        <!-- Huy hiệu Combo -->
+                        <div id="combo-pill" class="hidden items-center gap-1 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-xs sm:text-sm px-3 py-1 rounded-xl shadow">
+                            <span>🔥 Combo x<span id="combo-val">0</span></span>
+                        </div>
+
+                        <!-- Điểm số -->
+                        <div class="bg-slate-900/90 border border-amber-400/40 text-amber-300 font-mono font-bold text-xs sm:text-sm px-3 py-1 rounded-xl flex items-center gap-1.5">
+                            <span>⭐</span>
+                            <span id="score-val">0</span>
+                        </div>
+
+                        <!-- Đồng hồ đếm thời gian -->
+                        <div class="bg-slate-900/90 border border-indigo-400/40 text-indigo-200 font-mono font-bold text-xs sm:text-sm px-3 py-1 rounded-xl flex items-center gap-1">
+                            <span>⏱️</span>
+                            <span id="timer-val">00:00</span>
+                        </div>
+
+                        <!-- Nút kết thúc sớm -->
+                        <button type="button" onclick="confirmFinishEarly()" title="Kết thúc sớm và xem kết quả"
+                            class="bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-400/40 font-bold text-xs px-2.5 py-1 rounded-xl transition cursor-pointer">
+                            Nộp bài
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hộp xác nhận nộp bài sớm (thay thế confirm() mặc định) -->
+                <div id="early-finish-bar" class="hidden mb-3 p-3 rounded-xl bg-rose-950/80 border border-rose-400/50 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="text-rose-200 font-semibold">Bạn muốn kết thúc bài làm ngay bây giờ và xem bảng tổng kết?</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="finishGame()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold cursor-pointer">
+                            Đồng ý nộp bài
+                        </button>
+                        <button type="button" onclick="cancelFinishEarly()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">
+                            Tiếp tục làm
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ phát sáng -->
+                <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-indigo-500/30">
+                    <div id="progress-fill" class="h-full bg-gradient-to-r from-indigo-500 via-emerald-400 to-amber-300 rounded-full transition-all duration-500 shadow-[0_0_12px_rgba(52,211,153,0.7)]" style="width: 2.5%;"></div>
+                </div>
+            </div>
+
+            <!-- Thẻ câu hỏi chính -->
+            <div id="quiz-card" class="glass-panel rounded-3xl p-5 sm:p-8 transition-all">
+                <!-- Nội dung đề bài -->
+                <div class="mb-6">
+                    <h3 id="question-content" class="text-base sm:text-xl font-extrabold text-white leading-relaxed">
+                        Đang tải dữ liệu phân tử...
+                    </h3>
+                </div>
+
+                <!-- 4 Lựa chọn A, B, C, D -->
+                <div id="choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-2">
+                    <!-- Sinh tự động bằng JS -->
+                </div>
+
+                <!-- Khung phản hồi cảm xúc + Giọng nói + Hướng dẫn giải chi tiết -->
+                <div id="feedback-section" class="hidden mt-6 pt-5 border-t border-indigo-400/25">
+                    <!-- Banner cổ vũ / động viên -->
+                    <div id="feedback-banner" class="rounded-2xl p-4 mb-4 flex items-center justify-between gap-3 border">
+                        <div class="flex items-start sm:items-center gap-3.5">
+                            <div id="feedback-emoji" class="text-3xl sm:text-4xl flex-shrink-0">🎉</div>
+                            <div>
+                                <div id="feedback-heading" class="font-black text-base sm:text-lg"></div>
+                                <p id="feedback-subtext" class="text-xs sm:text-sm font-medium opacity-90"></p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="replayVoice()" title="Nghe lại giọng nói cổ vũ"
+                            class="flex-shrink-0 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition cursor-pointer">
+                            🔊
+                        </button>
+                    </div>
+
+                    <!-- Hộp Hướng dẫn giải chi tiết -->
+                    <div class="bg-slate-950/85 border border-emerald-400/35 rounded-2xl p-4 sm:p-5 mb-5">
+                        <div class="flex items-center gap-2 text-emerald-300 font-black text-sm sm:text-base mb-2.5">
+                            <span class="text-lg">💡</span>
+                            <span>HƯỚNG DẪN GIẢI CHI TIẾT:</span>
+                        </div>
+                        <div id="solution-content" class="text-slate-200 text-sm sm:text-base leading-relaxed space-y-2">
+                            <!-- Lời giải chi tiết -->
+                        </div>
+                    </div>
+
+                    <!-- Nút chuyển câu tiếp theo -->
+                    <div class="flex justify-end">
+                        <button id="btn-next-question" onclick="nextQuestion()"
+                            class="btn-cyber w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-base rounded-2xl cursor-pointer inline-flex items-center justify-center gap-2">
+                            <span id="btn-next-label">Câu tiếp theo</span>
+                            <span>➔</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             MÀN HÌNH 3: TỔNG KẾT & PHÂN TÍCH CHUYÊN ĐỀ
+             ================================================================ -->
+        <section id="screen-result" class="hidden w-full max-w-4xl glass-panel rounded-3xl p-6 sm:p-9">
+            <div class="text-center mb-7">
+                <div id="result-badge-icon" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-indigo-600 via-emerald-500 to-amber-400 p-1 shadow-xl mb-3">
+                    <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center text-5xl">
+                        🏆
+                    </div>
+                </div>
+
+                <span class="inline-block bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full mb-2">
+                    Danh Hiệu Phòng Thí Nghiệm
+                </span>
+
+                <h2 id="result-rank-title" class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-white to-amber-300 mb-1">
+                    Giáo Sư Di Truyền Phân Tử
+                </h2>
+
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Nhà nghiên cứu <strong id="result-player" class="text-emerald-300">Bạn</strong> đã hoàn thành phiên thí nghiệm!
+                </p>
+            </div>
+
+            <!-- 4 Thẻ thống kê tổng quan -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-slate-900/80 border border-emerald-400/35 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">Số câu đúng</div>
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">
+                        <span id="stat-correct">0</span>/<span id="stat-total">40</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900/80 border border-indigo-400/35 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">Độ chính xác</div>
+                    <div id="stat-accuracy" class="text-2xl sm:text-3xl font-black text-indigo-300 font-mono">
+                        0%
+                    </div>
+                </div>
+                <div class="bg-slate-900/80 border border-amber-400/35 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">Tổng điểm / Combo</div>
+                    <div class="text-xl sm:text-2xl font-black text-amber-300 font-mono">
+                        <span id="stat-score">0</span> <span class="text-sm text-orange-400">(🔥<span id="stat-combo">0</span>)</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900/80 border border-sky-400/35 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">Thời gian</div>
+                    <div id="stat-time" class="text-2xl sm:text-3xl font-black text-sky-300 font-mono">
+                        00:00
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phân tích điểm mạnh / yếu theo từng chuyên đề -->
+            <div class="bg-slate-900/75 border border-indigo-500/30 rounded-2xl p-4 sm:p-5 mb-6">
+                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-300 mb-3 flex items-center gap-2">
+                    <span>📊</span>
+                    <span>Phân Tích Mức Độ Nắm Vững Theo Chuyên Đề:</span>
+                </h3>
+                <div id="topic-analytics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Thanh tiến độ từng chuyên đề sinh bằng JS -->
+                </div>
+            </div>
+
+            <!-- Bảng lưới 40 ô câu hỏi để xem lại chi tiết -->
+            <div class="bg-slate-900/75 border border-indigo-500/30 rounded-2xl p-4 sm:p-5 mb-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">
+                        📋 Bảng Tra Cứu Chi Tiết (Nhấn vào số câu để xem lại lời giải):
+                    </span>
+                    <div class="flex items-center gap-3 text-[11px] font-bold">
+                        <span class="flex items-center gap-1 text-emerald-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Đúng</span>
+                        <span class="flex items-center gap-1 text-rose-300"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Sai</span>
+                        <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700 inline-block"></span> Chưa làm</span>
+                    </div>
+                </div>
+
+                <div id="review-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                    <!-- Các ô số 1..40 -->
+                </div>
+
+                <!-- Khung hiển thị câu được chọn xem lại -->
+                <div id="review-detail-panel" class="hidden mt-4 p-4 rounded-2xl bg-slate-950/95 border border-emerald-400/40 text-xs sm:text-sm space-y-2">
+                    <!-- Nội dung chi tiết câu xem lại -->
+                </div>
+            </div>
+
+            <!-- Nút hành động cuối game -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="restartCurrentMode()"
+                    class="btn-cyber flex-1 px-7 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-base rounded-2xl cursor-pointer inline-flex items-center justify-center gap-2">
+                    <span>🔄</span>
+                    <span>Làm Lại Bộ Đề Này</span>
+                </button>
+                <button onclick="returnToMenu()"
+                    class="px-7 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base rounded-2xl border border-indigo-400/40 transition cursor-pointer inline-flex items-center justify-center gap-2">
+                    <span>🧪</span>
+                    <span>Chọn Chuyên Đề Khác</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-3 px-4 text-xs text-slate-400 font-medium">
+        Phòng Thí Nghiệm Sinh Học Phân Tử • Học Sinh Học 12 Trực Quan & Sinh Động
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. NGÂN HÀNG 40 CÂU HỎI CHUẨN CHƯƠNG TRÌNH SINH HỌC PHỔ THÔNG (6 CHUYÊN ĐỀ)
+        // =========================================================================
+        const TOPIC_META = {
+            "1": { short: "CĐ 1: Cấu trúc Gene", full: "Chuyên đề 1: Khái niệm, cấu trúc và phân loại Gene" },
+            "2": { short: "CĐ 2: Mã di truyền & Tái bản", full: "Chuyên đề 2: Mã di truyền và Quá trình Tái bản DNA" },
+            "3": { short: "CĐ 3: Phiên mã, Dịch mã & Operon", full: "Chuyên đề 3: Phiên mã, Dịch mã và Điều hòa hoạt động gene" },
+            "4": { short: "CĐ 4: Đột biến & Công nghệ Gene", full: "Chuyên đề 4: Đột biến Gene và Công nghệ Gene" },
+            "5": { short: "CĐ 5: Bài tập Gene & Tái bản", full: "Chuyên đề 5: Bài tập cơ bản về Cấu trúc Gene & Tái bản DNA" },
+            "6": { short: "CĐ 6: Bài tập Phiên mã & Dịch mã", full: "Chuyên đề 6: Bài tập cơ bản về Phiên mã & Dịch mã" }
+        };
+
+        const QUESTIONS_DB = [
+            // ================= CHUYÊN ĐỀ 1: KHÁI NIỆM, CẤU TRÚC & PHÂN LOẠI GENE (5 CÂU) =================
+            {
+                id: 1,
+                topicId: "1",
+                question: "Về mặt bản chất hóa học và chức năng di truyền, <strong>gene</strong> được định nghĩa chính xác là gì?",
+                options: [
+                    "Một đoạn của phân tử DNA mang thông tin mã hóa cho một sản phẩm xác định (chuỗi polipeptit hoặc phân tử RNA)",
+                    "Toàn bộ phân tử nhiễm sắc thể nằm trong nhân của tế bào sinh vật nhân thực",
+                    "Một chuỗi các axit amin liên kết với nhau bằng liên kết peptit trong tế bào chất",
+                    "Một đoạn của phân tử tRNA làm nhiệm vụ vận chuyển axit amin tới ribosome"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• <strong>Định nghĩa chuẩn:</strong> Gene là một đoạn của phân tử <strong>DNA</strong> mang thông tin mã hóa cho một sản phẩm xác định (sản phẩm đó có thể là <strong>chuỗi polipeptit</strong> hoặc một phân tử <strong>RNA</strong> như rRNA, tRNA).</p>
+                `
+            },
+            {
+                id: 2,
+                topicId: "1",
+                question: "Một gene cấu trúc điển hình gồm 3 vùng trình tự nucleotide sắp xếp theo chiều từ đầu <strong>3' → 5'</strong> trên mạch mã gốc là:",
+                options: [
+                    "Vùng kết thúc → Vùng mã hóa → Vùng điều hòa",
+                    "Vùng điều hòa → Vùng mã hóa → Vùng kết thúc",
+                    "Vùng mã hóa → Vùng điều hòa → Vùng kết thúc",
+                    "Vùng điều hòa → Vùng kết thúc → Vùng mã hóa"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Theo chiều đọc của enzyme RNA polymerase trên <strong>mạch mã gốc (3' → 5')</strong>, gene cấu trúc gồm 3 vùng theo thứ tự:</p>
+                    <p>  1. <strong>Vùng điều hòa</strong> (nằm ở đầu 3' của mạch gốc): mang tín hiệu khởi động và kiểm soát phiên mã.</p>
+                    <p>  2. <strong>Vùng mã hóa</strong> (ở giữa): mang thông tin mã hóa các axit amin.</p>
+                    <p>  3. <strong>Vùng kết thúc</strong> (nằm ở đầu 5' của mạch gốc): mang tín hiệu kết thúc phiên mã.</p>
+                `
+            },
+            {
+                id: 3,
+                topicId: "1",
+                question: "Vùng nào của gene cấu trúc nằm ở đầu <strong>3' trên mạch mã gốc</strong>, chứa trình tự nucleotide đặc biệt giúp enzyme RNA polymerase nhận biết và liên kết để khởi động quá trình phiên mã?",
+                options: [
+                    "Vùng kết thúc",
+                    "Vùng mã hóa",
+                    "Vùng điều hòa",
+                    "Đoạn intron"
+                ],
+                correct: 2,
+                explanation: `
+                    <p>• <strong>Vùng điều hòa</strong> nằm ở đầu 3' của mạch mã gốc, có vùng promoter (trình tự khởi động) giúp enzyme <strong>RNA polymerase</strong> nhận biết, bám vào để khởi đầu phiên mã và chứa trình tự điều hòa tốc độ phiên mã.</p>
+                `
+            },
+            {
+                id: 4,
+                topicId: "1",
+                question: "Điểm khác biệt cơ bản giữa vùng mã hóa của gene ở <strong>sinh vật nhân thực</strong> (gene phân mảnh) so với gene ở <strong>sinh vật nhân sơ</strong> (gene không phân mảnh) là:",
+                options: [
+                    "Gene ở sinh vật nhân thực có vùng mã hóa liên tục, không chứa các đoạn vô nghĩa",
+                    "Gene ở sinh vật nhân thực có các đoạn mã hóa axit amin (exon) xen kẽ với các đoạn không mã hóa axit amin (intron)",
+                    "Gene ở sinh vật nhân sơ chứa rất nhiều đoạn intron xen kẽ với các đoạn exon",
+                    "Gene ở sinh vật nhân thực không có vùng điều hòa và vùng kết thúc"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• <strong>Sinh vật nhân sơ:</strong> Vùng mã hóa liên tục → gọi là <strong>gene không phân mảnh</strong>.</p>
+                    <p>• <strong>Sinh vật nhân thực:</strong> Vùng mã hóa gồm các đoạn mã hóa axit amin (<strong>exon</strong>) xen kẽ với các đoạn không mã hóa axit amin (<strong>intron</strong>) → gọi là <strong>gene phân mảnh</strong>.</p>
+                `
+            },
+            {
+                id: 5,
+                topicId: "1",
+                question: "Căn cứ vào chức năng sản phẩm của gene, người ta phân chia các gene thành hai loại chính là:",
+                options: [
+                    "Gene trội và gene lặn",
+                    "Gene phân mảnh và gene không phân mảnh",
+                    "Gene cấu trúc và gene điều hòa",
+                    "Gene trong nhân và gene ngoài tế bào chất"
+                ],
+                correct: 2,
+                explanation: `
+                    <p>• Căn cứ vào <strong>chức năng sản phẩm</strong>, gene được chia làm 2 loại:</p>
+                    <p>  + <strong>Gene cấu trúc:</strong> Mang thông tin mã hóa cho các sản phẩm tạo nên thành phần cấu trúc hay chức năng của tế bào.</p>
+                    <p>  + <strong>Gene điều hòa:</strong> Tạo ra sản phẩm (protein điều hòa) kiểm soát hoạt động của các gene khác.</p>
+                `
+            },
+
+            // ================= CHUYÊN ĐỀ 2: MÃ DI TRUYỀN & TÁI BẢN DNA (8 CÂU) =================
+            {
+                id: 6,
+                topicId: "2",
+                question: "Mã di truyền là mã bộ ba (cứ 3 nucleotide kế tiếp nhau quy định 1 axit amin). Với 4 loại nucleotide (A, U, G, C), có tất cả bao nhiêu bộ ba (codon) và bao nhiêu bộ ba mã hóa axit amin?",
+                options: [
+                    "64 bộ ba, trong đó có 61 bộ ba mã hóa axit amin và 3 bộ ba kết thúc",
+                    "64 bộ ba, trong đó có 60 bộ ba mã hóa axit amin và 4 bộ ba kết thúc",
+                    "61 bộ ba, trong đó có 60 bộ ba mã hóa axit amin và 1 bộ ba mở đầu",
+                    "32 bộ ba, trong đó có 29 bộ ba mã hóa axit amin và 3 bộ ba kết thúc"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Số tổ hợp bộ ba tạo thành từ 4 loại ribonucleotide = 4<sup>3</sup> = <strong>64 bộ ba</strong>.</p>
+                    <p>• Trong đó có <strong>3 bộ ba kết thúc</strong> (UAA, UAG, UGA) không mã hóa axit amin và <strong>61 bộ ba mã hóa axit amin</strong> (bao gồm cả bộ ba mở đầu AUG).</p>
+                `
+            },
+            {
+                id: 7,
+                topicId: "2",
+                question: "Trên phân tử mRNA, bộ ba mở đầu dịch mã và 3 bộ ba kết thúc (theo chiều 5' → 3') lần lượt là:",
+                options: [
+                    "Mở đầu: 5'AUG3'; Kết thúc: 5'UAA3', 5'UAG3', 5'UGA3'",
+                    "Mở đầu: 5'UAA3'; Kết thúc: 5'AUG3', 5'UAG3', 5'UGA3'",
+                    "Mở đầu: 5'AUG3'; Kết thúc: 5'UAA3', 5'UAG3', 5'UGG3'",
+                    "Mở đầu: 5'GUG3'; Kết thúc: 5'UAA3', 5'UAC3', 5'UGA3'"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• <strong>Bộ ba mở đầu:</strong> <strong>5'AUG3'</strong> (mã hóa axit amin Methionine ở sinh vật nhân thực hoặc formyl-Methionine ở sinh vật nhân sơ).</p>
+                    <p>• <strong>3 bộ ba kết thúc:</strong> <strong>5'UAA3', 5'UAG3', 5'UGA3'</strong> (không mã hóa axit amin nào, làm tín hiệu dừng dịch mã).</p>
+                `
+            },
+            {
+                id: 8,
+                topicId: "2",
+                question: "Đặc điểm <strong>tính thoái hóa</strong> của mã di truyền có nghĩa là:",
+                options: [
+                    "Một bộ ba chỉ mã hóa cho một loại axit amin duy nhất",
+                    "Nhiều bộ ba khác nhau cùng xác định một loại axit amin (trừ AUG và UGG)",
+                    "Tất cả các loài sinh vật đều dùng chung một bộ mã di truyền",
+                    "Mã di truyền được đọc liên tục từ một điểm xác định và không gối lên nhau"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• <strong>Tính thoái hóa:</strong> Nhiều bộ ba khác nhau cùng mã hóa cho một loại axit amin (ví dụ: UUU và UUC cùng mã hóa Phenylalanine), trừ <strong>AUG</strong> (Met) và <strong>UGG</strong> (Trp) chỉ có 1 bộ ba.</p>
+                    <p>• Lưu ý phân biệt với <em>Tính đặc hiệu</em>: 1 bộ ba chỉ mã hóa cho 1 loại axit amin.</p>
+                `
+            },
+            {
+                id: 9,
+                topicId: "2",
+                question: "Hầu hết các loài sinh vật từ vi khuẩn đến con người đều sử dụng chung một bộ mã di truyền (trừ một vài ngoại lệ nhỏ). Điều này thể hiện đặc điểm nào của mã di truyền?",
+                options: [
+                    "Tính đặc hiệu",
+                    "Tính thoái hóa",
+                    "Tính phổ biến",
+                    "Tính liên tục không gối lên nhau"
+                ],
+                correct: 2,
+                explanation: `
+                    <p>• <strong>Tính phổ biến:</strong> Tất cả các loài sinh vật đều dùng chung một bộ mã di truyền (trừ một vài ngoại lệ ở ti thể hoặc một số loài trùng roi), chứng tỏ sinh giới có chung một nguồn gốc.</p>
+                `
+            },
+            {
+                id: 10,
+                topicId: "2",
+                question: "Quá trình tái bản (nhân đôi) DNA diễn ra dựa trên hai nguyên tắc cơ bản nào?",
+                options: [
+                    "Nguyên tắc bổ sung và nguyên tắc bán bảo toàn (giữ lại một nửa)",
+                    "Nguyên tắc bảo toàn toàn phần và nguyên tắc khuôn mẫu",
+                    "Nguyên tắc bổ sung và nguyên tắc gián đoạn trên cả hai mạch",
+                    "Nguyên tắc đa phân và nguyên tắc bán bảo toàn"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Quá trình tái bản DNA tuân theo 2 nguyên tắc:</p>
+                    <p>  1. <strong>Nguyên tắc bổ sung:</strong> A liên kết với T (bằng 2 liên kết hiđrô), G liên kết với C (bằng 3 liên kết hiđrô).</p>
+                    <p>  2. <strong>Nguyên tắc bán bảo toàn:</strong> Trong mỗi phân tử DNA con tạo thành có một mạch cũ của mẹ và một mạch mới được tổng hợp.</p>
+                `
+            },
+            {
+                id: 11,
+                topicId: "2",
+                question: "Trong quá trình tái bản DNA, enzyme <strong>DNA polymerase</strong> chỉ có thể tổng hợp mạch mới theo chiều nào?",
+                options: [
+                    "Theo chiều 3' → 5' trên cả hai mạch khuôn",
+                    "Theo chiều 5' → 3' (tức là trượt trên mạch khuôn theo chiều 3' → 5')",
+                    "Theo chiều từ trong ra ngoài trên mạch khuôn 5' → 3'",
+                    "Theo cả hai chiều 5' → 3' và 3' → 5' cùng một lúc"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Enzyme <strong>DNA polymerase</strong> chỉ tổng hợp mạch mới theo chiều <strong>5' → 3'</strong> (bổ sung nucleotide tự do vào đầu 3'-OH của đoạn mồi hoặc mạch đang kéo dài).</p>
+                    <p>• Do đó, trên mạch khuôn <strong>3' → 5'</strong> mạch mới được tổng hợp liên tục, còn trên mạch khuôn <strong>5' → 3'</strong> mạch mới được tổng hợp gián đoạn từng đoạn ngắn Okazaki.</p>
+                `
+            },
+            {
+                id: 12,
+                topicId: "2",
+                question: "Trong tái bản DNA, vì sao cần có enzyme <strong>RNA polymerase (primase)</strong> tổng hợp đoạn mồi RNA trước khi DNA polymerase hoạt động?",
+                options: [
+                    "Vì DNA polymerase không thể tự khởi đầu tổng hợp mạch mới mà cần có sẵn đầu 3'-OH tự do",
+                    "Vì RNA polymerase làm nhiệm vụ cắt đứt các liên kết hiđrô giữa hai mạch DNA",
+                    "Vì đoạn mồi RNA sẽ tồn tại vĩnh viễn trong phân tử DNA con sau khi nhân đôi",
+                    "Vì enzyme DNA polymerase chỉ nhận biết được các nucleotide loại U"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Enzyme <strong>DNA polymerase</strong> không có khả năng tự khởi đầu gắn nucleotide đầu tiên; nó bắt buộc phải có sẵn một nhóm <strong>3'-OH tự do</strong> do đoạn mồi RNA (được tổng hợp bởi RNA polymerase) cung cấp.</p>
+                `
+            },
+            {
+                id: 13,
+                topicId: "2",
+                question: "Trên chạc chữ Y tái bản DNA, các đoạn ngắn <strong>Okazaki</strong> được tổng hợp gián đoạn trên mạch khuôn 5' → 3' sau đó được nối liền lại với nhau nhờ enzyme nào?",
+                options: [
+                    "Enzyme tháo xoắn (Helicase)",
+                    "Enzyme RNA polymerase",
+                    "Enzyme DNA ligase",
+                    "Enzyme cắt giới hạn (Restrictase)"
+                ],
+                correct: 2,
+                explanation: `
+                    <p>• Sau khi đoạn mồi RNA được thay thế bằng DNA, enzyme nối <strong>DNA ligase</strong> sẽ xúc tác hình thành liên kết photphodieste để nối các đoạn Okazaki thành một mạch DNA hoàn chỉnh.</p>
+                `
+            },
+
+            // ================= CHUYÊN ĐỀ 3: PHIÊN MÃ, DỊCH MÃ & OPERON LAC (7 CÂU) =================
+            {
+                id: 14,
+                topicId: "3",
+                question: "Trong quá trình phiên mã tổng hợp phân tử RNA, nguyên tắc bổ sung giữa các nucleotide trên <strong>mạch mã gốc của DNA (3' → 5')</strong> với các ribonucleotide tự do của môi trường là:",
+                options: [
+                    "A<sub>gốc</sub> – U<sub>mt</sub>; T<sub>gốc</sub> – A<sub>mt</sub>; G<sub>gốc</sub> – C<sub>mt</sub>; C<sub>gốc</sub> – G<sub>mt</sub>",
+                    "A<sub>gốc</sub> – T<sub>mt</sub>; T<sub>gốc</sub> – A<sub>mt</sub>; G<sub>gốc</sub> – C<sub>mt</sub>; C<sub>gốc</sub> – G<sub>mt</sub>",
+                    "A<sub>gốc</sub> – A<sub>mt</sub>; T<sub>gốc</sub> – U<sub>mt</sub>; G<sub>gốc</sub> – G<sub>mt</sub>; C<sub>gốc</sub> – C<sub>mt</sub>",
+                    "A<sub>gốc</sub> – G<sub>mt</sub>; T<sub>gốc</sub> – C<sub>mt</sub>; G<sub>gốc</sub> – A<sub>mt</sub>; C<sub>gốc</sub> – U<sub>mt</sub>"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Trong phiên mã, phân tử RNA không có Thymine (T) mà thay bằng Uracil (U). Do đó nguyên tắc bổ sung trên mạch gốc DNA là:</p>
+                    <p>  <strong>A<sub>gốc</sub> liên kết với U<sub>mt</sub></strong> | <strong>T<sub>gốc</sub> liên kết với A<sub>mt</sub></strong> | <strong>G<sub>gốc</sub> liên kết với C<sub>mt</sub></strong> | <strong>C<sub>gốc</sub> liên kết với G<sub>mt</sub></strong>.</p>
+                `
+            },
+            {
+                id: 15,
+                topicId: "3",
+                question: "Nếu trình tự các nucleotide trên <strong>mạch mã gốc</strong> của một đoạn gene là <strong>3'-TAC GGA TCA-5'</strong> thì trình tự ribonucleotide trên phân tử <strong>mRNA</strong> được phiên mã từ đoạn gene này là:",
+                options: [
+                    "5'-ATG CCT AGT-3'",
+                    "5'-AUG CCU AGU-3'",
+                    "3'-AUG CCU AGU-5'",
+                    "5'-UAC GGA UCA-3'"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Phân tử mRNA được tổng hợp theo chiều <strong>5' → 3'</strong> bổ sung với mạch gốc <strong>3' → 5'</strong>:</p>
+                    <p>  + Mạch gốc: <strong>3' - T A C   G G A   T C A - 5'</strong></p>
+                    <p>  + mRNA:     <strong>5' - A U G   C C U   A G U - 3'</strong></p>
+                `
+            },
+            {
+                id: 16,
+                topicId: "3",
+                question: "Trong quá trình dịch mã, phân tử nào đóng vai trò như một 'người phiên dịch', mang axit amin tới ribosome và có bộ ba đối mã (<strong>anticodon</strong>) khớp bổ sung với codon trên mRNA?",
+                options: [
+                    "Phân tử mRNA (RNA thông tin)",
+                    "Phân tử tRNA (RNA vận chuyển)",
+                    "Phân tử rRNA (RNA ribosome)",
+                    "Phân tử DNA mạch khuôn"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• <strong>tRNA (RNA vận chuyển)</strong> có một đầu gắn đặc hiệu với một loại axit amin và một thùy tròn mang <strong>bộ ba đối mã (anticodon)</strong> khớp bổ sung (A-U, G-C) với codon trên mRNA tại ribosome.</p>
+                `
+            },
+            {
+                id: 17,
+                topicId: "3",
+                question: "Trong giai đoạn kéo dài chuỗi polipeptit của quá trình dịch mã, ribosome dịch chuyển trên phân tử mRNA theo chiều nào và từng nấc một là bao nhiêu?",
+                options: [
+                    "Theo chiều 3' → 5', mỗi lần dịch chuyển 1 nucleotide",
+                    "Theo chiều 5' → 3', mỗi lần dịch chuyển 1 bộ ba (3 nucleotide)",
+                    "Theo chiều 5' → 3', mỗi lần dịch chuyển 2 bộ ba (6 nucleotide)",
+                    "Theo cả hai chiều từ giữa phân tử mRNA ra hai đầu"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Ribosome trượt trên phân tử mRNA theo chiều <strong>5' → 3'</strong>, mỗi lần dịch chuyển đúng <strong>1 bộ ba (3 ribonucleotide)</strong> để tiếp nhận tRNA mang axit amin tiếp theo và hình thành liên kết peptit.</p>
+                `
+            },
+            {
+                id: 18,
+                topicId: "3",
+                question: "Hiện tượng nhiều ribosome (polyribosome / polysome) cùng trượt qua một phân tử mRNA trong quá trình dịch mã có ý nghĩa sinh học gì?",
+                options: [
+                    "Tạo ra nhiều loại protein có cấu trúc khác nhau từ một mRNA",
+                    "Tăng hiệu suất tổng hợp protein cùng loại trong thời gian ngắn",
+                    "Giúp sửa chữa các đột biến sai hỏng trên phân tử mRNA",
+                    "Làm chậm quá trình dịch mã để tiết kiệm năng lượng ATP"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• <strong>Polyribosome (Polysome)</strong> gồm nhiều ribosome cùng dịch mã trên một phân tử mRNA giúp tế bào <strong>tăng năng suất (hiệu suất) tổng hợp chuỗi polipeptit cùng loại</strong> trong một khoảng thời gian ngắn.</p>
+                `
+            },
+            {
+                id: 19,
+                topicId: "3",
+                question: "Trong cấu trúc của <strong>Operon Lac</strong> ở vi khuẩn <em>E. coli</em> (theo mô hình của Jacob và Monod), trình tự các thành phần thuộc Operon Lac là:",
+                options: [
+                    "Gene điều hòa (R) → Vùng khởi động (P) → Vùng vận hành (O) → Nhóm gene cấu trúc (Z, Y, A)",
+                    "Vùng khởi động (P) → Vùng vận hành (O) → Nhóm gene cấu trúc (Z, Y, A)",
+                    "Vùng vận hành (O) → Vùng khởi động (P) → Nhóm gene cấu trúc (Z, Y, A)",
+                    "Nhóm gene cấu trúc (Z, Y, A) → Vùng vận hành (O) → Vùng khởi động (P)"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Cấu trúc của một <strong>Operon Lac</strong> gồm 3 thành phần theo thứ tự: <strong>P (vùng khởi động) – O (vùng vận hành) – Z, Y, A (nhóm gene cấu trúc)</strong>.</p>
+                    <p>• <em>Lưu ý:</em> Gene điều hòa (R) nằm ở phía trước Operon và điều khiển hoạt động của Operon chứ <strong>không nằm trong</strong> cấu trúc của Operon Lac.</p>
+                `
+            },
+            {
+                id: 20,
+                topicId: "3",
+                question: "Trong cơ chế điều hòa hoạt động của Operon Lac ở vi khuẩn <em>E. coli</em>, khi môi trường <strong>có đường lactose</strong>, điều gì sẽ xảy ra?",
+                options: [
+                    "Protein ức chế bám chặt vào vùng vận hành (O) làm ngăn cản quá trình phiên mã",
+                    "Lactose đóng vai trò chất cảm ứng, làm biến đổi cấu hình không gian của protein ức chế khiến nó không bám được vào vùng vận hành (O), nhờ đó các gene Z, Y, A được phiên mã",
+                    "Gene điều hòa (R) ngừng hoạt động hoàn toàn và không tạo ra protein ức chế nữa",
+                    "Enzyme RNA polymerase bị bất hoạt nên không thể bám vào vùng khởi động (P)"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Khi môi trường <strong>có lactose</strong>: một lượng nhỏ lactose chuyển thành đồng phân (allolactose) liên kết với <strong>protein ức chế</strong> làm biến đổi cấu hình không gian của protein này → protein ức chế <strong>không bám được vào vùng vận hành (O)</strong> → enzyme RNA polymerase trượt qua vùng O để phiên mã nhóm gene cấu trúc Z, Y, A.</p>
+                `
+            },
+
+            // ================= CHUYÊN ĐỀ 4: ĐỘT BIẾN GENE & CÔNG NGHỆ GENE (6 CÂU) =================
+            {
+                id: 21,
+                topicId: "4",
+                question: "Đột biến điểm là những biến đổi trong cấu trúc của gene liên quan đến:",
+                options: [
+                    "Một cặp nucleotide trong gene",
+                    "Nhiều cặp nucleotide ở nhiều vị trí khác nhau",
+                    "Sự thay đổi số lượng nhiễm sắc thể trong tế bào",
+                    "Sự trao đổi chéo giữa hai nhiễm sắc thể không tương đồng"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• <strong>Đột biến điểm</strong> là dạng đột biến gene chỉ liên quan đến <strong>một cặp nucleotide</strong> (gồm 3 dạng: mất 1 cặp, thêm 1 cặp, hoặc thay thế 1 cặp nucleotide).</p>
+                `
+            },
+            {
+                id: 22,
+                topicId: "4",
+                question: "Hóa chất gây đột biến <strong>5-bromouracil (5-BU)</strong> thường gây ra dạng đột biến điểm nào sau đây?",
+                options: [
+                    "Thay thế cặp A – T bằng cặp G – C",
+                    "Thay thế cặp G – C bằng cặp A – T",
+                    "Mất 1 cặp nucleotide G – C",
+                    "Thêm 1 cặp nucleotide A – T"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• <strong>5-BU</strong> là chất đồng đẳng của Thymine, có thể bắt cặp với Adenine (A) và sau đó chuyển dạng bắt cặp với Guanine (G), trải qua 3 lần tái bản sẽ gây <strong>thay thế cặp A – T bằng cặp G – C</strong>.</p>
+                `
+            },
+            {
+                id: 23,
+                topicId: "4",
+                question: "Vì sao đột biến <strong>mất hoặc thêm 1 cặp nucleotide</strong> ở vùng mã hóa (không phải ở cuối gene) thường gây hậu quả nghiêm trọng hơn đột biến thay thế 1 cặp nucleotide?",
+                options: [
+                    "Vì làm thay đổi toàn bộ khung đọc mã di truyền (đột biến dịch khung) từ vị trí xảy ra đột biến trở về sau",
+                    "Vì luôn làm tăng gấp đôi chiều dài của phân tử DNA",
+                    "Vì làm phá hủy toàn bộ các liên kết hiđrô của phân tử mRNA",
+                    "Vì làm cho ribosome không thể nhận biết được bộ ba mở đầu AUG"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Mất hoặc thêm 1 cặp nucleotide làm <strong>dịch chuyển khung đọc mã di truyền (đột biến dịch khung)</strong> từ vị trí đột biến đến cuối gene, khiến trình tự tất cả các axit amin phía sau bị thay đổi hoàn toàn.</p>
+                `
+            },
+            {
+                id: 24,
+                topicId: "4",
+                question: "Trong kỹ thuật chuyển gene tạo <strong>DNA tái tổ hợp</strong>, hai loại enzyme chủ yếu được sử dụng để cắt DNA và nối đoạn gene cần chuyển vào thể truyền (plasmid) lần lượt là:",
+                options: [
+                    "Restrictase (enzyme cắt giới hạn) và Ligase (enzyme nối)",
+                    "DNA polymerase và RNA polymerase",
+                    "Helicase (enzyme tháo xoắn) và Amylase",
+                    "Lipase và Protease"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Trong công nghệ DNA tái tổ hợp:</p>
+                    <p>  + <strong>Restrictase (enzyme cắt giới hạn):</strong> Cắt thể truyền (plasmid) và gene cần chuyển tại cùng một trình tự nhận biết để tạo đầu dính bổ sung.</p>
+                    <p>  + <strong>DNA ligase:</strong> Nối đoạn gene cần chuyển với thể truyền tạo thành <strong>DNA tái tổ hợp</strong>.</p>
+                `
+            },
+            {
+                id: 25,
+                topicId: "4",
+                question: "Thể truyền (vector) phổ biến nhất thường được dùng để chuyển gene vào tế bào vi khuẩn <em>E. coli</em> là gì?",
+                options: [
+                    "Plasmid (phân tử DNA dạng vòng nhỏ nằm trong tế bào chất của vi khuẩn)",
+                    "Phân tử mRNA trưởng thành của tế bào nhân thực",
+                    "Ti thể và lục lạp tách từ tế bào thực vật",
+                    "Ribosome 70S của vi khuẩn"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• <strong>Plasmid</strong> là các phân tử DNA vòng, mạch kép, kích thước nhỏ nằm trong tế bào chất vi khuẩn, có khả năng nhân đôi độc lập với DNA vùng nhân nên rất lý tưởng làm <strong>thể truyền</strong>.</p>
+                `
+            },
+            {
+                id: 26,
+                topicId: "4",
+                question: "Thành tựu nổi bật nào sau đây là ứng dụng của <strong>công nghệ gene (DNA tái tổ hợp)</strong> trong y học?",
+                options: [
+                    "Chuyển gene mã hóa hormone insulin của người vào vi khuẩn E. coli để sản xuất insulin chữa bệnh tiểu đường",
+                    "Lai tạo giống lúa ST25 bằng phương pháp lai hữu tính truyền thống",
+                    "Tạo giống dưa hấu tam bội (3n) không hạt bằng hóa chất colchicine",
+                    "Nhân giống hoa lan bằng kỹ thuật nuôi cấy mô tế bào thực vật"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Chuyển gene tổng hợp <strong>insulin người</strong> vào vi khuẩn <em>E. coli</em> giúp sản xuất lượng lớn insulin tinh khiết với giá thành hạ để điều trị bệnh đái tháo đường.</p>
+                `
+            },
+
+            // ================= CHUYÊN ĐỀ 5: BÀI TẬP CẤU TRÚC GENE & TÁI BẢN DNA (8 CÂU) =================
+            {
+                id: 27,
+                topicId: "5",
+                question: "Một gene có chiều dài <strong>L = 4080 Å</strong> (Angstrom). Tổng số nucleotide (<strong>N</strong>) và số chu kì xoắn (<strong>C</strong>) của gene này lần lượt là:",
+                options: [
+                    "N = 2400 nucleotide; C = 120 chu kì",
+                    "N = 1200 nucleotide; C = 60 chu kì",
+                    "N = 2400 nucleotide; C = 240 chu kì",
+                    "N = 4800 nucleotide; C = 240 chu kì"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Công thức liên hệ giữa chiều dài <strong>L</strong> (Å) và tổng số nucleotide <strong>N</strong>:</p>
+                    <p>  → <strong>N = (2 × L) / 3,4</strong> = (2 × 4080) / 3,4 = <strong>2400 nucleotide</strong>.</p>
+                    <p>• Số chu kì xoắn của gene (mỗi chu kì dài 34 Å gồm 20 nucleotide):</p>
+                    <p>  → <strong>C = N / 20</strong> = 2400 / 20 = <strong>120 chu kì xoắn</strong>.</p>
+                `
+            },
+            {
+                id: 28,
+                topicId: "5",
+                question: "Một phân tử DNA mạch kép có khối lượng phân tử là <strong>M = 9 × 10<sup>5</sup> đvC</strong>. Biết khối lượng trung bình của 1 nucleotide là 300 đvC. Tổng số nucleotide (<strong>N</strong>) của DNA này là:",
+                options: [
+                    "1500 nucleotide",
+                    "3000 nucleotide",
+                    "4500 nucleotide",
+                    "6000 nucleotide"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Áp dụng công thức khối lượng phân tử DNA: <strong>M = N × 300</strong> (đvC).</p>
+                    <p>• Tổng số nucleotide của DNA: <strong>N = M / 300</strong> = 900.000 / 300 = <strong>3000 nucleotide</strong>.</p>
+                `
+            },
+            {
+                id: 29,
+                topicId: "5",
+                question: "Một gene có tổng số <strong>N = 3000 nucleotide</strong>, trong đó nucleotide loại Adenine chiếm <strong>20%</strong> tổng số nucleotide của gene. Số lượng từng loại nucleotide của gene là:",
+                options: [
+                    "A = T = 600; G = C = 900",
+                    "A = T = 900; G = C = 600",
+                    "A = T = 300; G = C = 1200",
+                    "A = T = 750; G = C = 750"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Theo nguyên tắc bổ sung trong DNA mạch kép: <strong>A = T</strong> và <strong>G = C</strong>, đồng thời <strong>%A + %G = 50%</strong>.</p>
+                    <p>• Ta có: <strong>%A = %T = 20%</strong> → <strong>%G = %C = 50% - 20% = 30%</strong>.</p>
+                    <p>• Số nucleotide từng loại:</p>
+                    <p>  + <strong>A = T</strong> = 20% × 3000 = <strong>600</strong>.</p>
+                    <p>  + <strong>G = C</strong> = 30% × 3000 = <strong>900</strong>.</p>
+                `
+            },
+            {
+                id: 30,
+                topicId: "5",
+                question: "Một gene có chiều dài <strong>L = 5100 Å</strong> và có <strong>A = 600 nucleotide</strong>. Số liên kết hiđrô (<strong>H</strong>) của gene này bằng bao nhiêu?",
+                options: [
+                    "3600 liên kết",
+                    "3900 liên kết",
+                    "4200 liên kết",
+                    "3000 liên kết"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Bước 1: Tính tổng số nucleotide: <strong>N = (2 × 5100) / 3,4 = 3000 nucleotide</strong>.</p>
+                    <p>• Bước 2: Tìm G: Vì <strong>2A + 2G = 3000</strong> → <strong>A + G = 1500</strong> → <strong>G = 1500 - 600 = 900</strong>.</p>
+                    <p>• Bước 3: Tính số liên kết hiđrô: <strong>H = 2A + 3G</strong> = 2(600) + 3(900) = 1200 + 2700 = <strong>3900 liên kết</strong>.</p>
+                `
+            },
+            {
+                id: 31,
+                topicId: "5",
+                question: "Một gene có tổng số <strong>N = 2400 nucleotide</strong> và có tổng số liên kết hiđrô <strong>H = 3120</strong>. Số lượng nucleotide từng loại của gene này là:",
+                options: [
+                    "A = T = 480; G = C = 720",
+                    "A = T = 720; G = C = 480",
+                    "A = T = 500; G = C = 700",
+                    "A = T = 600; G = C = 600"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Lập hệ phương trình:</p>
+                    <p>  (1) <strong>2A + 2G = 2400</strong></p>
+                    <p>  (2) <strong>2A + 3G = 3120</strong></p>
+                    <p>• Lấy (2) trừ (1) theo từng vế: <strong>G = 3120 - 2400 = 720</strong> (→ <strong>C = 720</strong>).</p>
+                    <p>• Thay G = 720 vào (1): 2A + 1440 = 2400 → <strong>A = T = 480</strong>.</p>
+                `
+            },
+            {
+                id: 32,
+                topicId: "5",
+                question: "Một gene có <strong>A = 400</strong> và <strong>G = 600</strong>. Nếu gene này tiến hành tái bản liên tiếp <strong>3 lần</strong> thì môi trường nội bào cần cung cấp tổng cộng bao nhiêu nucleotide tự do (<strong>N<sub>mt</sub></strong>)?",
+                options: [
+                    "6000 nucleotide",
+                    "14000 nucleotide",
+                    "16000 nucleotide",
+                    "8000 nucleotide"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Tổng số nucleotide của 1 gene: <strong>N = 2A + 2G = 2(400) + 2(600) = 2000 nucleotide</strong>.</p>
+                    <p>• Qua <strong>k = 3</strong> lần tái bản, số gene con tạo thành là 2<sup>3</sup> = 8 gene (trong đó có 1 gene chứa nguyên liệu ban đầu, 7 gene hoàn toàn mới từ môi trường).</p>
+                    <p>• Số nucleotide môi trường cung cấp: <strong>N<sub>mt</sub> = N × (2<sup>k</sup> - 1)</strong> = 2000 × (2<sup>3</sup> - 1) = 2000 × 7 = <strong>14000 nucleotide</strong>.</p>
+                `
+            },
+            {
+                id: 33,
+                topicId: "5",
+                question: "Một gene có <strong>A = T = 500</strong>, <strong>G = C = 700</strong> tiến hành tái bản liên tiếp <strong>2 lần</strong>. Số nucleotide từng loại môi trường nội bào cần cung cấp cho quá trình này là:",
+                options: [
+                    "A<sub>mt</sub> = T<sub>mt</sub> = 1500; G<sub>mt</sub> = C<sub>mt</sub> = 2100",
+                    "A<sub>mt</sub> = T<sub>mt</sub> = 2000; G<sub>mt</sub> = C<sub>mt</sub> = 2800",
+                    "A<sub>mt</sub> = T<sub>mt</sub> = 1000; G<sub>mt</sub> = C<sub>mt</sub> = 1400",
+                    "A<sub>mt</sub> = T<sub>mt</sub> = 500; G<sub>mt</sub> = C<sub>mt</sub> = 700"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Công thức tính số nucleotide từng loại môi trường cung cấp qua <strong>k = 2</strong> lần tái bản (2<sup>2</sup> - 1 = 3):</p>
+                    <p>  + <strong>A<sub>mt</sub> = T<sub>mt</sub> = A × (2<sup>k</sup> - 1)</strong> = 500 × (2<sup>2</sup> - 1) = 500 × 3 = <strong>1500</strong>.</p>
+                    <p>  + <strong>G<sub>mt</sub> = C<sub>mt</sub> = G × (2<sup>k</sup> - 1)</strong> = 700 × (2<sup>2</sup> - 1) = 700 × 3 = <strong>2100</strong>.</p>
+                `
+            },
+            {
+                id: 34,
+                topicId: "5",
+                question: "Một gene có <strong>H = 2600 liên kết hiđrô</strong> thực hiện tái bản liên tiếp <strong>3 lần</strong>. Tổng số liên kết hiđrô bị phá vỡ trong toàn bộ quá trình tái bản trên là:",
+                options: [
+                    "7800 liên kết",
+                    "18200 liên kết",
+                    "20800 liên kết",
+                    "5200 liên kết"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Áp dụng công thức tổng số liên kết hiđrô bị phá vỡ qua <strong>k</strong> lần tái bản:</p>
+                    <p>  → <strong>H<sub>phá vỡ</sub> = H × (2<sup>k</sup> - 1)</strong></p>
+                    <p>• Thay số với H = 2600 và k = 3: <strong>H<sub>phá vỡ</sub> = 2600 × (2<sup>3</sup> - 1) = 2600 × 7 = 18200 liên kết</strong>.</p>
+                `
+            },
+
+            // ================= CHUYÊN ĐỀ 6: BÀI TẬP PHIÊN MÃ & DỊCH MÃ (6 CÂU) =================
+            {
+                id: 35,
+                topicId: "6",
+                question: "Một gene có tổng số <strong>N = 2400 nucleotide</strong> tiến hành phiên mã 1 lần tạo ra phân tử mRNA sơ khai. Tổng số ribonucleotide (<strong>rN</strong>) của phân tử mRNA này là:",
+                options: [
+                    "2400 ribonucleotide",
+                    "1200 ribonucleotide",
+                    "600 ribonucleotide",
+                    "800 ribonucleotide"
+                ],
+                correct: 1,
+                explanation: `
+                    <p>• Phân tử mRNA chỉ được tổng hợp từ <strong>1 mạch mã gốc</strong> của gene nên số ribonucleotide của mRNA bằng một nửa tổng số nucleotide của gene:</p>
+                    <p>  → <strong>rN = N / 2</strong> = 2400 / 2 = <strong>1200 ribonucleotide</strong>.</p>
+                `
+            },
+            {
+                id: 36,
+                topicId: "6",
+                question: "Trên mạch mã gốc (3' → 5') của một gene có số lượng từng loại nucleotide là: <strong>A<sub>gốc</sub> = 150, T<sub>gốc</sub> = 250, G<sub>gốc</sub> = 300, C<sub>gốc</sub> = 500</strong>. Phân tử mRNA được phiên mã từ gene này có số lượng từng loại ribonucleotide là:",
+                options: [
+                    "rA = 250, rU = 150, rG = 500, rC = 300",
+                    "rA = 150, rU = 250, rG = 300, rC = 500",
+                    "rA = 250, rU = 150, rG = 300, rC = 500",
+                    "rA = 150, rU = 250, rG = 500, rC = 300"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Theo nguyên tắc bổ sung giữa mạch gốc DNA và mRNA:</p>
+                    <p>  + <strong>rA = T<sub>gốc</sub> = 250</strong></p>
+                    <p>  + <strong>rU = A<sub>gốc</sub> = 150</strong></p>
+                    <p>  + <strong>rG = C<sub>gốc</sub> = 500</strong></p>
+                    <p>  + <strong>rC = G<sub>gốc</sub> = 300</strong></p>
+                `
+            },
+            {
+                id: 37,
+                topicId: "6",
+                question: "Một gene có <strong>rN = 900 ribonucleotide</strong> trên mỗi phân tử mRNA tạo ra. Trong quá trình phiên mã, gene này đã lấy từ môi trường nội bào tổng cộng <strong>4500 ribonucleotide tự do</strong>. Gene trên đã phiên mã bao nhiêu lần?",
+                options: [
+                    "3 lần",
+                    "4 lần",
+                    "5 lần",
+                    "6 lần"
+                ],
+                correct: 2,
+                explanation: `
+                    <p>• Công thức tính tổng số ribonucleotide môi trường cung cấp qua <strong>k</strong> lần phiên mã: <strong>rN<sub>mt</sub> = k × rN</strong>.</p>
+                    <p>• Số lần phiên mã: <strong>k = rN<sub>mt</sub> / rN</strong> = 4500 / 900 = <strong>5 lần</strong>.</p>
+                `
+            },
+            {
+                id: 38,
+                topicId: "6",
+                question: "Một phân tử mRNA trưởng thành có <strong>rN = 1500 ribonucleotide</strong>. Tổng số bộ ba (codon) trên phân tử mRNA này và số bộ ba tham gia mã hóa axit amin lần lượt là:",
+                options: [
+                    "500 bộ ba; trong đó có 499 bộ ba mã hóa axit amin",
+                    "500 bộ ba; trong đó có 500 bộ ba mã hóa axit amin",
+                    "750 bộ ba; trong đó có 749 bộ ba mã hóa axit amin",
+                    "500 bộ ba; trong đó có 498 bộ ba mã hóa axit amin"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Cứ 3 ribonucleotide hợp thành 1 bộ ba (codon) → Tổng số bộ ba trên mRNA = <strong>rN / 3 = 1500 / 3 = 500 bộ ba</strong>.</p>
+                    <p>• Vì có <strong>1 bộ ba kết thúc</strong> ở cuối vùng mã hóa không mã hóa axit amin nên số bộ ba mã hóa axit amin là: <strong>500 - 1 = 499 bộ ba</strong>.</p>
+                `
+            },
+            {
+                id: 39,
+                topicId: "6",
+                question: "Một phân tử mRNA có chiều dài <strong>L = 3060 Å</strong> tham gia dịch mã. Khi <strong>1 ribosome</strong> trượt qua mRNA này 1 lần để tổng hợp xong 1 chuỗi polipeptit, số axit amin môi trường cần cung cấp và số axit amin có trong chuỗi polipeptit hoàn chỉnh (đã cắt axit amin mở đầu) lần lượt là:",
+                options: [
+                    "299 axit amin và 298 axit amin",
+                    "300 axit amin và 299 axit amin",
+                    "299 axit amin và 299 axit amin",
+                    "298 axit amin và 297 axit amin"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Bước 1: Tính số ribonucleotide của mRNA: <strong>rN = L / 3,4 = 3060 / 3,4 = 900</strong>.</p>
+                    <p>• Bước 2: Tổng số bộ ba trên mRNA = <strong>900 / 3 = 300 bộ ba</strong>.</p>
+                    <p>• Bước 3: Tính số axit amin:</p>
+                    <p>  + Số axit amin môi trường cung cấp (trừ 1 bộ ba kết thúc) = <strong>300 - 1 = 299 axit amin</strong>.</p>
+                    <p>  + Số axit amin trong chuỗi polipeptit hoàn chỉnh (trừ thêm 1 axit amin mở đầu bị cắt bỏ) = <strong>300 - 2 = 298 axit amin</strong>.</p>
+                `
+            },
+            {
+                id: 40,
+                topicId: "6",
+                question: "Một phân tử mRNA có <strong>1200 ribonucleotide</strong>. Khi có một nhóm gồm <strong>5 ribosome (polysome)</strong> cùng trượt qua phân tử mRNA này 1 lần, tổng số axit amin tự do mà môi trường nội bào phải cung cấp là bao nhiêu?",
+                options: [
+                    "1995 axit amin",
+                    "1990 axit amin",
+                    "2000 axit amin",
+                    "399 axit amin"
+                ],
+                correct: 0,
+                explanation: `
+                    <p>• Tổng số bộ ba trên mRNA = <strong>1200 / 3 = 400 bộ ba</strong>.</p>
+                    <p>• Khi <strong>1 ribosome</strong> dịch mã xong 1 chuỗi polipeptit cần môi trường cung cấp: <strong>400 - 1 = 399 axit amin</strong>.</p>
+                    <p>• Khi có <strong>n = 5 ribosome</strong> cùng trượt qua 1 lần, tổng số axit amin môi trường cung cấp là:</p>
+                    <p>  → <strong>5 × 399 = 1995 axit amin</strong>.</p>
+                `
+            }
+        ];
+
+        // =========================================================================
+        // 2. CÂU CỔ VŨ & ĐỘNG VIÊN SINH ĐỘNG (HIỂN THỊ + ĐỌC GIỌNG NÓI VI-VN)
+        // =========================================================================
+        const CHEER_LIST = [
+            {
+                title: "Tuyệt vời! Bạn nắm kiến thức sinh học phân tử quá chắc!",
+                sub: "Tốc độ giải mã thông tin di truyền chuẩn xác tuyệt đối!",
+                speech: "Tuyệt vời! Bạn nắm kiến thức sinh học phân tử quá chắc!"
+            },
+            {
+                title: "Chính xác rồi! Chuỗi combo đang tăng lên!",
+                sub: "Ribosome đang hoạt động hết công suất cùng bạn!",
+                speech: "Chính xác rồi! Chuỗi combo đang tăng lên! Quá đỉnh!"
+            },
+            {
+                title: "Xuất sắc! Đúng chuẩn nhà di truyền học!",
+                sub: "Mọi liên kết hiđrô và bộ ba mã hóa đều nằm trong tầm tay bạn!",
+                speech: "Xuất sắc! Đúng chuẩn nhà di truyền học tương lai!"
+            },
+            {
+                title: "Quá siêu! Một câu trả lời hoàn hảo!",
+                sub: "Tiếp tục giữ vững phong độ đỉnh cao này nhé!",
+                speech: "Quá siêu! Một câu trả lời hoàn hảo!"
+            },
+            {
+                title: "Đỉnh cao phân tử! Ghi điểm trọn vẹn!",
+                sub: "Chúc mừng bạn đã chinh phục thành công câu hỏi này!",
+                speech: "Đỉnh cao phân tử! Chúc mừng bạn ghi điểm trọn vẹn!"
+            }
+        ];
+
+        const ENCOURAGE_LIST = [
+            {
+                title: "Tiếc quá, chưa chính xác rồi! Đừng nản nhé!",
+                sub: "Xem hướng dẫn giải chi tiết bên dưới để nắm chắc công thức nha!",
+                speech: "Tiếc quá, chưa chính xác rồi! Đừng nản nhé, xem hướng dẫn giải bên dưới nha!"
+            },
+            {
+                title: "Gần đúng rồi, cố lên ở câu tiếp theo nhé!",
+                sub: "Mỗi lần vấp ngã là một lần ghi nhớ sâu hơn!",
+                speech: "Gần đúng rồi, cố lên ở câu tiếp theo nhé! Bạn làm được mà!"
+            },
+            {
+                title: "Chưa chuẩn rồi, cùng kiểm tra lại quy tắc nhé!",
+                sub: "Đọc kỹ phần giải thích bên dưới để ghi điểm ở câu sau nào!",
+                speech: "Chưa chuẩn rồi, không sao đâu, cùng xem hướng dẫn giải chi tiết bên dưới nhé!"
+            },
+            {
+                title: "Suýt nữa thì đúng rồi, giữ vững tinh thần nhé!",
+                sub: "Phòng thí nghiệm luôn chào đón những nỗ lực không ngừng!",
+                speech: "Suýt nữa thì đúng rồi, giữ vững tinh thần cho câu tiếp theo nhé!"
+            }
+        ];
+
+        // =========================================================================
+        // 3. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG
+        // =========================================================================
+        let config = {
+            selectedTopic: "ALL",
+            questionLimit: 40
+        };
+
+        let game = {
+            playerName: "Nhà Nghiên Cứu",
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            correctCount: 0,
+            combo: 0,
+            maxCombo: 0,
+            answered: false,
+            soundOn: true,
+            voiceOn: true,
+            lastSpeech: "",
+            elapsedSeconds: 0,
+            timerInterval: null,
+            records: [] // Lưu kết quả từng câu hỏi trong phiên chơi
+        };
+
+        // =========================================================================
+        // 4. GIỌNG NÓI TIẾNG VIỆT (WEB SPEECH API) & ÂM THANH (WEB AUDIO API)
+        // =========================================================================
+        let audioContext = null;
+        let viVoice = null;
+
+        function initVietnameseVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            viVoice =
+                voices.find(v => v.lang.toLowerCase().includes('vi') && (v.name.includes('Google') || v.name.includes('HoaiMy') || v.name.includes('NamMinh') || v.name.includes('Natural'))) ||
+                voices.find(v => v.lang.toLowerCase().includes('vi')) ||
+                null;
+        }
+
+        if ('speechSynthesis' in window) {
+            initVietnameseVoice();
+            window.speechSynthesis.onvoiceschanged = initVietnameseVoice;
+        }
+
+        function speakText(text) {
+            game.lastSpeech = text;
+            if (!game.voiceOn || !('speechSynthesis' in window)) return;
+
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'vi-VN';
+                if (viVoice) utter.voice = viVoice;
+                utter.rate = 1.04;
+                utter.pitch = 1.08;
+
+                const emojiEl = document.getElementById('feedback-emoji');
+                utter.onstart = () => emojiEl && emojiEl.classList.add('speaking-active');
+                utter.onend = () => emojiEl && emojiEl.classList.remove('speaking-active');
+                utter.onerror = () => emojiEl && emojiEl.classList.remove('speaking-active');
+
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                // Bỏ qua nếu trình duyệt chặn tự phát giọng nói
+            }
+        }
+
+        function replayVoice() {
+            if (!game.lastSpeech) return;
+            const oldState = game.voiceOn;
+            game.voiceOn = true;
+            speakText(game.lastSpeech);
+            game.voiceOn = oldState;
+        }
+
+        function toggleVoice() {
+            game.voiceOn = !game.voiceOn;
+            const icon = document.getElementById('voice-icon');
+            const label = document.getElementById('voice-text');
+            if (game.voiceOn) {
+                icon.textContent = '🗣️';
+                label.textContent = 'Giọng nói: Bật';
+                speakText("Đã bật giọng nói cổ vũ!");
+            } else {
+                icon.textContent = '🤐';
+                label.textContent = 'Giọng nói: Tắt';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        function ensureAudioCtx() {
+            if (!audioContext) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioContext = new Ctx();
+            }
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        }
+
+        function toggleSound() {
+            game.soundOn = !game.soundOn;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-text');
+            if (game.soundOn) {
+                icon.textContent = '🔊';
+                label.textContent = 'Âm thanh: Bật';
+                ensureAudioCtx();
+                playSfxClick();
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Âm thanh: Tắt';
+            }
+        }
+
+        function playTone(freq, type, duration, delay = 0, gainVal = 0.14) {
+            if (!game.soundOn) return;
+            try {
+                ensureAudioCtx();
+                if (!audioContext) return;
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioContext.currentTime + delay);
+                gain.gain.setValueAtTime(gainVal, audioContext.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.start(audioContext.currentTime + delay);
+                osc.stop(audioContext.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSfxClick() {
+            playTone(580, 'sine', 0.07, 0, 0.09);
+        }
+
+        function playSfxCorrect() {
+            playTone(523.25, 'triangle', 0.14, 0, 0.15);
+            playTone(659.25, 'triangle', 0.14, 0.08, 0.15);
+            playTone(783.99, 'triangle', 0.18, 0.16, 0.15);
+            playTone(1046.50, 'sine', 0.30, 0.24, 0.16);
+        }
+
+        function playSfxWrong() {
+            playTone(250, 'sawtooth', 0.18, 0, 0.08);
+            playTone(195, 'sawtooth', 0.28, 0.14, 0.08);
+        }
+
+        function playSfxVictory() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            const times = [0, 0.12, 0.24, 0.36, 0.54, 0.68];
+            const durs  = [0.14, 0.14, 0.14, 0.2, 0.14, 0.5];
+            notes.forEach((f, i) => playTone(f, 'triangle', durs[i], times[i], 0.16));
+        }
+
+        // =========================================================================
+        // 5. HIỆU ỨNG PHÁO GIẤY PHÂN TỬ (CANVAS CONFETTI)
+        // =========================================================================
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiRaf = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function spawnConfetti(count = 50) {
+            const palette = ['#34d399', '#818cf8', '#fbbf24', '#38bdf8', '#f472b6', '#a78bfa'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: confettiCanvas.width * (0.25 + Math.random() * 0.5),
+                    y: confettiCanvas.height * 0.42,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 1.15) * 14 - 3,
+                    r: Math.random() * 7 + 4,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    isCircle: Math.random() > 0.45,
+                    angle: Math.random() * 360,
+                    spin: (Math.random() - 0.5) * 14,
+                    gravity: 0.42,
+                    alpha: 1
+                });
+            }
+            if (!confettiRaf) renderConfetti();
+        }
+
+        function renderConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.985;
+                p.angle += p.spin;
+                p.alpha -= 0.013;
+
+                if (p.alpha <= 0) {
+                    confettiParticles.splice(idx, 1);
+                    return;
+                }
+
+                confettiCtx.save();
+                confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.angle * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+
+                if (p.isCircle) {
+                    confettiCtx.beginPath();
+                    confettiCtx.arc(0, 0, p.r * 0.7, 0, Math.PI * 2);
+                    confettiCtx.fill();
+                } else {
+                    confettiCtx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.55);
+                }
+                confettiCtx.restore();
+            });
+
+            if (confettiParticles.length > 0) {
+                confettiRaf = requestAnimationFrame(renderConfetti);
+            } else {
+                confettiRaf = null;
+            }
+        }
+
+        // =========================================================================
+        // 6. CẤU HÌNH MÀN HÌNH CHÀO MỪNG (CHỌN CHUYÊN ĐỀ & SỐ LƯỢNG CÂU)
+        // =========================================================================
+        function selectQuestionLimit(limit) {
+            playSfxClick();
+            config.questionLimit = limit;
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                const val = Number(btn.getAttribute('data-count'));
+                if (val === limit) {
+                    btn.className = "count-btn py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer transition";
+                } else {
+                    btn.className = "count-btn py-2 rounded-xl font-extrabold text-xs sm:text-sm border border-slate-700 bg-slate-950/60 text-slate-300 hover:border-indigo-400 cursor-pointer transition";
+                }
+            });
+            updateSelectedModeBadge();
+        }
+
+        function selectTopic(topicKey) {
+            playSfxClick();
+            config.selectedTopic = topicKey;
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                const key = btn.getAttribute('data-topic');
+                const isAll = (key === 'ALL');
+                if (key === topicKey) {
+                    btn.classList.remove('border-slate-700', 'bg-slate-950/60', 'border');
+                    btn.classList.add('border-2', 'border-emerald-400', isAll ? 'bg-gradient-to-r' : 'bg-emerald-500/15');
+                } else {
+                    btn.classList.remove('border-2', 'border-emerald-400', 'bg-emerald-500/15');
+                    btn.classList.add('border', 'border-slate-700', 'bg-slate-950/60');
+                }
+            });
+            updateSelectedModeBadge();
+        }
+
+        function updateSelectedModeBadge() {
+            const badge = document.getElementById('selected-mode-count');
+            if (config.selectedTopic === 'ALL') {
+                badge.textContent = `${config.questionLimit} câu hỏi tổng hợp`;
+            } else {
+                const count = QUESTIONS_DB.filter(q => q.topicId === config.selectedTopic).length;
+                badge.textContent = `Chuyên đề ${config.selectedTopic} (${count} câu)`;
+            }
+        }
+
+        // =========================================================================
+        // 7. LOGIC CHƠI GAME, ĐỒNG HỒ, CHẤM ĐIỂM & TỔNG KẾT
+        // =========================================================================
+        function switchScreen(id) {
+            ['screen-start', 'screen-quiz', 'screen-result'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildSessionQuestions() {
+            const shuffleQ = document.getElementById('opt-shuffle-q').checked;
+            const shuffleAns = document.getElementById('opt-shuffle-ans').checked;
+
+            let pool = (config.selectedTopic === 'ALL')
+                ? [...QUESTIONS_DB]
+                : QUESTIONS_DB.filter(q => q.topicId === config.selectedTopic);
+
+            if (shuffleQ) {
+                pool = shuffleArray(pool);
+            }
+
+            if (config.selectedTopic === 'ALL' && pool.length > config.questionLimit) {
+                pool = pool.slice(0, config.questionLimit);
+            }
+
+            return pool.map(q => {
+                if (!shuffleAns) {
+                    return { ...q, options: [...q.options] };
+                }
+                const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+                const mixed = shuffleArray(indexed);
+                return {
+                    ...q,
+                    options: mixed.map(m => m.text),
+                    correct: mixed.findIndex(m => m.isCorrect)
+                };
+            });
+        }
+
+        function formatSeconds(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            clearInterval(game.timerInterval);
+            game.elapsedSeconds = 0;
+            document.getElementById('timer-val').textContent = "00:00";
+            game.timerInterval = setInterval(() => {
+                game.elapsedSeconds++;
+                document.getElementById('timer-val').textContent = formatSeconds(game.elapsedSeconds);
+            }, 1000);
+        }
+
+        function startGame() {
+            ensureAudioCtx();
+            initVietnameseVoice();
+            playSfxClick();
+
+            const nameVal = document.getElementById('player-name').value.trim();
+            game.playerName = nameVal || "Nhà Di Truyền Học";
+            game.questions = buildSessionQuestions();
+            game.currentIndex = 0;
+            game.score = 0;
+            game.correctCount = 0;
+            game.combo = 0;
+            game.maxCombo = 0;
+            game.answered = false;
+            game.records = game.questions.map(q => ({
+                question: q,
+                selected: null,
+                isCorrect: null
+            }));
+
+            document.getElementById('early-finish-bar').classList.add('hidden');
+            startTimer();
+            switchScreen('screen-quiz');
+            renderCurrentQuestion();
+
+            speakText(`Chào mừng ${game.playerName} đến với phòng thí nghiệm sinh học phân tử! Bắt đầu thử thách thôi nào!`);
+        }
+
+        function restartCurrentMode() {
+            startGame();
+        }
+
+        function returnToMenu() {
+            playSfxClick();
+            clearInterval(game.timerInterval);
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            switchScreen('screen-start');
+        }
+
+        function confirmFinishEarly() {
+            playSfxClick();
+            document.getElementById('early-finish-bar').classList.remove('hidden');
+        }
+
+        function cancelFinishEarly() {
+            playSfxClick();
+            document.getElementById('early-finish-bar').classList.add('hidden');
+        }
+
+        function updateHeaderHud() {
+            const total = game.questions.length;
+            document.getElementById('q-current').textContent = game.currentIndex + 1;
+            document.getElementById('q-total').textContent = total;
+            document.getElementById('score-val').textContent = game.score;
+
+            const pct = ((game.currentIndex + 1) / total) * 100;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+
+            const comboPill = document.getElementById('combo-pill');
+            const comboVal = document.getElementById('combo-val');
+            if (game.combo >= 2) {
+                comboPill.classList.remove('hidden');
+                comboPill.classList.add('flex');
+                comboVal.textContent = game.combo;
+            } else {
+                comboPill.classList.add('hidden');
+                comboPill.classList.remove('flex');
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const q = game.questions[game.currentIndex];
+            game.answered = false;
+
+            const card = document.getElementById('quiz-card');
+            card.classList.remove('animate-shake', 'animate-pop');
+
+            document.getElementById('q-topic-badge').textContent = TOPIC_META[q.topicId].short;
+            document.getElementById('question-content').innerHTML = q.question;
+            document.getElementById('feedback-section').classList.add('hidden');
+
+            updateHeaderHud();
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `choice-btn-${idx}`;
+                btn.onclick = () => handleSelectChoice(idx);
+                btn.className = "btn-choice w-full text-left p-4 rounded-2xl border border-indigo-400/30 bg-slate-900/85 hover:border-emerald-400 hover:bg-slate-800/95 flex items-center gap-3.5 cursor-pointer group";
+
+                btn.innerHTML = `
+                    <span id="choice-badge-${idx}" class="w-9 h-9 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 group-hover:bg-emerald-400 group-hover:text-slate-950 group-hover:border-emerald-300 font-mono font-black text-base flex items-center justify-center flex-shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-semibold text-slate-100 text-sm sm:text-base leading-snug flex-grow">
+                        ${optText}
+                    </span>
+                    <span id="choice-mark-${idx}" class="text-xl flex-shrink-0"></span>
+                `;
+                container.appendChild(btn);
+            });
+
+            const nextLabel = document.getElementById('btn-next-label');
+            nextLabel.textContent = (game.currentIndex === game.questions.length - 1)
+                ? "Hoàn Thành & Xem Kết Quả"
+                : "Câu tiếp theo";
+        }
+
+        function handleSelectChoice(chosenIdx) {
+            if (game.answered) return;
+            game.answered = true;
+
+            const q = game.questions[game.currentIndex];
+            const isCorrect = (chosenIdx === q.correct);
+            const card = document.getElementById('quiz-card');
+
+            game.records[game.currentIndex] = {
+                question: q,
+                selected: chosenIdx,
+                isCorrect: isCorrect
+            };
+
+            // Khóa toàn bộ đáp án & tô màu phản hồi
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`choice-btn-${idx}`);
+                const badge = document.getElementById(`choice-badge-${idx}`);
+                const mark = document.getElementById(`choice-mark-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emerald-400', 'hover:bg-slate-800/95');
+
+                if (idx === q.correct) {
+                    btn.classList.remove('border-indigo-400/30', 'bg-slate-900/85');
+                    btn.classList.add('border-2', 'border-emerald-400', 'bg-emerald-950/75');
+                    badge.className = "w-9 h-9 rounded-xl bg-emerald-400 text-slate-950 font-mono font-black text-base flex items-center justify-center flex-shrink-0";
+                    mark.textContent = "✅";
+                } else if (idx === chosenIdx && !isCorrect) {
+                    btn.classList.remove('border-indigo-400/30', 'bg-slate-900/85');
+                    btn.classList.add('border-2', 'border-rose-400', 'bg-rose-950/75');
+                    badge.className = "w-9 h-9 rounded-xl bg-rose-500 text-white font-mono font-black text-base flex items-center justify-center flex-shrink-0";
+                    mark.textContent = "❌";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const banner = document.getElementById('feedback-banner');
+            const emoji = document.getElementById('feedback-emoji');
+            const heading = document.getElementById('feedback-heading');
+            const subtext = document.getElementById('feedback-subtext');
+
+            if (isCorrect) {
+                game.correctCount++;
+                game.combo++;
+                if (game.combo > game.maxCombo) game.maxCombo = game.combo;
+
+                const bonus = Math.min((game.combo - 1) * 10, 50);
+                game.score += (100 + bonus);
+
+                playSfxCorrect();
+                spawnConfetti(50);
+                card.classList.add('animate-pop');
+
+                const item = CHEER_LIST[Math.floor(Math.random() * CHEER_LIST.length)];
+                banner.className = "rounded-2xl p-4 mb-4 flex items-center justify-between gap-3 border border-emerald-400/50 bg-emerald-500/20 text-emerald-100";
+                emoji.textContent = game.combo >= 3 ? "🔥" : "🎉";
+                heading.textContent = item.title + ` (+${100 + bonus} điểm)`;
+                subtext.textContent = item.sub;
+
+                speakText(item.speech);
+            } else {
+                game.combo = 0;
+                playSfxWrong();
+                card.classList.add('animate-shake');
+
+                const item = ENCOURAGE_LIST[Math.floor(Math.random() * ENCOURAGE_LIST.length)];
+                banner.className = "rounded-2xl p-4 mb-4 flex items-center justify-between gap-3 border border-amber-400/50 bg-amber-500/15 text-amber-100";
+                emoji.textContent = "💪";
+                heading.textContent = item.title;
+                subtext.textContent = item.sub;
+
+                speakText(item.speech);
+            }
+
+            updateHeaderHud();
+
+            document.getElementById('solution-content').innerHTML = q.explanation;
+            const fbSection = document.getElementById('feedback-section');
+            fbSection.classList.remove('hidden');
+
+            setTimeout(() => {
+                fbSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 120);
+        }
+
+        function nextQuestion() {
+            playSfxClick();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (game.currentIndex < game.questions.length - 1) {
+                game.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            clearInterval(game.timerInterval);
+            switchScreen('screen-result');
+            playSfxVictory();
+            spawnConfetti(110);
+
+            const total = game.questions.length;
+            const accuracy = total > 0 ? Math.round((game.correctCount / total) * 100) : 0;
+
+            document.getElementById('result-player').textContent = game.playerName;
+            document.getElementById('stat-correct').textContent = game.correctCount;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('stat-score').textContent = game.score;
+            document.getElementById('stat-combo').textContent = game.maxCombo;
+            document.getElementById('stat-time').textContent = formatSeconds(game.elapsedSeconds);
+
+            // Xác định danh hiệu theo % độ chính xác
+            const badgeIcon = document.querySelector('#result-badge-icon div');
+            const rankTitle = document.getElementById('result-rank-title');
+            let finalVoice = "";
+
+            if (accuracy >= 85) {
+                badgeIcon.textContent = "👑";
+                rankTitle.textContent = "Giáo Sư Di Truyền Phân Tử";
+                finalVoice = `Chúc mừng ${game.playerName}! Bạn đạt độ chính xác ${accuracy} phần trăm và nhận danh hiệu Giáo Sư Di Truyền Phân Tử! Quá xuất sắc!`;
+            } else if (accuracy >= 65) {
+                badgeIcon.textContent = "🧬";
+                rankTitle.textContent = "Chuyên Gia Giải Mã Gene";
+                finalVoice = `Chúc mừng ${game.playerName} đạt ${accuracy} phần trăm với danh hiệu Chuyên Gia Giải Mã Gene! Rất ấn tượng!`;
+            } else if (accuracy >= 45) {
+                badgeIcon.textContent = "🔬";
+                rankTitle.textContent = "Nhà Nghiên Cứu Triển Vọng";
+                finalVoice = `Hoàn thành thí nghiệm! ${game.playerName} đạt ${accuracy} phần trăm với danh hiệu Nhà Nghiên Cứu Triển Vọng. Hãy xem lại các câu sai để bứt phá nhé!`;
+            } else {
+                badgeIcon.textContent = "🧪";
+                rankTitle.textContent = "Tân Binh Phòng Lab";
+                finalVoice = `Cố lên ${game.playerName}! Bạn đạt ${accuracy} phần trăm. Hãy bấm vào từng ô câu hỏi bên dưới để xem hướng dẫn giải chi tiết và thử lại nhé!`;
+            }
+
+            speakText(finalVoice);
+
+            // Phân tích điểm mạnh / yếu theo từng chuyên đề có mặt trong phiên chơi
+            const analyticsContainer = document.getElementById('topic-analytics-list');
+            analyticsContainer.innerHTML = '';
+
+            Object.keys(TOPIC_META).forEach(tKey => {
+                const topicRecords = game.records.filter(r => r.question.topicId === tKey);
+                if (topicRecords.length === 0) return;
+
+                const tCorrect = topicRecords.filter(r => r.isCorrect === true).length;
+                const tPct = Math.round((tCorrect / topicRecords.length) * 100);
+
+                let barColor = "bg-rose-500";
+                let statusTag = "Cần ôn thêm";
+                let tagClass = "text-rose-300 bg-rose-500/15 border-rose-400/30";
+
+                if (tPct >= 80) {
+                    barColor = "bg-emerald-400";
+                    statusTag = "Thế mạnh";
+                    tagClass = "text-emerald-300 bg-emerald-500/15 border-emerald-400/30";
+                } else if (tPct >= 50) {
+                    barColor = "bg-amber-400";
+                    statusTag = "Khá tốt";
+                    tagClass = "text-amber-300 bg-amber-500/15 border-amber-400/30";
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-950/75 border border-slate-800 rounded-xl p-3";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-bold text-slate-200 truncate">${TOPIC_META[tKey].short}</span>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${tagClass} flex-shrink-0">
+                            ${statusTag} (${tCorrect}/${topicRecords.length})
+                        </span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${tPct}%;"></div>
+                    </div>
+                `;
+                analyticsContainer.appendChild(card);
+            });
+
+            // Dựng bảng lưới 40 ô câu hỏi
+            const reviewGrid = document.getElementById('review-grid');
+            const detailPanel = document.getElementById('review-detail-panel');
+            reviewGrid.innerHTML = '';
+            detailPanel.classList.add('hidden');
+
+            game.records.forEach((rec, idx) => {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.textContent = idx + 1;
+
+                if (rec.isCorrect === true) {
+                    cell.className = "py-2 rounded-xl font-mono font-bold text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 hover:bg-emerald-500/35 transition cursor-pointer";
+                } else if (rec.isCorrect === false) {
+                    cell.className = "py-2 rounded-xl font-mono font-bold text-xs bg-rose-500/20 text-rose-300 border border-rose-400/50 hover:bg-rose-500/35 transition cursor-pointer";
+                } else {
+                    cell.className = "py-2 rounded-xl font-mono font-bold text-xs bg-slate-800/80 text-slate-400 border border-slate-700 hover:bg-slate-700 transition cursor-pointer";
+                }
+
+                cell.onclick = () => {
+                    playSfxClick();
+                    const letters = ['A', 'B', 'C', 'D'];
+                    const q = rec.question;
+                    detailPanel.classList.remove('hidden');
+
+                    let userChoiceHtml = `<span class="text-slate-400">Chưa trả lời</span>`;
+                    if (rec.selected !== null) {
+                        userChoiceHtml = `<span class="${rec.isCorrect ? 'text-emerald-300' : 'text-rose-300'} font-bold">${letters[rec.selected]}. ${q.options[rec.selected]} ${rec.isCorrect ? '✅' : '❌'}</span>`;
+                    }
+
+                    detailPanel.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-indigo-300">Câu ${idx + 1} • ${TOPIC_META[q.topicId].full}</span>
+                        </div>
+                        <div class="font-bold text-white text-sm sm:text-base">${q.question}</div>
+                        <div>• Lựa chọn của bạn: ${userChoiceHtml}</div>
+                        <div>• Đáp án đúng: <span class="text-emerald-300 font-bold">${letters[q.correct]}. ${q.options[q.correct]}</span></div>
+                        <div class="pt-2 border-t border-slate-800 text-slate-200 space-y-1">
+                            <div class="font-extrabold text-amber-300 text-xs uppercase">💡 Hướng dẫn giải chi tiết:</div>
+                            ${q.explanation}
+                        </div>
+                    `;
+                };
+
+                reviewGrid.appendChild(cell);
+            });
+        }
+
+        // Nhấn Enter tại ô nhập tên để bắt đầu ngay
+        document.getElementById('player-name').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') startGame();
+        });
+    </script>
+</body>
+</html>
