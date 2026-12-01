@@ -158,53 +158,30 @@
                         <div class="flex gap-2">
                             <select id="class-select" onchange="handleClassSelect()"
                                 class="w-1/2 px-3 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-semibold text-slate-700">
+                                <option value="">-- Chọn lớp --</option>
                                 <option value="12A4">12A4</option>
                                 <option value="12A5">12A5</option>
-                                <option value="12A1">12A1</option>
-                                <option value="12A2">12A2</option>
-                                <option value="12A3">12A3</option>
-                                <option value="12A6">12A6</option>
-                                <option value="12A7">12A7</option>
-                                <option value="12A8">12A8</option>
-                                <option value="custom">Tự nhập...</option>
+                                <option value="custom">Khác (Tự nhập)</option>
                             </select>
-                            <input type="text" id="student-class" value="12A4" placeholder="Nhập lớp..."
-                                class="w-1/2 px-3 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-semibold">
+                            <input type="text" id="student-class" value="" placeholder="Chọn hoặc nhập lớp..." readonly
+                                class="w-1/2 px-3 py-3 rounded-xl border border-slate-300 bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-semibold text-slate-700">
                         </div>
                     </div>
                 </div>
 
-                <!-- Game Mode Selection -->
-                <div class="mb-6">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                        <i class="fa-solid fa-sliders text-amber-600 mr-1"></i> Chế độ luyện tập
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="quiz-mode" value="standard" checked class="peer sr-only">
-                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-teal-600 peer-checked:bg-teal-50/70 transition flex items-start gap-3">
-                                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 mt-0.5">
-                                    <i class="fa-solid fa-list-ol"></i>
-                                </div>
-                                <div>
-                                    <div class="font-bold text-sm text-slate-900">Thứ tự chuẩn (Câu 1 → 25)</div>
-                                    <div class="text-xs text-slate-500 mt-0.5">5 câu Phân ly, 15 câu PLĐL Biết/Hiểu &amp; 5 câu Vận dụng thấp.</div>
-                                </div>
-                            </div>
-                        </label>
-
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="quiz-mode" value="shuffle" class="peer sr-only">
-                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition flex items-start gap-3">
-                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-                                    <i class="fa-solid fa-shuffle"></i>
-                                </div>
-                                <div>
-                                    <div class="font-bold text-sm text-slate-900">Trộn ngẫu nhiên câu &amp; đáp án</div>
-                                    <div class="text-xs text-slate-500 mt-0.5">Thử thách phản xạ nhanh, chống học vẹt.</div>
-                                </div>
-                            </div>
-                        </label>
+                <!-- Mandatory Shuffle Mode Notice -->
+                <div class="mb-6 p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-50/90 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm text-amber-950 flex flex-wrap items-center gap-2">
+                            <span>Chế độ thi bắt buộc: Đề Xáo Trộn Tự Động (25 Câu)</span>
+                            <span class="px-2 py-0.5 rounded-md bg-amber-200 text-amber-900 text-[11px] font-extrabold uppercase">Chống sao chép</span>
+                        </div>
+                        <p class="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
+                            Mỗi lượt làm bài sẽ tự động <strong>xáo trộn thứ tự toàn bộ 25 câu hỏi</strong> và <strong>xáo trộn ngẫu nhiên 4 đáp án A, B, C, D</strong>. Kết quả được ghi nhận tự động vào bảng điểm lớp.
+                        </p>
                     </div>
                 </div>
 
@@ -213,7 +190,7 @@
                     <button onclick="startQuiz('all')"
                         class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-display font-bold text-base sm:text-lg btn-3d flex items-center justify-center gap-2.5 shadow-lg shadow-teal-600/25">
                         <i class="fa-solid fa-play"></i>
-                        <span>BẮT ĐẦU CHINH PHỤC (25 CÂU)</span>
+                        <span>VÀO THI ĐỀ XÁO TRỘN (25 CÂU)</span>
                     </button>
 
                     <button onclick="exportWordDoc()"
@@ -249,18 +226,74 @@
                 </div>
             </div>
 
-            <!-- History Section (localStorage) -->
-            <div id="history-container" class="glass-card rounded-2xl p-4 sm:p-5 hidden">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-sky-600"></i>
-                        <span>Lịch sử luyện tập gần đây</span>
-                    </h3>
-                    <button onclick="clearHistory()" class="text-xs text-rose-600 hover:underline font-semibold">
-                        Xóa lịch sử
-                    </button>
+            <!-- Student Results Leaderboard / Registry (Start Screen) -->
+            <div id="records-panel-home" class="glass-card rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-500"></i>
+                            <span>Bảng Ghi Nhận Kết Quả Học Sinh</span>
+                            <span id="records-total-badge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">0 lượt</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Tự động lưu kết quả nộp bài của học sinh trên thiết bị này</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportRecordsCSV()"
+                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Xuất Excel/CSV</span>
+                        </button>
+                        <button onclick="exportRecordsWord()"
+                            class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-file-word"></i>
+                            <span>Xuất Bảng Điểm (.doc)</span>
+                        </button>
+                        <button onclick="openDeleteModal()"
+                            class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Xóa dữ liệu</span>
+                        </button>
+                    </div>
                 </div>
-                <div id="history-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+
+                <!-- Filter & Search Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+                    <div class="sm:col-span-2 relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+                        <input type="text" id="filter-search-name" oninput="renderStudentRecords()" placeholder="Tìm kiếm theo họ và tên học sinh..."
+                            class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <select id="filter-class-select" onchange="renderStudentRecords()"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="ALL">Lọc theo lớp: Tất cả lớp</option>
+                            <option value="12A4">Lớp 12A4</option>
+                            <option value="12A5">Lớp 12A5</option>
+                            <option value="OTHER">Các lớp khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Records Table -->
+                <div id="records-table-wrapper" class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
+                                <th class="py-2.5 px-3 text-center w-12">STT</th>
+                                <th class="py-2.5 px-3">Họ và tên học sinh</th>
+                                <th class="py-2.5 px-3 text-center">Lớp</th>
+                                <th class="py-2.5 px-3 text-center">Số câu đúng</th>
+                                <th class="py-2.5 px-3 text-center">Điểm (10)</th>
+                                <th class="py-2.5 px-3 text-center">Thời gian</th>
+                                <th class="py-2.5 px-3 text-right">Ngày giờ nộp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-tbody" class="divide-y divide-slate-100">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -281,7 +314,7 @@
                         </span>
                     </div>
 
-                    <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center gap-2 sm:gap-2.5 text-xs sm:text-sm font-bold">
                         <div class="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
                             <i class="fa-solid fa-star"></i>
                             <span id="live-score">0 điểm</span>
@@ -290,6 +323,11 @@
                             <i class="fa-regular fa-clock"></i>
                             <span id="live-timer">00:00</span>
                         </div>
+                        <button onclick="openSubmitConfirmModal()" title="Nộp bài và ghi nhận điểm ngay"
+                            class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Nộp bài</span>
+                        </button>
                     </div>
                 </div>
 
@@ -303,7 +341,7 @@
                     <span id="q-type-tag" class="font-semibold text-cyan-800">
                         <i class="fa-solid fa-tag mr-1"></i> Dạng: Tìm số loại giao tử của kiểu gene
                     </span>
-                    <span id="student-badge" class="font-medium truncate max-w-[160px]"></span>
+                    <span id="student-badge" class="font-bold text-teal-800 truncate max-w-[190px]"></span>
                 </div>
             </div>
 
@@ -438,6 +476,49 @@
                 </div>
             </div>
 
+            <!-- Summary Screen: Student Results Registry Mirror -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-teal-600"></i>
+                            <span>Bảng Ghi Nhận Kết Quả Học Sinh Đã Nộp Bài</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Kết quả của bạn vừa được ghi nhận tự động vào danh sách dưới đây</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportRecordsCSV()"
+                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Xuất Excel/CSV</span>
+                        </button>
+                        <button onclick="exportRecordsWord()"
+                            class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-file-word"></i>
+                            <span>Xuất Bảng Điểm (.doc)</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
+                                <th class="py-2.5 px-3 text-center w-12">STT</th>
+                                <th class="py-2.5 px-3">Họ và tên học sinh</th>
+                                <th class="py-2.5 px-3 text-center">Lớp</th>
+                                <th class="py-2.5 px-3 text-center">Số câu đúng</th>
+                                <th class="py-2.5 px-3 text-center">Điểm (10)</th>
+                                <th class="py-2.5 px-3 text-center">Thời gian</th>
+                                <th class="py-2.5 px-3 text-right">Ngày giờ nộp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-records-tbody" class="divide-y divide-slate-100">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- Review Wrong Questions Section -->
             <div id="wrong-review-section" class="glass-card rounded-3xl p-5 sm:p-7 hidden">
                 <h3 class="font-display font-bold text-lg text-rose-700 mb-4 flex items-center gap-2">
@@ -451,6 +532,64 @@
         </section>
 
     </main>
+
+    <!-- Custom Modal 1: Teacher Password Confirmation for Clearing Records (No alert/confirm used) -->
+    <div id="modal-delete-records" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">Xác nhận xóa dữ liệu kết quả</h4>
+                    <p class="text-xs text-slate-500">Chỉ dành cho giáo viên quản lý lớp</p>
+                </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+                Hành động này sẽ xóa toàn bộ danh sách điểm đã ghi nhận của học sinh trên trình duyệt. Vui lòng nhập mật khẩu giáo viên (<strong>123456</strong>) để xác nhận:
+            </p>
+            <input type="password" id="teacher-pwd-input" placeholder="Nhập mật khẩu giáo viên..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500 mb-4">
+            <div class="flex items-center justify-end gap-2.5">
+                <button onclick="closeDeleteModal()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                    Hủy bỏ
+                </button>
+                <button onclick="confirmClearRecords()"
+                    class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                    Xác nhận xóa sạch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal 2: Early Submit Confirmation (No alert/confirm used) -->
+    <div id="modal-submit-early" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">Xác nhận nộp bài sớm?</h4>
+                    <p class="text-xs text-slate-500" id="early-submit-progress-text">Bạn đã hoàn thành 0/25 câu</p>
+                </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+                Các câu hỏi chưa trả lời sẽ được tính là chưa đúng. Hệ thống sẽ chấm điểm và ghi nhận kết quả của bạn vào bảng điểm ngay bây giờ.
+            </p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button onclick="closeSubmitConfirmModal()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                    Tiếp tục làm bài
+                </button>
+                <button onclick="confirmEarlySubmit()"
+                    class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                    Nộp bài &amp; Ghi điểm
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Author Attribution Footer -->
     <footer class="w-full bg-slate-900 text-slate-300 py-4 px-4 mt-8 border-t border-slate-800">
@@ -910,19 +1049,118 @@
         let elapsedSeconds = 0;
         let lastMCQuote = "";
         let vietnameseMaleVoice = null;
+        let currentQuizModeType = 'all'; // 'all' | 'wrong'
 
         // Audio Context for Web Audio API
-        let audioCtx = null;
-
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) {
-                    audioCtx = new AudioContext();
-                }
+        // Class Select Handler (12A4, 12A5 or Custom)
+        function handleClassSelect() {
+            const sel = document.getElementById('class-select').value;
+            const inp = document.getElementById('student-class');
+            if (sel === 'custom') {
+                inp.readOnly = false;
+                inp.value = '';
+                inp.placeholder = 'Nhập tên lớp (VD: 12A1)...';
+                inp.classList.remove('bg-slate-100');
+                inp.classList.add('bg-white');
+                inp.focus();
+            } else if (sel === '') {
+                inp.readOnly = true;
+                inp.value = '';
+                inp.placeholder = 'Chọn hoặc nhập lớp...';
+                inp.classList.add('bg-slate-100');
+                inp.classList.remove('bg-white');
+            } else {
+                inp.readOnly = true;
+                inp.value = sel;
+                inp.classList.add('bg-slate-100');
+                inp.classList.remove('bg-white');
             }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
+        }
+
+        // Shuffle Helper (Fisher-Yates)
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Always Shuffle Questions & Options (Mandatory Anti-Cheating Shuffle Mode)
+        function buildShuffledQuizQuestions(sourceList) {
+            let list = sourceList.map(q => ({
+                ...q,
+                options: [...q.options]
+            }));
+
+            list = shuffleArray(list);
+            list = list.map(q => {
+                const correctText = q.options[q.correctIndex];
+                const shuffledOpts = shuffleArray(q.options);
+                const newCorrectIdx = shuffledOpts.indexOf(correctText);
+                return {
+                    ...q,
+                    options: shuffledOpts,
+                    correctIndex: newCorrectIdx
+                };
+            });
+            return list;
+        }
+
+        // Start Quiz (Enforces Student Name & Class + Mandatory Shuffle Mode)
+        function startQuiz(type) {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classSelectVal = document.getElementById('class-select').value;
+            const classInput = document.getElementById('student-class').value.trim();
+
+            if (!nameInput || nameInput.length < 2) {
+                showToast("⚠️ Vui lòng nhập đầy đủ Họ và tên học sinh trước khi vào thi!");
+                document.getElementById('student-name').focus();
+                return;
+            }
+            if (!classSelectVal || !classInput) {
+                showToast("⚠️ Vui lòng chọn Lớp (12A4, 12A5 hoặc Khác) trước khi bắt đầu!");
+                if (classSelectVal === 'custom') {
+                    document.getElementById('student-class').focus();
+                } else {
+                    document.getElementById('class-select').focus();
+                }
+                return;
+            }
+
+            initAudio();
+            currentQuizModeType = type;
+
+            if (type === 'wrong') {
+                const wrongOriginalQuestions = userAnswers
+                    .filter(item => !item.isCorrect)
+                    .map(item => QUESTION_BANK.find(q => q.id === item.question.id));
+                if (wrongOriginalQuestions.length === 0) return;
+                currentQuestions = buildShuffledQuizQuestions(wrongOriginalQuestions);
+            } else {
+                currentQuestions = buildShuffledQuizQuestions(QUESTION_BANK);
+            }
+
+            currentIndex = 0;
+            score = 0;
+            userAnswers = [];
+            elapsedSeconds = 0;
+
+            document.getElementById('student-badge').textContent = `${nameInput} • Lớp ${classInput}`;
+            document.getElementById('live-score').textContent = `0 điểm`;
+            document.getElementById('live-timer').textContent = `00:00`;
+
+            // Switch Screens
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-summary').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            startTimer();
+            renderQuestion();
+
+            if (mcEnabled) {
+                speakMC(`Chào mừng ${nameInput} lớp ${classInput} bước vào đề thi xáo trộn 25 câu di truyền Mendel! Chúc em đạt điểm cao nhất!`);
             }
         }
 
@@ -1338,6 +1576,36 @@
             }
         }
 
+        // Early Submit Handlers
+        function openSubmitConfirmModal() {
+            const answeredCount = userAnswers.length;
+            const total = currentQuestions.length;
+            document.getElementById('early-submit-progress-text').textContent =
+                `Bạn đã trả lời ${answeredCount}/${total} câu hỏi (Đang đúng ${score} câu).`;
+            document.getElementById('modal-submit-early').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirmModal() {
+            document.getElementById('modal-submit-early').classList.add('hidden');
+        }
+
+        function confirmEarlySubmit() {
+            closeSubmitConfirmModal();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            // Fill remaining unanswered questions as incorrect so stats are complete
+            const answeredIds = new Set(userAnswers.map(a => a.question.id));
+            currentQuestions.forEach(q => {
+                if (!answeredIds.has(q.id)) {
+                    userAnswers.push({
+                        question: q,
+                        selectedIndex: -1,
+                        isCorrect: false
+                    });
+                }
+            });
+            finishQuiz();
+        }
+
         // Finish Quiz & Show Summary
         function finishQuiz() {
             clearInterval(timerInterval);
@@ -1348,10 +1616,10 @@
             const score10 = ((score / total) * 10).toFixed(1);
 
             const studentName = document.getElementById('student-name').value.trim();
-            const studentClass = document.getElementById('student-class').value.trim();
+            const studentClass = document.getElementById('student-class').value.trim().toUpperCase();
 
             document.getElementById('sum-student-name').textContent = studentName;
-            document.getElementById('sum-student-class').textContent = `Lớp: ${studentClass}`;
+            document.getElementById('sum-student-class').textContent = `Lớp: ${studentClass} • Chế độ: Đề xáo trộn`;
             document.getElementById('sum-score-10').textContent = score10;
             document.getElementById('sum-correct').textContent = `${score}/${total}`;
             document.getElementById('sum-wrong').textContent = wrongCount;
@@ -1411,6 +1679,9 @@
                 const letters = ['A', 'B', 'C', 'D'];
                 userAnswers.filter(a => !a.isCorrect).forEach((item, idx) => {
                     const q = item.question;
+                    const chosenText = item.selectedIndex >= 0
+                        ? `${letters[item.selectedIndex]}. ${q.options[item.selectedIndex]}`
+                        : `Chưa chọn đáp án (Nộp bài sớm)`;
                     const card = document.createElement('div');
                     card.className = 'p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2';
                     card.innerHTML = `
@@ -1428,7 +1699,7 @@
                         <div class="text-sm font-bold text-slate-900">${q.question}</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             <div class="p-2.5 rounded-xl bg-rose-100/80 text-rose-900 font-semibold">
-                                <i class="fa-solid fa-xmark mr-1"></i> Bạn chọn: ${letters[item.selectedIndex]}. ${q.options[item.selectedIndex]}
+                                <i class="fa-solid fa-xmark mr-1"></i> Bạn chọn: ${chosenText}
                             </div>
                             <div class="p-2.5 rounded-xl bg-emerald-100/90 text-emerald-900 font-semibold">
                                 <i class="fa-solid fa-check mr-1"></i> Đáp án đúng: ${letters[q.correctIndex]}. ${q.options[q.correctIndex]}
@@ -1445,15 +1716,30 @@
                 reviewSection.classList.add('hidden');
             }
 
-            // Save to localStorage (only full 20-question runs or all runs)
-            saveHistory({
-                name: studentName,
-                className: studentClass,
-                score: `${score}/${total}`,
-                score10: score10,
-                time: formatTime(elapsedSeconds),
-                date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
-            });
+            // Record student submission result into localStorage (for full 25-question shuffled exam)
+            if (currentQuizModeType === 'all') {
+                saveStudentRecord({
+                    id: Date.now(),
+                    name: studentName,
+                    className: studentClass,
+                    correctCount: score,
+                    totalCount: total,
+                    score10: score10,
+                    timeText: formatTime(elapsedSeconds),
+                    elapsedSeconds: elapsedSeconds,
+                    submittedAt: new Date().toLocaleString('vi-VN', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric'
+                    })
+                });
+                showToast(`✅ Đã ghi nhận kết quả của ${studentName} (${studentClass}): ${score10} điểm!`);
+            }
+
+            renderStudentRecords();
 
             // Switch Screen
             document.getElementById('screen-quiz').classList.add('hidden');
@@ -1481,66 +1767,267 @@
             document.getElementById('screen-quiz').classList.add('hidden');
             document.getElementById('screen-summary').classList.add('hidden');
             document.getElementById('screen-start').classList.remove('hidden');
-            renderHistory();
+            renderStudentRecords();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // LocalStorage History Management
-        const STORAGE_KEY = 'mendel_quiz_history_v1';
+        // LocalStorage Student Results Registry Management
+        const STORAGE_KEY = 'mendel_student_records_v2';
 
-        function saveHistory(record) {
+        function getStudentRecords() {
             try {
-                const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) {
+                console.warn("LocalStorage read error:", e);
+                return [];
+            }
+        }
+
+        function saveStudentRecord(record) {
+            try {
+                const existing = getStudentRecords();
                 existing.unshift(record);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 10)));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 200)));
             } catch (e) {
                 console.warn("LocalStorage save error:", e);
             }
         }
 
-        function renderHistory() {
-            try {
-                const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-                const container = document.getElementById('history-container');
-                const list = document.getElementById('history-list');
+        function renderStudentRecords() {
+            const allRecords = getStudentRecords();
+            const totalBadge = document.getElementById('records-total-badge');
+            if (totalBadge) {
+                totalBadge.textContent = `${allRecords.length} lượt nộp`;
+            }
 
-                if (existing.length === 0) {
-                    container.classList.add('hidden');
-                    return;
+            const searchInput = document.getElementById('filter-search-name');
+            const classFilterSelect = document.getElementById('filter-class-select');
+            const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const classFilter = classFilterSelect ? classFilterSelect.value : 'ALL';
+
+            const filtered = allRecords.filter(rec => {
+                const matchName = !keyword || rec.name.toLowerCase().includes(keyword);
+                let matchClass = true;
+                if (classFilter === '12A4') {
+                    matchClass = rec.className.toUpperCase() === '12A4';
+                } else if (classFilter === '12A5') {
+                    matchClass = rec.className.toUpperCase() === '12A5';
+                } else if (classFilter === 'OTHER') {
+                    const up = rec.className.toUpperCase();
+                    matchClass = up !== '12A4' && up !== '12A5';
                 }
+                return matchName && matchClass;
+            });
 
-                container.classList.remove('hidden');
-                list.innerHTML = '';
-                existing.forEach(item => {
-                    const row = document.createElement('div');
-                    row.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs';
-                    row.innerHTML = `
-                        <div>
-                            <span class="font-bold text-slate-900">${item.name}</span>
-                            <span class="text-slate-500 ml-1">(${item.className})</span>
-                            <div class="text-[11px] text-slate-400">${item.date} • Thời gian: ${item.time}</div>
-                        </div>
-                        <div class="text-right">
-                            <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 font-extrabold">
-                                ${item.score10} điểm
-                            </span>
-                            <div class="text-[11px] text-slate-500 mt-0.5">(${item.score} câu)</div>
-                        </div>
+            // Populate Home Table
+            const homeTbody = document.getElementById('records-tbody');
+            if (homeTbody) {
+                if (filtered.length === 0) {
+                    homeTbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="py-6 px-4 text-center text-slate-400 text-xs sm:text-sm italic">
+                                ${allRecords.length === 0
+                                    ? 'Chưa có học sinh nào nộp bài. Hãy nhập Họ tên, Lớp và bắt đầu thi để ghi nhận kết quả!'
+                                    : 'Không tìm thấy kết quả học sinh phù hợp với bộ lọc hiện tại.'}
+                            </td>
+                        </tr>
                     `;
-                    list.appendChild(row);
-                });
-            } catch (e) {
-                console.warn("LocalStorage read error:", e);
+                } else {
+                    homeTbody.innerHTML = filtered.map((rec, idx) => buildRecordRowHtml(rec, idx + 1)).join('');
+                }
+            }
+
+            // Populate Summary Table (shows latest 15 submissions)
+            const summaryTbody = document.getElementById('summary-records-tbody');
+            if (summaryTbody) {
+                if (allRecords.length === 0) {
+                    summaryTbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="py-5 px-4 text-center text-slate-400 text-xs italic">
+                                Chưa có dữ liệu nộp bài chính thức (25 câu).
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    summaryTbody.innerHTML = allRecords.slice(0, 15).map((rec, idx) => buildRecordRowHtml(rec, idx + 1)).join('');
+                }
             }
         }
 
-        function clearHistory() {
-            localStorage.removeItem(STORAGE_KEY);
-            renderHistory();
-            showToast("Đã xóa lịch sử luyện tập!");
+        function buildRecordRowHtml(rec, stt) {
+            const scoreNum = parseFloat(rec.score10);
+            let badgeClass = 'bg-slate-100 text-slate-800';
+            if (scoreNum >= 8.0) badgeClass = 'bg-emerald-100 text-emerald-800';
+            else if (scoreNum >= 5.0) badgeClass = 'bg-amber-100 text-amber-800';
+            else badgeClass = 'bg-rose-100 text-rose-800';
+
+            return `
+                <tr class="hover:bg-slate-50/90 transition">
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-500">${stt}</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(rec.name)}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold text-xs">${escapeHtml(rec.className)}</span>
+                    </td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-slate-700">${rec.correctCount}/${rec.totalCount}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        <span class="px-2.5 py-0.5 rounded-lg font-extrabold text-xs ${badgeClass}">${rec.score10}</span>
+                    </td>
+                    <td class="py-2.5 px-3 text-center font-mono text-xs text-slate-600">${rec.timeText}</td>
+                    <td class="py-2.5 px-3 text-right text-xs text-slate-500 whitespace-nowrap">${rec.submittedAt}</td>
+                </tr>
+            `;
         }
 
-        // Export 20 Questions & Detailed Answers to Word (.doc) in Times New Roman
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Teacher Password Modal for Clearing Records
+        function openDeleteModal() {
+            const allRecords = getStudentRecords();
+            if (allRecords.length === 0) {
+                showToast("Bảng kết quả hiện đang trống!");
+                return;
+            }
+            document.getElementById('teacher-pwd-input').value = '';
+            document.getElementById('modal-delete-records').classList.remove('hidden');
+            setTimeout(() => document.getElementById('teacher-pwd-input').focus(), 100);
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('modal-delete-records').classList.add('hidden');
+        }
+
+        function confirmClearRecords() {
+            const pwd = document.getElementById('teacher-pwd-input').value.trim();
+            if (pwd !== '123456') {
+                showToast("❌ Mật khẩu giáo viên không chính xác!");
+                document.getElementById('teacher-pwd-input').focus();
+                return;
+            }
+            localStorage.removeItem(STORAGE_KEY);
+            closeDeleteModal();
+            renderStudentRecords();
+            showToast("🗑️ Đã xóa toàn bộ dữ liệu kết quả học sinh!");
+        }
+
+        // Export Student Records to CSV/Excel (UTF-8 BOM)
+        function exportRecordsCSV() {
+            const records = getStudentRecords();
+            if (records.length === 0) {
+                showToast("Chưa có dữ liệu kết quả học sinh để xuất!");
+                return;
+            }
+
+            const headers = ['STT', 'Họ và tên học sinh', 'Lớp', 'Số câu đúng', 'Tổng số câu', 'Điểm thang 10', 'Thời gian làm bài', 'Ngày giờ nộp bài'];
+            const rows = records.map((rec, idx) => [
+                idx + 1,
+                `"${rec.name.replace(/"/g, '""')}"`,
+                `"${rec.className.replace(/"/g, '""')}"`,
+                rec.correctCount,
+                rec.totalCount,
+                rec.score10,
+                `"${rec.timeText}"`,
+                `"${rec.submittedAt}"`
+            ].join(','));
+
+            const csvContent = '\ufeff' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Ket_Qua_Quy_Luat_Mendel_Lop_12.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("📊 Đang tải xuống bảng điểm Excel/CSV!");
+        }
+
+        // Export Student Records to Word (.doc) in Times New Roman
+        function exportRecordsWord() {
+            const records = getStudentRecords();
+            if (records.length === 0) {
+                showToast("Chưa có dữ liệu kết quả học sinh để xuất!");
+                return;
+            }
+
+            const rowsHtml = records.map((rec, idx) => `
+                <tr>
+                    <td style="border: 1px solid #000; padding: 5pt; text-align: center;">${idx + 1}</td>
+                    <td style="border: 1px solid #000; padding: 5pt;"><b>${escapeHtml(rec.name)}</b></td>
+                    <td style="border: 1px solid #000; padding: 5pt; text-align: center;">${escapeHtml(rec.className)}</td>
+                    <td style="border: 1px solid #000; padding: 5pt; text-align: center;">${rec.correctCount}/${rec.totalCount}</td>
+                    <td style="border: 1px solid #000; padding: 5pt; text-align: center;"><b>${rec.score10}</b></td>
+                    <td style="border: 1px solid #000; padding: 5pt; text-align: center;">${rec.timeText}</td>
+                    <td style="border: 1px solid #000; padding: 5pt; text-align: center;">${rec.submittedAt}</td>
+                </tr>
+            `).join('');
+
+            const docHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>Bảng Ghi Nhận Kết Quả Học Sinh - Quy Luật Mendel</title>
+                    <style>
+                        body {
+                            font-family: 'Times New Roman', Times, serif;
+                            font-size: 12pt;
+                            line-height: 1.4;
+                            color: #000000;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div style="text-align: center; margin-bottom: 14pt;">
+                        <p style="margin: 0; font-size: 12pt; font-weight: bold;">TRƯỜNG THPT VÕ THỊ SÁU • TỔ SINH HỌC</p>
+                        <p style="margin: 2pt 0; font-size: 11pt; font-style: italic;">Giáo viên phụ trách: Thầy Trương Trung Can</p>
+                        <hr style="width: 40%; border: 1px solid #000;">
+                        <h2 style="margin: 8pt 0 4pt 0; font-size: 14pt; text-transform: uppercase;">BẢNG GHI NHẬN KẾT QUẢ LUYỆN TẬP: QUY LUẬT DI TRUYỀN MENDEL</h2>
+                        <p style="margin: 0; font-size: 11pt;"><i>(Hình thức: Đề xáo trộn 25 câu hỏi trắc nghiệm khách quan)</i></p>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 12pt;">
+                        <thead>
+                            <tr style="background-color: #f1f5f9;">
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: center;">STT</th>
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: left;">Họ và tên học sinh</th>
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: center;">Lớp</th>
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: center;">Số câu đúng</th>
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: center;">Điểm (10)</th>
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: center;">Thời gian</th>
+                                <th style="border: 1px solid #000; padding: 6pt; text-align: center;">Ngày giờ nộp bài</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Bang_Diem_Quy_Luat_Mendel_Thay_Can.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("📄 Đang tải xuống Bảng điểm Word (.doc) chuẩn Times New Roman!");
+        }
+
+        // Export 25 Questions & Detailed Answers to Word (.doc) in Times New Roman
         function exportWordDoc() {
             const letters = ['A', 'B', 'C', 'D'];
             let questionsHtml = '';
@@ -1647,7 +2134,7 @@
 
         // Initialize on page load
         window.addEventListener('DOMContentLoaded', () => {
-            renderHistory();
+            renderStudentRecords();
         });
     </script>
 </body>
