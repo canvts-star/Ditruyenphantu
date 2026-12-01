@@ -27,9 +27,9 @@
             font-family: 'Space Grotesk', sans-serif;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 12px 32px -8px rgba(14, 116, 144, 0.14);
         }
         .btn-3d {
@@ -41,30 +41,23 @@
             box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
         }
         .option-btn {
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
         .option-btn:hover:not(:disabled) {
             transform: translateY(-2px);
             border-color: #0284c7;
             background-color: #f0f9ff;
         }
-        @keyframes pulse-soft {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-        }
-        .animate-pulse-soft {
-            animation: pulse-soft 2.5s infinite;
-        }
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-slide-up {
-            animation: slideUp 0.35s ease-out forwards;
+            animation: slideUp 0.3s ease-out forwards;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
@@ -77,10 +70,10 @@
 </head>
 <body class="flex flex-col justify-between selection:bg-teal-200 selection:text-teal-900">
 
-    <!-- Top Header Bar -->
+    <!-- ==================== TOP HEADER BAR ==================== -->
     <header class="w-full bg-gradient-to-r from-teal-700 via-cyan-700 to-sky-700 text-white shadow-md sticky top-0 z-40">
         <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
                 <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-bold text-lg shadow-inner shrink-0">
                     <i class="fa-solid fa-dna"></i>
                 </div>
@@ -89,19 +82,19 @@
                         Chinh Phục Quy Luật Di Truyền Mendel
                     </h1>
                     <p class="text-[11px] sm:text-xs text-cyan-100 font-medium">
-                        Sinh học 12 • Sách Kết nối tri thức
+                        Sinh học 12 (Kết nối tri thức) &amp; KHTN 9
                     </p>
                 </div>
             </div>
 
             <!-- Sound & MC Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <button id="toggle-sfx-btn" onclick="toggleSfx()" title="Bật/Tắt hiệu ứng âm thanh"
+                <button type="button" id="toggle-sfx-btn" onclick="toggleSfx()" title="Bật/Tắt hiệu ứng âm thanh"
                     class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1.5 transition">
                     <i id="sfx-icon" class="fa-solid fa-volume-high text-amber-300"></i>
                     <span class="hidden sm:inline">Âm thanh</span>
                 </button>
-                <button id="toggle-mc-btn" onclick="toggleMC()" title="Bật/Tắt MC giọng nam cổ vũ"
+                <button type="button" id="toggle-mc-btn" onclick="toggleMC()" title="Bật/Tắt MC giọng nam cổ vũ"
                     class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1.5 transition">
                     <i id="mc-icon" class="fa-solid fa-microphone-lines text-emerald-300"></i>
                     <span class="hidden sm:inline">MC Cổ Vũ</span>
@@ -110,98 +103,125 @@
         </div>
     </header>
 
-    <!-- Main Container -->
+    <!-- ==================== MAIN CONTAINER ==================== -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7">
 
-        <!-- Custom Toast Notification (No alert() used) -->
-        <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden">
-            <div id="toast-msg" class="bg-slate-900/95 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 border border-slate-700">
+        <!-- Custom Toast Notification -->
+        <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+            <div class="bg-slate-900/95 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 border border-slate-700">
                 <i class="fa-solid fa-circle-info text-amber-400"></i>
                 <span id="toast-text">Thông báo</span>
             </div>
         </div>
 
-        <!-- ==================== SCREEN 1: START SCREEN ==================== -->
-        <section id="screen-start" class="animate-slide-up space-y-5">
+        <!-- ==================== SCREEN 1: HOME SCREEN ==================== -->
+        <section id="screen-home" class="animate-slide-up space-y-5">
             <div class="glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
-                <!-- Decorative background icons -->
                 <div class="absolute -right-8 -top-8 text-teal-500/10 text-9xl pointer-events-none">
                     <i class="fa-solid fa-seedling"></i>
                 </div>
 
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
                     <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Mức độ: Biết, Hiểu &amp; Vận dụng thấp • 25 Câu Trắc Nghiệm Chuẩn</span>
+                    <span>25 Câu Trắc Nghiệm Chuẩn • Biết, Hiểu &amp; Vận Dụng Thấp</span>
                 </div>
 
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-2">
                     Đấu Trường Di Truyền Học <span class="text-teal-600">Mendel</span>
                 </h2>
                 <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
-                    Luyện tập thành thạo các dạng bài tìm số giao tử, số loại giao tử, tỉ lệ kiểu gene, tỉ lệ kiểu hình của <strong>Quy luật phân ly (5 câu)</strong> và <strong>Quy luật phân ly độc lập (20 câu: 15 Biết/Hiểu + 5 Vận dụng thấp)</strong>.
+                    Luyện tập thành thạo các dạng bài tìm số giao tử, số loại giao tử, tỉ lệ kiểu gene, tỉ lệ kiểu hình của <strong>Quy luật phân ly (5 câu)</strong> và <strong>Quy luật phân ly độc lập (20 câu)</strong>.
                 </p>
 
-                <!-- Student Form -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <!-- Student Input Form -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <!-- Student Name -->
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                            <i class="fa-solid fa-user-graduate text-teal-600 mr-1"></i> Họ và tên học sinh *
+                        <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            <i class="fa-solid fa-user-graduate text-teal-600 mr-1"></i> Họ và tên học sinh <span class="text-rose-600">*</span>
                         </label>
-                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Minh Anh"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm font-medium transition">
+                        <input type="text" id="student-name" placeholder="Nhập họ và tên đầy đủ..."
+                            oninput="clearFormError('name')"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm font-medium transition">
+                        <p id="error-name" class="hidden text-xs font-bold text-rose-600 mt-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>Vui lòng nhập Họ và tên học sinh (ít nhất 2 ký tự)!</span>
+                        </p>
                     </div>
 
+                    <!-- Student Class Quick Pills + Custom Input -->
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                            <i class="fa-solid fa-school text-sky-600 mr-1"></i> Lớp học *
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            <i class="fa-solid fa-school text-sky-600 mr-1"></i> Chọn lớp học <span class="text-rose-600">*</span>
                         </label>
-                        <div class="flex gap-2">
-                            <select id="class-select" onchange="handleClassSelect()"
-                                class="w-1/2 px-3 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-semibold text-slate-700">
-                                <option value="">-- Chọn lớp --</option>
-                                <option value="12A4">12A4</option>
-                                <option value="12A5">12A5</option>
-                                <option value="custom">Khác (Tự nhập)</option>
-                            </select>
-                            <input type="text" id="student-class" value="" placeholder="Chọn hoặc nhập lớp..." readonly
-                                class="w-1/2 px-3 py-3 rounded-xl border border-slate-300 bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-semibold text-slate-700">
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" id="pill-12A4" onclick="selectClassPill('12A4')"
+                                class="class-pill py-3 px-3 rounded-xl border-2 border-slate-300 bg-white hover:border-teal-500 font-bold text-sm text-slate-700 transition">
+                                12A4
+                            </button>
+                            <button type="button" id="pill-12A5" onclick="selectClassPill('12A5')"
+                                class="class-pill py-3 px-3 rounded-xl border-2 border-slate-300 bg-white hover:border-teal-500 font-bold text-sm text-slate-700 transition">
+                                12A5
+                            </button>
+                            <button type="button" id="pill-OTHER" onclick="selectClassPill('OTHER')"
+                                class="class-pill py-3 px-3 rounded-xl border-2 border-slate-300 bg-white hover:border-teal-500 font-bold text-sm text-slate-700 transition">
+                                Khác
+                            </button>
                         </div>
+
+                        <!-- Custom Class Input Box (Shown when 'Khác' is clicked) -->
+                        <div id="custom-class-box" class="hidden mt-2">
+                            <input type="text" id="custom-class-input" placeholder="Nhập tên lớp của em (VD: 12A1, 9A2)..."
+                                oninput="clearFormError('class')"
+                                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-400 bg-sky-50/40 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm font-semibold text-slate-800">
+                        </div>
+
+                        <p id="error-class" class="hidden text-xs font-bold text-rose-600 mt-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span id="error-class-text">Vui lòng chọn lớp (12A4, 12A5 hoặc Khác)!</span>
+                        </p>
                     </div>
                 </div>
 
-                <!-- Mandatory Shuffle Mode Notice -->
+                <!-- Mandatory Anti-Cheating Shuffle Notice -->
                 <div class="mb-6 p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-50/90 flex items-start gap-3">
                     <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         <i class="fa-solid fa-shuffle"></i>
                     </div>
                     <div>
                         <div class="font-bold text-sm text-amber-950 flex flex-wrap items-center gap-2">
-                            <span>Chế độ thi bắt buộc: Đề Xáo Trộn Tự Động (25 Câu)</span>
+                            <span>Chế độ thi bắt buộc: Đề Xáo Trộn Toàn Bộ (25 Câu)</span>
                             <span class="px-2 py-0.5 rounded-md bg-amber-200 text-amber-900 text-[11px] font-extrabold uppercase">Chống sao chép</span>
                         </div>
-                        <p class="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
-                            Mỗi lượt làm bài sẽ tự động <strong>xáo trộn thứ tự toàn bộ 25 câu hỏi</strong> và <strong>xáo trộn ngẫu nhiên 4 đáp án A, B, C, D</strong>. Kết quả được ghi nhận tự động vào bảng điểm lớp.
+                        <p class="text-xs text-amber-900/85 mt-0.5 leading-relaxed">
+                            Mỗi lượt làm bài tự động <strong>xáo trộn thứ tự 25 câu hỏi</strong> và <strong>xáo trộn ngẫu nhiên 4 đáp án A, B, C, D</strong>. Kết quả nộp bài được tự động ghi nhận vào Bảng điểm.
                         </p>
                     </div>
                 </div>
 
-                <!-- Start & Export Action Buttons -->
+                <!-- Primary Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button onclick="startQuiz('all')"
-                        class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-display font-bold text-base sm:text-lg btn-3d flex items-center justify-center gap-2.5 shadow-lg shadow-teal-600/25">
+                    <button type="button" id="btn-start-quiz" onclick="startQuiz('all')"
+                        class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-display font-bold text-base sm:text-lg btn-3d flex items-center justify-center gap-2.5 shadow-lg shadow-teal-600/25 cursor-pointer">
                         <i class="fa-solid fa-play"></i>
-                        <span>VÀO THI ĐỀ XÁO TRỘN (25 CÂU)</span>
+                        <span>BẮT ĐẦU LÀM BÀI (25 CÂU)</span>
                     </button>
 
-                    <button onclick="exportWordDoc()"
-                        class="py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-bold text-sm btn-3d flex items-center justify-center gap-2">
+                    <button type="button" onclick="openRecordsModal()"
+                        class="py-3.5 px-5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 border-2 border-amber-300 font-bold text-sm btn-3d flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-trophy text-amber-500 text-base"></i>
+                        <span>Bảng Điểm (<span id="home-records-count">0</span>)</span>
+                    </button>
+
+                    <button type="button" onclick="exportWordDoc()"
+                        class="py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-bold text-sm btn-3d flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-file-word text-blue-600 text-base"></i>
-                        <span>Tải Đề &amp; Đáp Án (.doc)</span>
+                        <span>Tải Đề (.doc)</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Topic Blueprint Cards -->
+            <!-- Curriculum Blueprint Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="glass-card rounded-2xl p-4 border-l-4 border-l-teal-500">
                     <div class="flex items-center justify-between mb-1">
@@ -226,30 +246,30 @@
                 </div>
             </div>
 
-            <!-- Student Results Leaderboard / Registry (Start Screen) -->
-            <div id="records-panel-home" class="glass-card rounded-3xl p-5 sm:p-6">
+            <!-- Embedded Student Results Registry Table on Home Screen -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-trophy text-amber-500"></i>
+                            <i class="fa-solid fa-clipboard-list text-teal-600"></i>
                             <span>Bảng Ghi Nhận Kết Quả Học Sinh</span>
                             <span id="records-total-badge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">0 lượt</span>
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Tự động lưu kết quả nộp bài của học sinh trên thiết bị này</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Tự động lưu kết quả nộp bài của học sinh</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="exportRecordsCSV()"
+                        <button type="button" onclick="exportRecordsCSV()"
                             class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                             <i class="fa-solid fa-file-csv"></i>
                             <span>Xuất Excel/CSV</span>
                         </button>
-                        <button onclick="exportRecordsWord()"
+                        <button type="button" onclick="exportRecordsWord()"
                             class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                             <i class="fa-solid fa-file-word"></i>
                             <span>Xuất Bảng Điểm (.doc)</span>
                         </button>
-                        <button onclick="openDeleteModal()"
+                        <button type="button" onclick="openDeleteModal()"
                             class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-trash-can"></i>
                             <span>Xóa dữ liệu</span>
@@ -276,7 +296,7 @@
                 </div>
 
                 <!-- Records Table -->
-                <div id="records-table-wrapper" class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
@@ -299,7 +319,7 @@
 
         <!-- ==================== SCREEN 2: QUIZ SCREEN ==================== -->
         <section id="screen-quiz" class="hidden animate-slide-up space-y-4">
-            <!-- Status & Progress Bar -->
+            <!-- Status, Timer, Progress & Early Submit -->
             <div class="glass-card rounded-2xl p-3.5 sm:p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -314,17 +334,17 @@
                         </span>
                     </div>
 
-                    <div class="flex items-center gap-2 sm:gap-2.5 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
                         <div class="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
                             <i class="fa-solid fa-star"></i>
-                            <span id="live-score">0 điểm</span>
+                            <span id="live-score">0/25</span>
                         </div>
                         <div class="flex items-center gap-1.5 text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200">
                             <i class="fa-regular fa-clock"></i>
                             <span id="live-timer">00:00</span>
                         </div>
-                        <button onclick="openSubmitConfirmModal()" title="Nộp bài và ghi nhận điểm ngay"
-                            class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition">
+                        <button type="button" onclick="openSubmitConfirmModal()" title="Nộp bài và ghi nhận điểm ngay"
+                            class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition cursor-pointer">
                             <i class="fa-solid fa-paper-plane"></i>
                             <span>Nộp bài</span>
                         </button>
@@ -333,22 +353,22 @@
 
                 <!-- Progress Bar -->
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 via-cyan-500 to-amber-400 transition-all duration-300 rounded-full" style="width: 5%"></div>
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 via-cyan-500 to-amber-400 transition-all duration-300 rounded-full" style="width: 4%"></div>
                 </div>
 
-                <!-- Skill Type Tag -->
-                <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500">
+                <!-- Skill Type & Student Info -->
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                     <span id="q-type-tag" class="font-semibold text-cyan-800">
-                        <i class="fa-solid fa-tag mr-1"></i> Dạng: Tìm số loại giao tử của kiểu gene
+                        <i class="fa-solid fa-tag mr-1"></i> Dạng bài tập
                     </span>
-                    <span id="student-badge" class="font-bold text-teal-800 truncate max-w-[190px]"></span>
+                    <span id="student-badge" class="font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-200"></span>
                 </div>
             </div>
 
             <!-- Question & Options Card -->
             <div class="glass-card rounded-3xl p-5 sm:p-7">
                 <div id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">
-                    Nội dung câu hỏi hiển thị tại đây...
+                    Đang tải câu hỏi...
                 </div>
 
                 <!-- 4 Options Grid -->
@@ -356,9 +376,8 @@
                     <!-- Rendered via JS -->
                 </div>
 
-                <!-- MC Speech Bubble & Feedback Banner -->
+                <!-- MC Speech Bubble & Step-by-Step Explanation Banner -->
                 <div id="feedback-area" class="hidden mt-5 space-y-4 animate-slide-up">
-                    <!-- MC Comment Box -->
                     <div id="mc-banner" class="p-3.5 sm:p-4 rounded-2xl flex items-start gap-3 border">
                         <div id="mc-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 shadow-sm">
                             🎙️
@@ -366,7 +385,7 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between">
                                 <span id="feedback-title" class="font-extrabold text-sm sm:text-base">Chính xác!</span>
-                                <button onclick="replayMCComment()" class="text-xs font-semibold px-2 py-0.5 rounded bg-white/70 hover:bg-white text-slate-700 transition">
+                                <button type="button" onclick="replayMCComment()" class="text-xs font-semibold px-2 py-0.5 rounded bg-white/75 hover:bg-white text-slate-700 transition">
                                     <i class="fa-solid fa-volume-high mr-1"></i>Nghe MC
                                 </button>
                             </div>
@@ -384,14 +403,37 @@
                         </div>
                     </div>
 
-                    <!-- Next Button -->
-                    <div class="flex justify-end pt-1">
-                        <button id="next-btn" onclick="nextQuestion()"
-                            class="w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-display font-bold text-sm sm:text-base btn-3d flex items-center justify-center gap-2">
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <button type="button" id="prev-btn" onclick="prevQuestion()"
+                            class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Câu trước</span>
+                        </button>
+
+                        <button type="button" id="next-btn" onclick="nextQuestion()"
+                            class="flex-1 sm:flex-initial py-3.5 px-7 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-display font-bold text-sm sm:text-base btn-3d flex items-center justify-center gap-2">
                             <span id="next-btn-text">Câu tiếp theo</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <!-- 25-Question Quick Navigation Palette -->
+            <div class="glass-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                        <i class="fa-solid fa-grip text-teal-600 mr-1"></i> Bảng điều hướng nhanh câu hỏi
+                    </span>
+                    <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span> Đúng</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></span> Sai</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200 inline-block"></span> Chưa làm</span>
+                    </div>
+                </div>
+                <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-13 gap-1.5">
+                    <!-- Rendered via JS -->
                 </div>
             </div>
         </section>
@@ -410,7 +452,7 @@
                     Lớp: 12A4
                 </p>
 
-                <!-- Score Circle / Stats Grid -->
+                <!-- Score Stats Grid -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                     <div class="p-3.5 rounded-2xl bg-gradient-to-b from-teal-50 to-white border border-teal-200">
                         <div class="text-xs font-bold text-teal-700 uppercase">Điểm số (Hệ 10)</div>
@@ -418,7 +460,7 @@
                     </div>
                     <div class="p-3.5 rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200">
                         <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
-                        <div id="sum-correct" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">20/20</div>
+                        <div id="sum-correct" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">25/25</div>
                     </div>
                     <div class="p-3.5 rounded-2xl bg-gradient-to-b from-rose-50 to-white border border-rose-200">
                         <div class="text-xs font-bold text-rose-700 uppercase">Số câu sai</div>
@@ -450,25 +492,31 @@
 
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button id="retry-wrong-btn" onclick="startQuiz('wrong')"
+                    <button type="button" id="retry-wrong-btn" onclick="startQuiz('wrong')"
                         class="hidden py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm btn-3d flex items-center gap-2">
                         <i class="fa-solid fa-rotate-right"></i>
-                        <span>Làm lại các câu sai (<span id="wrong-count-btn">0</span>)</span>
+                        <span>Ôn lại câu sai (<span id="wrong-count-btn">0</span>)</span>
                     </button>
 
-                    <button onclick="startQuiz('all')"
+                    <button type="button" onclick="startQuiz('all')"
                         class="py-3.5 px-5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm btn-3d flex items-center gap-2">
                         <i class="fa-solid fa-arrows-rotate"></i>
-                        <span>Chơi lại từ đầu</span>
+                        <span>Thi lại đề xáo trộn mới</span>
                     </button>
 
-                    <button onclick="exportWordDoc()"
+                    <button type="button" onclick="openRecordsModal()"
+                        class="py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm btn-3d flex items-center gap-2">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Bảng Ghi Nhận Kết Quả</span>
+                    </button>
+
+                    <button type="button" onclick="exportWordDoc()"
                         class="py-3.5 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm btn-3d flex items-center gap-2">
                         <i class="fa-solid fa-file-word"></i>
                         <span>Xuất Đề &amp; Đáp Án (.doc)</span>
                     </button>
 
-                    <button onclick="goHome()"
+                    <button type="button" onclick="goHome()"
                         class="py-3.5 px-5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm btn-3d flex items-center gap-2">
                         <i class="fa-solid fa-house"></i>
                         <span>Trang chủ</span>
@@ -476,30 +524,87 @@
                 </div>
             </div>
 
-            <!-- Summary Screen: Student Results Registry Mirror -->
-            <div class="glass-card rounded-3xl p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <div>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-clipboard-check text-teal-600"></i>
-                            <span>Bảng Ghi Nhận Kết Quả Học Sinh Đã Nộp Bài</span>
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Kết quả của bạn vừa được ghi nhận tự động vào danh sách dưới đây</p>
+            <!-- Review Section (Toggle between Wrong Only vs All Questions) -->
+            <div id="review-section" class="glass-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open-reader text-teal-600"></i>
+                        <span id="review-section-title">Xem lại chi tiết bài làm</span>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btn-filter-wrong" onclick="renderReviewList('wrong')"
+                            class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 font-bold text-xs border border-rose-200 transition">
+                            Chỉ câu sai
+                        </button>
+                        <button type="button" id="btn-filter-all" onclick="renderReviewList('all')"
+                            class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 transition">
+                            Tất cả câu hỏi
+                        </button>
                     </div>
+                </div>
+                <div id="review-list-container" class="space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL 1: STUDENT RECORDS MODAL ==================== -->
+    <div id="modal-records" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 animate-slide-up overflow-hidden">
+            <div class="px-5 py-4 bg-gradient-to-r from-teal-700 to-sky-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-trophy text-amber-300 text-lg"></i>
+                    <div>
+                        <h4 class="font-display font-bold text-base sm:text-lg">Bảng Ghi Nhận Kết Quả Học Sinh</h4>
+                        <p class="text-xs text-cyan-100">Lưu trữ kết quả các lượt thi đề xáo trộn 25 câu</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRecordsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="exportRecordsCSV()"
-                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                        <button type="button" onclick="exportRecordsCSV()"
+                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-file-csv"></i>
                             <span>Xuất Excel/CSV</span>
                         </button>
-                        <button onclick="exportRecordsWord()"
-                            class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                        <button type="button" onclick="exportRecordsWord()"
+                            class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-file-word"></i>
                             <span>Xuất Bảng Điểm (.doc)</span>
                         </button>
                     </div>
+                    <button type="button" onclick="openDeleteModal()"
+                        class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Xóa dữ liệu</span>
+                    </button>
                 </div>
-                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-2 relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+                        <input type="text" id="modal-search-name" oninput="renderModalRecords()" placeholder="Tìm theo họ và tên học sinh..."
+                            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <select id="modal-filter-class" onchange="renderModalRecords()"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="ALL">Lọc lớp: Tất cả</option>
+                            <option value="12A4">Lớp 12A4</option>
+                            <option value="12A5">Lớp 12A5</option>
+                            <option value="OTHER">Các lớp khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
@@ -512,28 +617,15 @@
                                 <th class="py-2.5 px-3 text-right">Ngày giờ nộp</th>
                             </tr>
                         </thead>
-                        <tbody id="summary-records-tbody" class="divide-y divide-slate-100">
-                            <!-- Rendered via JS -->
+                        <tbody id="modal-records-tbody" class="divide-y divide-slate-100">
                         </tbody>
                     </table>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Review Wrong Questions Section -->
-            <div id="wrong-review-section" class="glass-card rounded-3xl p-5 sm:p-7 hidden">
-                <h3 class="font-display font-bold text-lg text-rose-700 mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-book-open-reader"></i>
-                    <span>Bảng xem lại chi tiết các câu làm sai</span>
-                </h3>
-                <div id="wrong-review-list" class="space-y-4">
-                    <!-- Rendered via JS -->
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Custom Modal 1: Teacher Password Confirmation for Clearing Records (No alert/confirm used) -->
+    <!-- ==================== MODAL 2: TEACHER PASSWORD DELETE CONFIRM ==================== -->
     <div id="modal-delete-records" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
             <div class="flex items-center gap-3 mb-3">
@@ -546,16 +638,16 @@
                 </div>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
-                Hành động này sẽ xóa toàn bộ danh sách điểm đã ghi nhận của học sinh trên trình duyệt. Vui lòng nhập mật khẩu giáo viên (<strong>123456</strong>) để xác nhận:
+                Hành động này sẽ xóa toàn bộ danh sách điểm đã ghi nhận. Nhập mật khẩu giáo viên (<strong>123456</strong>) để xác nhận:
             </p>
             <input type="password" id="teacher-pwd-input" placeholder="Nhập mật khẩu giáo viên..."
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500 mb-4">
             <div class="flex items-center justify-end gap-2.5">
-                <button onclick="closeDeleteModal()"
+                <button type="button" onclick="closeDeleteModal()"
                     class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
                     Hủy bỏ
                 </button>
-                <button onclick="confirmClearRecords()"
+                <button type="button" onclick="confirmClearRecords()"
                     class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
                     Xác nhận xóa sạch
                 </button>
@@ -563,7 +655,7 @@
         </div>
     </div>
 
-    <!-- Custom Modal 2: Early Submit Confirmation (No alert/confirm used) -->
+    <!-- ==================== MODAL 3: EARLY SUBMIT CONFIRMATION ==================== -->
     <div id="modal-submit-early" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
             <div class="flex items-center gap-3 mb-3">
@@ -571,7 +663,7 @@
                     <i class="fa-solid fa-paper-plane"></i>
                 </div>
                 <div>
-                    <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">Xác nhận nộp bài sớm?</h4>
+                    <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">Xác nhận nộp bài ngay?</h4>
                     <p class="text-xs text-slate-500" id="early-submit-progress-text">Bạn đã hoàn thành 0/25 câu</p>
                 </div>
             </div>
@@ -579,11 +671,11 @@
                 Các câu hỏi chưa trả lời sẽ được tính là chưa đúng. Hệ thống sẽ chấm điểm và ghi nhận kết quả của bạn vào bảng điểm ngay bây giờ.
             </p>
             <div class="flex items-center justify-end gap-2.5">
-                <button onclick="closeSubmitConfirmModal()"
+                <button type="button" onclick="closeSubmitConfirmModal()"
                     class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
                     Tiếp tục làm bài
                 </button>
-                <button onclick="confirmEarlySubmit()"
+                <button type="button" onclick="confirmEarlySubmit()"
                     class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
                     Nộp bài &amp; Ghi điểm
                 </button>
@@ -591,12 +683,12 @@
         </div>
     </div>
 
-    <!-- Author Attribution Footer -->
+    <!-- ==================== AUTHOR ATTRIBUTION FOOTER ==================== -->
     <footer class="w-full bg-slate-900 text-slate-300 py-4 px-4 mt-8 border-t border-slate-800">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-center sm:text-left">
             <div class="font-semibold text-white">
                 <i class="fa-solid fa-chalkboard-user text-teal-400 mr-1.5"></i>
-                Tác giả: <span class="text-amber-300">Thầy Trương Trung Can</span> – Trường THPT Võ Thị Sáu
+                Tác giả: <span class="text-amber-300">Thầy Trương Trung Can</span> – Tổ Sinh - Công nghệ, Trường THPT Võ Thị Sáu
             </div>
             <div class="text-slate-400">
                 Ngân hàng 25 câu Quy luật Mendel • Sinh học 12 (Kết nối tri thức)
@@ -607,91 +699,92 @@
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         /**
-         * NGÂN HÀNG 25 CÂU HỎI CHUẨN KIẾN THỨC SINH HỌC (SÁCH KẾT NỐI TRI THỨC)
-         * Phần 1: 5 câu Quy luật phân ly (Câu 1 -> 5, Biết & Hiểu)
-         * Phần 2: 20 câu Quy luật phân ly độc lập (Câu 6 -> 20: Biết & Hiểu; Câu 21 -> 25: Vận dụng thấp)
+         * NGÂN HÀNG 25 CÂU HỎI CHUẨN KIẾN THỨC SINH HỌC (SÁCH KẾT NỐI TRI THỨC & KHTN 9)
+         * - Câu 1..5: Quy luật phân ly (Biết & Hiểu)
+         * - Câu 6..20: Quy luật phân ly độc lập (Biết & Hiểu)
+         * - Câu 21..25: Quy luật phân ly độc lập (Vận dụng thấp)
          */
         const QUESTION_BANK = [
             // ================= PHẦN 1: QUY LUẬT PHÂN LY (5 CÂU) =================
             {
                 id: 1,
                 part: 1,
-                partName: "Quy luật phân ly",
+                law: "Quy luật phân ly",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại giao tử của kiểu gene",
-                question: "Theo quy luật phân ly của Mendel, một cơ thể có kiểu gene <strong>Aa</strong> giảm phân bình thường sẽ tạo ra tối đa bao nhiêu loại giao tử?",
+                q: "Theo quy luật phân ly của Mendel, một cơ thể có kiểu gene <strong>Aa</strong> giảm phân bình thường sẽ tạo ra tối đa bao nhiêu loại giao tử?",
                 options: [
                     "2 loại giao tử (1 A : 1 a).",
                     "1 loại giao tử (100% Aa).",
                     "4 loại giao tử (AA, Aa, aA, aa).",
                     "3 loại giao tử (1 AA : 2 Aa : 1 aa)."
                 ],
-                correctIndex: 0,
-                explanation: "Trong quá trình giảm phân bình thường, cặp allele tương đồng <strong>Aa</strong> phân ly đồng đều về các giao tử, tạo ra <strong>2 loại giao tử</strong> với tỉ lệ ngang nhau: <strong>1/2 A</strong> và <strong>1/2 a</strong> (công thức 2<sup>n</sup> với n = 1 cặp gene dị hợp → 2<sup>1</sup> = 2)."
+                ans: 0,
+                exp: "Trong quá trình giảm phân bình thường, cặp allele tương đồng <strong>Aa</strong> phân ly đồng đều về các giao tử, tạo ra <strong>2 loại giao tử</strong> với tỉ lệ ngang nhau: <strong>1/2 A</strong> và <strong>1/2 a</strong> (công thức 2<sup>n</sup> với n = 1 cặp gene dị hợp → 2<sup>1</sup> = 2)."
             },
             {
                 id: 2,
                 part: 1,
-                partName: "Quy luật phân ly",
+                law: "Quy luật phân ly",
                 level: "Biết & Hiểu",
                 type: "Tìm số giao tử & loại giao tử",
-                question: "Xét 1 tế bào sinh tinh ở đậu Hà Lan có kiểu gene <strong>AA</strong> tiến hành giảm phân bình thường. Kết thúc quá trình giảm phân tạo ra bao nhiêu tinh trùng và thuộc mấy loại?",
+                q: "Xét 1 tế bào sinh tinh ở đậu Hà Lan có kiểu gene <strong>AA</strong> tiến hành giảm phân bình thường. Kết thúc quá trình giảm phân tạo ra bao nhiêu tinh trùng và thuộc mấy loại?",
                 options: [
                     "4 tinh trùng và chỉ thuộc 1 loại mang allele A.",
                     "2 tinh trùng và thuộc 2 loại mang allele A và a.",
                     "4 tinh trùng và thuộc 2 loại mang allele A và a.",
                     "1 tinh trùng mang kiểu gene AA."
                 ],
-                correctIndex: 0,
-                explanation: "1 tế bào sinh tinh giảm phân bình thường luôn tạo ra <strong>4 tinh trùng</strong>. Vì kiểu gene của tế bào là đồng hợp trội <strong>AA</strong> (không có cặp dị hợp, n = 0), nên cả 4 tinh trùng đều mang allele <strong>A</strong> (chỉ thuộc <strong>1 loại</strong>)."
+                ans: 0,
+                exp: "1 tế bào sinh tinh giảm phân bình thường luôn tạo ra <strong>4 tinh trùng</strong>. Vì kiểu gene của tế bào là đồng hợp trội <strong>AA</strong> (không có cặp dị hợp, n = 0), nên cả 4 tinh trùng đều mang allele <strong>A</strong> (chỉ thuộc <strong>1 loại</strong>)."
             },
             {
                 id: 3,
                 part: 1,
-                partName: "Quy luật phân ly",
+                law: "Quy luật phân ly",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ kiểu gene ở đời con",
-                question: "Ở đậu Hà Lan, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp. Phép lai <strong>P: Aa × Aa</strong> cho đời con F<sub>1</sub> có tỉ lệ phân ly kiểu gene là bao nhiêu?",
+                q: "Ở đậu Hà Lan, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp. Phép lai <strong>P: Aa × Aa</strong> cho đời con F<sub>1</sub> có tỉ lệ phân ly kiểu gene là bao nhiêu?",
                 options: [
                     "1 AA : 2 Aa : 1 aa.",
                     "3 AA : 1 aa.",
                     "1 Aa : 1 aa.",
                     "1 AA : 1 Aa."
                 ],
-                correctIndex: 0,
-                explanation: "Bố và mẹ có kiểu gene <strong>Aa</strong> đều tạo ra 2 loại giao tử (1/2 A : 1/2 a). Khi thụ tinh ngẫu nhiên: (1/2 A + 1/2 a)(1/2 A + 1/2 a) = <strong>1/4 AA : 2/4 Aa : 1/4 aa</strong>, tức tỉ lệ kiểu gene là <strong>1 : 2 : 1</strong>."
+                ans: 0,
+                exp: "Bố và mẹ có kiểu gene <strong>Aa</strong> đều tạo ra 2 loại giao tử (1/2 A : 1/2 a). Khi thụ tinh ngẫu nhiên: (1/2 A + 1/2 a)(1/2 A + 1/2 a) = <strong>1/4 AA : 2/4 Aa : 1/4 aa</strong>, tức tỉ lệ kiểu gene là <strong>1 : 2 : 1</strong>."
             },
             {
                 id: 4,
                 part: 1,
-                partName: "Quy luật phân ly",
+                law: "Quy luật phân ly",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ kiểu hình ở đời con",
-                question: "Ở đậu Hà Lan, allele A quy định hoa tím trội hoàn toàn so với allele a quy định hoa trắng. Thực hiện phép lai phân tích cây hoa tím dị hợp (<strong>Aa × aa</strong>), tỉ lệ kiểu hình thu được ở đời con là:",
+                q: "Ở đậu Hà Lan, allele A quy định hoa tím trội hoàn toàn so với allele a quy định hoa trắng. Thực hiện phép lai phân tích cây hoa tím dị hợp (<strong>Aa × aa</strong>), tỉ lệ kiểu hình thu được ở đời con là:",
                 options: [
                     "1 cây hoa tím : 1 cây hoa trắng.",
                     "3 cây hoa tím : 1 cây hoa trắng.",
                     "100% cây hoa tím.",
                     "2 cây hoa tím : 1 cây hoa trắng."
                 ],
-                correctIndex: 0,
-                explanation: "Cây <strong>Aa</strong> cho 2 loại giao tử (1/2 A : 1/2 a); cây <strong>aa</strong> chỉ cho 1 loại giao tử (1 a). Đời con F<sub>1</sub> có <strong>1/2 Aa</strong> (hoa tím) : <strong>1/2 aa</strong> (hoa trắng) → tỉ lệ kiểu hình <strong>1 : 1</strong>."
+                ans: 0,
+                exp: "Cây <strong>Aa</strong> cho 2 loại giao tử (1/2 A : 1/2 a); cây <strong>aa</strong> chỉ cho 1 loại giao tử (1 a). Đời con F<sub>1</sub> có <strong>1/2 Aa</strong> (hoa tím) : <strong>1/2 aa</strong> (hoa trắng) → tỉ lệ kiểu hình <strong>1 : 1</strong>."
             },
             {
                 id: 5,
                 part: 1,
-                partName: "Quy luật phân ly",
+                law: "Quy luật phân ly",
                 level: "Biết & Hiểu",
                 type: "Tìm số tổ hợp, số loại KG/KH và tỉ lệ 1 loại KG",
-                question: "Cho phép lai <strong>P: Aa × Aa</strong> (trội hoàn toàn). Phát biểu nào sau đây về đời con F<sub>1</sub> là <strong>đúng</strong>?",
+                q: "Cho phép lai <strong>P: Aa × Aa</strong> (trội hoàn toàn). Phát biểu nào sau đây về đời con F<sub>1</sub> là <strong>đúng</strong>?",
                 options: [
                     "Có 4 tổ hợp giao tử, 3 loại kiểu gene, 2 loại kiểu hình và tỉ lệ kiểu gene đồng hợp lặn aa là 1/4.",
                     "Có 2 tổ hợp giao tử, 2 loại kiểu gene, 2 loại kiểu hình và tỉ lệ kiểu gene aa là 1/2.",
                     "Có 4 tổ hợp giao tử, 2 loại kiểu gene, 3 loại kiểu hình và tỉ lệ kiểu gene AA là 1/4.",
                     "Có 4 tổ hợp giao tử, 3 loại kiểu gene, 3 loại kiểu hình và tỉ lệ kiểu gene Aa là 1/4."
                 ],
-                correctIndex: 0,
-                explanation: "Ở phép lai <strong>Aa × Aa</strong>: mỗi bên cho 2 loại giao tử → số tổ hợp giao tử = 2 × 2 = <strong>4</strong>. Đời con gồm <strong>3 loại kiểu gene</strong> (1/4 AA : 2/4 Aa : 1/4 aa) và <strong>2 loại kiểu hình</strong> (3/4 trội A- : 1/4 lặn aa). Tỉ lệ kiểu gene <strong>aa = 1/4</strong> (25%)."
+                ans: 0,
+                exp: "Ở phép lai <strong>Aa × Aa</strong>: mỗi bên cho 2 loại giao tử → số tổ hợp giao tử = 2 × 2 = <strong>4</strong>. Đời con gồm <strong>3 loại kiểu gene</strong> (1/4 AA : 2/4 Aa : 1/4 aa) và <strong>2 loại kiểu hình</strong> (3/4 trội A- : 1/4 lặn aa). Tỉ lệ kiểu gene <strong>aa = 1/4</strong> (25%)."
             },
 
             // ================= PHẦN 2: QUY LUẬT PHÂN LY ĐỘC LẬP (20 CÂU) =================
@@ -699,324 +792,324 @@
             {
                 id: 6,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại giao tử của kiểu gene",
-                question: "Biết các gene phân ly độc lập, một cơ thể có kiểu gene <strong>AaBb</strong> giảm phân bình thường sẽ tạo ra tối đa bao nhiêu loại giao tử?",
+                q: "Biết các gene phân ly độc lập, một cơ thể có kiểu gene <strong>AaBb</strong> giảm phân bình thường sẽ tạo ra tối đa bao nhiêu loại giao tử?",
                 options: [
                     "4 loại giao tử (AB, Ab, aB, ab).",
                     "2 loại giao tử (AB, ab).",
                     "8 loại giao tử.",
                     "1 loại giao tử (AaBb)."
                 ],
-                correctIndex: 0,
-                explanation: "Kiểu gene <strong>AaBb</strong> có <strong>n = 2</strong> cặp gene dị hợp phân ly độc lập. Áp dụng công thức <strong>2<sup>n</sup> = 2<sup>2</sup> = 4</strong> loại giao tử với tỉ lệ bằng nhau: 1/4 AB : 1/4 Ab : 1/4 aB : 1/4 ab."
+                ans: 0,
+                exp: "Kiểu gene <strong>AaBb</strong> có <strong>n = 2</strong> cặp gene dị hợp phân ly độc lập. Áp dụng công thức <strong>2<sup>n</sup> = 2<sup>2</sup> = 4</strong> loại giao tử với tỉ lệ bằng nhau: 1/4 AB : 1/4 Ab : 1/4 aB : 1/4 ab."
             },
             {
                 id: 7,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại giao tử của kiểu gene",
-                question: "Theo lý thuyết, cơ thể có kiểu gene <strong>AaBbDd</strong> (các gene phân ly độc lập) giảm phân bình thường tạo ra tối đa bao nhiêu loại giao tử?",
+                q: "Theo lý thuyết, cơ thể có kiểu gene <strong>AaBbDd</strong> (các gene phân ly độc lập) giảm phân bình thường tạo ra tối đa bao nhiêu loại giao tử?",
                 options: [
                     "8 loại giao tử.",
                     "6 loại giao tử.",
                     "4 loại giao tử.",
                     "16 loại giao tử."
                 ],
-                correctIndex: 0,
-                explanation: "Kiểu gene <strong>AaBbDd</strong> có <strong>n = 3</strong> cặp gene dị hợp phân ly độc lập. Số loại giao tử tối đa là <strong>2<sup>n</sup> = 2<sup>3</sup> = 8</strong> loại giao tử."
+                ans: 0,
+                exp: "Kiểu gene <strong>AaBbDd</strong> có <strong>n = 3</strong> cặp gene dị hợp phân ly độc lập. Số loại giao tử tối đa là <strong>2<sup>n</sup> = 2<sup>3</sup> = 8</strong> loại giao tử."
             },
             {
                 id: 8,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại giao tử của kiểu gene",
-                question: "Một cơ thể thực vật có kiểu gene <strong>AABbddEe</strong> (các gene nằm trên các cặp NST tương đồng khác nhau). Khi giảm phân bình thường, cơ thể này tạo ra tối đa bao nhiêu loại giao tử?",
+                q: "Một cơ thể thực vật có kiểu gene <strong>AABbddEe</strong> (các gene nằm trên các cặp NST tương đồng khác nhau). Khi giảm phân bình thường, cơ thể này tạo ra tối đa bao nhiêu loại giao tử?",
                 options: [
                     "4 loại giao tử.",
                     "8 loại giao tử.",
                     "2 loại giao tử.",
                     "16 loại giao tử."
                 ],
-                correctIndex: 0,
-                explanation: "Xét từng cặp gene: <strong>AA</strong> đồng hợp (cho 1 loại giao tử); <strong>Bb</strong> dị hợp (cho 2 loại); <strong>dd</strong> đồng hợp (cho 1 loại); <strong>Ee</strong> dị hợp (cho 2 loại). Số cặp dị hợp <strong>n = 2</strong> (Bb và Ee) → Số loại giao tử tối đa = <strong>2<sup>2</sup> = 4</strong> loại."
+                ans: 0,
+                exp: "Xét từng cặp gene: <strong>AA</strong> đồng hợp (cho 1 loại giao tử); <strong>Bb</strong> dị hợp (cho 2 loại); <strong>dd</strong> đồng hợp (cho 1 loại); <strong>Ee</strong> dị hợp (cho 2 loại). Số cặp dị hợp <strong>n = 2</strong> (Bb và Ee) → Số loại giao tử tối đa = <strong>2<sup>2</sup> = 4</strong> loại."
             },
             {
                 id: 9,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số giao tử thực tế của 1 tế bào",
-                question: "Một tế bào sinh tinh có kiểu gene <strong>AaBb</strong> (các gene phân ly độc lập) giảm phân bình thường. Số giao tử và số loại giao tử thực tế tạo ra từ <strong>1 tế bào</strong> này là:",
+                q: "Một tế bào sinh tinh có kiểu gene <strong>AaBb</strong> (các gene phân ly độc lập) giảm phân bình thường. Số giao tử và số loại giao tử thực tế tạo ra từ <strong>1 tế bào</strong> này là:",
                 options: [
                     "4 giao tử thuộc 2 loại (2 AB : 2 ab hoặc 2 Ab : 2 aB).",
                     "4 giao tử thuộc 4 loại (1 AB : 1 Ab : 1 aB : 1 ab).",
                     "2 giao tử thuộc 2 loại (1 AB : 1 ab).",
                     "4 giao tử chỉ thuộc 1 loại duy nhất."
                 ],
-                correctIndex: 0,
-                explanation: "Cần phân biệt <strong>cơ thể</strong> và <strong>1 tế bào</strong>! 1 tế bào sinh tinh <strong>AaBb</strong> giảm phân chỉ có 1 cách sắp xếp NST ở kì giữa I nên chỉ tạo ra <strong>4 tinh trùng thuộc 2 loại</strong> (hoặc 2 AB : 2 ab, hoặc 2 Ab : 2 aB). Chỉ khi xét cả cơ thể (nhiều tế bào) mới cho đủ 4 loại."
+                ans: 0,
+                exp: "Cần phân biệt <strong>cơ thể</strong> và <strong>1 tế bào</strong>! 1 tế bào sinh tinh <strong>AaBb</strong> giảm phân chỉ có 1 cách sắp xếp NST ở kì giữa I nên chỉ tạo ra <strong>4 tinh trùng thuộc 2 loại</strong> (hoặc 2 AB : 2 ab, hoặc 2 Ab : 2 aB). Chỉ khi xét cả cơ thể (nhiều tế bào) mới cho đủ 4 loại."
             },
             {
                 id: 10,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số tổ hợp giao tử ở đời con",
-                question: "Cho phép lai <strong>P: AaBb × AaBb</strong> (các gene phân ly độc lập). Tổng số tổ hợp giao tử được hình thành ở đời con F<sub>1</sub> là bao nhiêu?",
+                q: "Cho phép lai <strong>P: AaBb × AaBb</strong> (các gene phân ly độc lập). Tổng số tổ hợp giao tử được hình thành ở đời con F<sub>1</sub> là bao nhiêu?",
                 options: [
                     "16 tổ hợp giao tử.",
                     "8 tổ hợp giao tử.",
                     "9 tổ hợp giao tử.",
                     "4 tổ hợp giao tử."
                 ],
-                correctIndex: 0,
-                explanation: "Cơ thể <strong>AaBb</strong> tạo ra 2<sup>2</sup> = 4 loại giao tử đực; cơ thể <strong>AaBb</strong> tạo ra 2<sup>2</sup> = 4 loại giao tử cái. Tổng số tổ hợp giao tử ở đời con = <strong>4 × 4 = 16</strong> tổ hợp."
+                ans: 0,
+                exp: "Cơ thể <strong>AaBb</strong> tạo ra 2<sup>2</sup> = 4 loại giao tử đực; cơ thể <strong>AaBb</strong> tạo ra 2<sup>2</sup> = 4 loại giao tử cái. Tổng số tổ hợp giao tử ở đời con = <strong>4 × 4 = 16</strong> tổ hợp."
             },
             {
                 id: 11,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số tổ hợp giao tử ở đời con",
-                question: "Thực hiện phép lai <strong>P: AaBb × Aabb</strong> (các gene phân ly độc lập). Số tổ hợp giao tử ở đời con là:",
+                q: "Thực hiện phép lai <strong>P: AaBb × Aabb</strong> (các gene phân ly độc lập). Số tổ hợp giao tử ở đời con là:",
                 options: [
                     "8 tổ hợp giao tử.",
                     "16 tổ hợp giao tử.",
                     "6 tổ hợp giao tử.",
                     "4 tổ hợp giao tử."
                 ],
-                correctIndex: 0,
-                explanation: "Cơ thể <strong>AaBb</strong> (2 cặp dị hợp) tạo 2<sup>2</sup> = <strong>4 loại giao tử</strong>. Cơ thể <strong>Aabb</strong> (1 cặp dị hợp) tạo 2<sup>1</sup> = <strong>2 loại giao tử</strong>. Số tổ hợp giao tử = <strong>4 × 2 = 8</strong> tổ hợp."
+                ans: 0,
+                exp: "Cơ thể <strong>AaBb</strong> (2 cặp dị hợp) tạo 2<sup>2</sup> = <strong>4 loại giao tử</strong>. Cơ thể <strong>Aabb</strong> (1 cặp dị hợp) tạo 2<sup>1</sup> = <strong>2 loại giao tử</strong>. Số tổ hợp giao tử = <strong>4 × 2 = 8</strong> tổ hợp."
             },
             {
                 id: 12,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại kiểu gene ở đời con",
-                question: "Trong phép lai <strong>P: AaBb × AaBb</strong> (các gene phân ly độc lập), đời con F<sub>1</sub> thu được tối đa bao nhiêu loại kiểu gene?",
+                q: "Trong phép lai <strong>P: AaBb × AaBb</strong> (các gene phân ly độc lập), đời con F<sub>1</sub> thu được tối đa bao nhiêu loại kiểu gene?",
                 options: [
                     "9 loại kiểu gene.",
                     "4 loại kiểu gene.",
                     "16 loại kiểu gene.",
                     "6 loại kiểu gene."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp gene phân ly độc lập:<br>• <strong>Aa × Aa</strong> → tạo ra <strong>3 loại kiểu gene</strong> (AA, Aa, aa).<br>• <strong>Bb × Bb</strong> → tạo ra <strong>3 loại kiểu gene</strong> (BB, Bb, bb).<br>→ Tổng số loại kiểu gene ở F<sub>1</sub> = <strong>3 × 3 = 9</strong> loại."
+                ans: 0,
+                exp: "Tách riêng từng cặp gene phân ly độc lập:<br>• <strong>Aa × Aa</strong> → tạo ra <strong>3 loại kiểu gene</strong> (AA, Aa, aa).<br>• <strong>Bb × Bb</strong> → tạo ra <strong>3 loại kiểu gene</strong> (BB, Bb, bb).<br>→ Tổng số loại kiểu gene ở F<sub>1</sub> = <strong>3 × 3 = 9</strong> loại."
             },
             {
                 id: 13,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại kiểu gene ở đời con",
-                question: "Cho phép lai <strong>P: AaBb × Aabb</strong> (các gene phân ly độc lập). Số loại kiểu gene xuất hiện ở đời con là bao nhiêu?",
+                q: "Cho phép lai <strong>P: AaBb × Aabb</strong> (các gene phân ly độc lập). Số loại kiểu gene xuất hiện ở đời con là bao nhiêu?",
                 options: [
                     "6 loại kiểu gene.",
                     "8 loại kiểu gene.",
                     "9 loại kiểu gene.",
                     "4 loại kiểu gene."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp gene:<br>• <strong>Aa × Aa</strong> → cho <strong>3 loại kiểu gene</strong> (AA, Aa, aa).<br>• <strong>Bb × bb</strong> → cho <strong>2 loại kiểu gene</strong> (Bb, bb).<br>→ Số loại kiểu gene ở đời con = <strong>3 × 2 = 6</strong> loại."
+                ans: 0,
+                exp: "Tách riêng từng cặp gene:<br>• <strong>Aa × Aa</strong> → cho <strong>3 loại kiểu gene</strong> (AA, Aa, aa).<br>• <strong>Bb × bb</strong> → cho <strong>2 loại kiểu gene</strong> (Bb, bb).<br>→ Số loại kiểu gene ở đời con = <strong>3 × 2 = 6</strong> loại."
             },
             {
                 id: 14,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại kiểu hình ở đời con",
-                question: "Ở đậu Hà Lan, A: hạt vàng trội hoàn toàn so với a: hạt xanh; B: hạt trơn trội hoàn toàn so với b: hạt nhăn (các gene phân ly độc lập). Phép lai <strong>P: AaBb × AaBb</strong> cho đời con có mấy loại kiểu hình?",
+                q: "Ở đậu Hà Lan, A: hạt vàng trội hoàn toàn so với a: hạt xanh; B: hạt trơn trội hoàn toàn so với b: hạt nhăn (các gene phân ly độc lập). Phép lai <strong>P: AaBb × AaBb</strong> cho đời con có mấy loại kiểu hình?",
                 options: [
                     "4 loại kiểu hình (vàng trơn, vàng nhăn, xanh trơn, xanh nhăn).",
                     "2 loại kiểu hình (vàng trơn và xanh nhăn).",
                     "9 loại kiểu hình.",
                     "3 loại kiểu hình."
                 ],
-                correctIndex: 0,
-                explanation: "Tách từng cặp tính trạng:<br>• <strong>Aa × Aa</strong> → cho <strong>2 loại kiểu hình</strong> (hạt vàng, hạt xanh).<br>• <strong>Bb × Bb</strong> → cho <strong>2 loại kiểu hình</strong> (hạt trơn, hạt nhăn).<br>→ Số loại kiểu hình ở đời con = <strong>2 × 2 = 4</strong> loại kiểu hình."
+                ans: 0,
+                exp: "Tách từng cặp tính trạng:<br>• <strong>Aa × Aa</strong> → cho <strong>2 loại kiểu hình</strong> (hạt vàng, hạt xanh).<br>• <strong>Bb × Bb</strong> → cho <strong>2 loại kiểu hình</strong> (hạt trơn, hạt nhăn).<br>→ Số loại kiểu hình ở đời con = <strong>2 × 2 = 4</strong> loại kiểu hình."
             },
             {
                 id: 15,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm số loại kiểu hình ở đời con",
-                question: "Biết mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn và các gene phân ly độc lập. Phép lai <strong>P: AABb × AaBb</strong> cho đời con có bao nhiêu loại kiểu hình?",
+                q: "Biết mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn và các gene phân ly độc lập. Phép lai <strong>P: AABb × AaBb</strong> cho đời con có bao nhiêu loại kiểu hình?",
                 options: [
                     "2 loại kiểu hình.",
                     "4 loại kiểu hình.",
                     "6 loại kiểu hình.",
                     "1 loại kiểu hình."
                 ],
-                correctIndex: 0,
-                explanation: "Tách từng cặp gene:<br>• <strong>AA × Aa</strong> → 100% mang kiểu hình trội A- (<strong>1 loại kiểu hình</strong>).<br>• <strong>Bb × Bb</strong> → cho 3/4 trội B- : 1/4 lặn bb (<strong>2 loại kiểu hình</strong>).<br>→ Tổng số loại kiểu hình = <strong>1 × 2 = 2</strong> loại kiểu hình."
+                ans: 0,
+                exp: "Tách từng cặp gene:<br>• <strong>AA × Aa</strong> → 100% mang kiểu hình trội A- (<strong>1 loại kiểu hình</strong>).<br>• <strong>Bb × Bb</strong> → cho 3/4 trội B- : 1/4 lặn bb (<strong>2 loại kiểu hình</strong>).<br>→ Tổng số loại kiểu hình = <strong>1 × 2 = 2</strong> loại kiểu hình."
             },
             {
                 id: 16,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ kiểu hình ở đời con",
-                question: "Ở đậu Hà Lan, A quy định hạt vàng trội hoàn toàn so với a quy định hạt xanh; B quy định vỏ trơn trội hoàn toàn so với b quy định vỏ nhăn (phân ly độc lập). Phép lai <strong>P: AaBb × AaBb</strong> cho đời con F<sub>1</sub> có tỉ lệ phân ly kiểu hình là:",
+                q: "Ở đậu Hà Lan, A quy định hạt vàng trội hoàn toàn so với a quy định hạt xanh; B quy định vỏ trơn trội hoàn toàn so với b quy định vỏ nhăn (phân ly độc lập). Phép lai <strong>P: AaBb × AaBb</strong> cho đời con F<sub>1</sub> có tỉ lệ phân ly kiểu hình là:",
                 options: [
                     "9 vàng, trơn : 3 vàng, nhăn : 3 xanh, trơn : 1 xanh, nhăn.",
                     "1 vàng, trơn : 1 vàng, nhăn : 1 xanh, trơn : 1 xanh, nhăn.",
                     "3 vàng, trơn : 3 vàng, nhăn : 1 xanh, trơn : 1 xanh, nhăn.",
                     "9 vàng, trơn : 6 vàng, nhăn : 1 xanh, nhăn."
                 ],
-                correctIndex: 0,
-                explanation: "Ta nhân tỉ lệ kiểu hình của 2 cặp tính trạng phân ly độc lập:<br>(3 vàng : 1 xanh) × (3 trơn : 1 nhăn) = <strong>9 vàng, trơn : 3 vàng, nhăn : 3 xanh, trơn : 1 xanh, nhăn</strong> (tỉ lệ <strong>9 : 3 : 3 : 1</strong>)."
+                ans: 0,
+                exp: "Ta nhân tỉ lệ kiểu hình của 2 cặp tính trạng phân ly độc lập:<br>(3 vàng : 1 xanh) × (3 trơn : 1 nhăn) = <strong>9 vàng, trơn : 3 vàng, nhăn : 3 xanh, trơn : 1 xanh, nhăn</strong> (tỉ lệ <strong>9 : 3 : 3 : 1</strong>)."
             },
             {
                 id: 17,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ kiểu hình ở đời con",
-                question: "Biết các gene phân ly độc lập và trội hoàn toàn. Phép lai <strong>P: AaBb × Aabb</strong> cho đời con có tỉ lệ phân ly kiểu hình là:",
+                q: "Biết các gene phân ly độc lập và trội hoàn toàn. Phép lai <strong>P: AaBb × Aabb</strong> cho đời con có tỉ lệ phân ly kiểu hình là:",
                 options: [
                     "3 : 3 : 1 : 1.",
                     "9 : 3 : 3 : 1.",
                     "1 : 1 : 1 : 1.",
                     "3 : 1."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp tính trạng:<br>• <strong>Aa × Aa</strong> → cho tỉ lệ kiểu hình <strong>3 trội : 1 lặn</strong>.<br>• <strong>Bb × bb</strong> → cho tỉ lệ kiểu hình <strong>1 trội : 1 lặn</strong>.<br>→ Nhân 2 cặp lại: (3 : 1)(1 : 1) = <strong>3 : 3 : 1 : 1</strong>."
+                ans: 0,
+                exp: "Tách riêng từng cặp tính trạng:<br>• <strong>Aa × Aa</strong> → cho tỉ lệ kiểu hình <strong>3 trội : 1 lặn</strong>.<br>• <strong>Bb × bb</strong> → cho tỉ lệ kiểu hình <strong>1 trội : 1 lặn</strong>.<br>→ Nhân 2 cặp lại: (3 : 1)(1 : 1) = <strong>3 : 3 : 1 : 1</strong>."
             },
             {
                 id: 18,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ kiểu gene ở đời con",
-                question: "Thực hiện phép lai phân tích cá thể dị hợp 2 cặp gene phân ly độc lập <strong>P: AaBb × aabb</strong>. Tỉ lệ phân ly kiểu gene ở đời con F<sub>1</sub> là:",
+                q: "Thực hiện phép lai phân tích cá thể dị hợp 2 cặp gene phân ly độc lập <strong>P: AaBb × aabb</strong>. Tỉ lệ phân ly kiểu gene ở đời con F<sub>1</sub> là:",
                 options: [
                     "1 AaBb : 1 Aabb : 1 aaBb : 1 aabb.",
                     "9 AaBb : 3 Aabb : 3 aaBb : 1 aabb.",
                     "1 AABB : 2 AaBb : 1 aabb.",
                     "3 AaBb : 1 aabb."
                 ],
-                correctIndex: 0,
-                explanation: "Tách từng cặp gene:<br>• <strong>Aa × aa</strong> → 1 Aa : 1 aa.<br>• <strong>Bb × bb</strong> → 1 Bb : 1 bb.<br>→ Nhân 2 cặp lại: (1 Aa : 1 aa)(1 Bb : 1 bb) = <strong>1 AaBb : 1 Aabb : 1 aaBb : 1 aabb</strong> (tỉ lệ <strong>1 : 1 : 1 : 1</strong>)."
+                ans: 0,
+                exp: "Tách từng cặp gene:<br>• <strong>Aa × aa</strong> → 1 Aa : 1 aa.<br>• <strong>Bb × bb</strong> → 1 Bb : 1 bb.<br>→ Nhân 2 cặp lại: (1 Aa : 1 aa)(1 Bb : 1 bb) = <strong>1 AaBb : 1 Aabb : 1 aaBb : 1 aabb</strong> (tỉ lệ <strong>1 : 1 : 1 : 1</strong>)."
             },
             {
                 id: 19,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ một loại kiểu gene ở đời con",
-                question: "Cho phép lai <strong>P: AaBb × AaBb</strong> (các gene phân ly độc lập). Theo lý thuyết, tỉ lệ cá thể có kiểu gene <strong>Aabb</strong> ở đời con F<sub>1</sub> là bao nhiêu?",
+                q: "Cho phép lai <strong>P: AaBb × AaBb</strong> (các gene phân ly độc lập). Theo lý thuyết, tỉ lệ cá thể có kiểu gene <strong>Aabb</strong> ở đời con F<sub>1</sub> là bao nhiêu?",
                 options: [
                     "1/8 (12,5%).",
                     "1/16 (6,25%).",
                     "1/4 (25%).",
                     "3/16 (18,75%)."
                 ],
-                correctIndex: 0,
-                explanation: "Sử dụng quy tắc nhân xác suất từng cặp gene:<br>• Phép lai <strong>Aa × Aa</strong> → tỉ lệ kiểu gene <strong>Aa = 2/4 = 1/2</strong>.<br>• Phép lai <strong>Bb × Bb</strong> → tỉ lệ kiểu gene <strong>bb = 1/4</strong>.<br>→ Tỉ lệ kiểu gene <strong>Aabb</strong> = <strong>1/2 × 1/4 = 1/8</strong> (hay 2/16 = 12,5%)."
+                ans: 0,
+                exp: "Sử dụng quy tắc nhân xác suất từng cặp gene:<br>• Phép lai <strong>Aa × Aa</strong> → tỉ lệ kiểu gene <strong>Aa = 2/4 = 1/2</strong>.<br>• Phép lai <strong>Bb × Bb</strong> → tỉ lệ kiểu gene <strong>bb = 1/4</strong>.<br>→ Tỉ lệ kiểu gene <strong>Aabb</strong> = <strong>1/2 × 1/4 = 1/8</strong> (hay 2/16 = 12,5%)."
             },
             {
                 id: 20,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Biết & Hiểu",
                 type: "Tìm tỉ lệ một loại kiểu hình ở đời con",
-                question: "Biết các gene phân ly độc lập, mỗi gene quy định một tính trạng và trội hoàn toàn. Cho phép lai <strong>P: AaBbDd × aabbdd</strong>. Tỉ lệ kiểu hình mang cả 3 tính trạng lặn (<strong>aabbdd</strong>) ở đời con là:",
+                q: "Biết các gene phân ly độc lập, mỗi gene quy định một tính trạng và trội hoàn toàn. Cho phép lai <strong>P: AaBbDd × aabbdd</strong>. Tỉ lệ kiểu hình mang cả 3 tính trạng lặn (<strong>aabbdd</strong>) ở đời con là:",
                 options: [
                     "1/8.",
                     "1/16.",
                     "1/64.",
                     "1/4."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp gene và nhân xác suất:<br>• <strong>Aa × aa</strong> → tỉ lệ <strong>aa = 1/2</strong>.<br>• <strong>Bb × bb</strong> → tỉ lệ <strong>bb = 1/2</strong>.<br>• <strong>Dd × dd</strong> → tỉ lệ <strong>dd = 1/2</strong>.<br>→ Tỉ lệ kiểu hình lặn cả 3 tính trạng (aabbdd) = <strong>1/2 × 1/2 × 1/2 = 1/8</strong>."
+                ans: 0,
+                exp: "Tách riêng từng cặp gene và nhân xác suất:<br>• <strong>Aa × aa</strong> → tỉ lệ <strong>aa = 1/2</strong>.<br>• <strong>Bb × bb</strong> → tỉ lệ <strong>bb = 1/2</strong>.<br>• <strong>Dd × dd</strong> → tỉ lệ <strong>dd = 1/2</strong>.<br>→ Tỉ lệ kiểu hình lặn cả 3 tính trạng (aabbdd) = <strong>1/2 × 1/2 × 1/2 = 1/8</strong>."
             },
 
             // --- Mức độ Vận dụng thấp (Câu 21 -> 25) ---
             {
                 id: 21,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Vận dụng thấp",
                 type: "Bài toán ngược tìm kiểu gene P từ tỉ lệ kiểu hình F1",
-                question: "Ở đậu Hà Lan, allele A quy định hạt vàng trội hoàn toàn so với allele a quy định hạt xanh; allele B quy định hạt trơn trội hoàn toàn so với allele b quy định hạt nhăn. Hai cặp gene phân ly độc lập. Cho cây hạt vàng, trơn giao phấn với cây hạt vàng, nhăn, đời con F<sub>1</sub> thu được tỉ lệ kiểu hình: <strong>3 hạt vàng, trơn : 3 hạt vàng, nhăn : 1 hạt xanh, trơn : 1 hạt xanh, nhăn</strong>. Kiểu gene của phép lai P là:",
+                q: "Ở đậu Hà Lan, allele A quy định hạt vàng trội hoàn toàn so với allele a quy định hạt xanh; allele B quy định hạt trơn trội hoàn toàn so với allele b quy định hạt nhăn. Hai cặp gene phân ly độc lập. Cho cây hạt vàng, trơn giao phấn với cây hạt vàng, nhăn, đời con F<sub>1</sub> thu được tỉ lệ kiểu hình: <strong>3 hạt vàng, trơn : 3 hạt vàng, nhăn : 1 hạt xanh, trơn : 1 hạt xanh, nhăn</strong>. Kiểu gene của phép lai P là:",
                 options: [
                     "AaBb × Aabb.",
                     "AABb × Aabb.",
                     "AaBb × AAbb.",
                     "AaBB × Aabb."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp tính trạng ở đời con F<sub>1</sub>:<br>• <strong>Màu sắc hạt:</strong> (3 vàng + 3 vàng) : (1 xanh + 1 xanh) = 6 vàng : 2 xanh = <strong>3 vàng : 1 xanh</strong> → P dị hợp 1 cặp gene: <strong>Aa × Aa</strong>.<br>• <strong>Hình dạng hạt:</strong> (3 trơn + 1 trơn) : (3 nhăn + 1 nhăn) = 4 trơn : 4 nhăn = <strong>1 trơn : 1 nhăn</strong> → Phép lai phân tích: <strong>Bb × bb</strong>.<br>→ Tổ hợp 2 cặp gene lại, kiểu gene của P là: <strong>AaBb × Aabb</strong>."
+                ans: 0,
+                exp: "Tách riêng từng cặp tính trạng ở đời con F<sub>1</sub>:<br>• <strong>Màu sắc hạt:</strong> (3 vàng + 3 vàng) : (1 xanh + 1 xanh) = 6 vàng : 2 xanh = <strong>3 vàng : 1 xanh</strong> → P dị hợp 1 cặp gene: <strong>Aa × Aa</strong>.<br>• <strong>Hình dạng hạt:</strong> (3 trơn + 1 trơn) : (3 nhăn + 1 nhăn) = 4 trơn : 4 nhăn = <strong>1 trơn : 1 nhăn</strong> → Phép lai phân tích: <strong>Bb × bb</strong>.<br>→ Tổ hợp 2 cặp gene lại, kiểu gene của P là: <strong>AaBb × Aabb</strong>."
             },
             {
                 id: 22,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Vận dụng thấp",
                 type: "Xác suất sinh con mang ít nhất 1 tính trạng trội",
-                question: "Ở một loài thực vật, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp; allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng. Hai cặp gene nằm trên 2 cặp NST tương đồng khác nhau. Cho phép lai <strong>P: AaBb × Aabb</strong>. Theo lý thuyết, ở đời con F<sub>1</sub>, loại kiểu hình có <strong>ít nhất một tính trạng trội</strong> chiếm tỉ lệ bao nhiêu?",
+                q: "Ở một loài thực vật, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp; allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng. Hai cặp gene nằm trên 2 cặp NST tương đồng khác nhau. Cho phép lai <strong>P: AaBb × Aabb</strong>. Theo lý thuyết, ở đời con F<sub>1</sub>, loại kiểu hình có <strong>ít nhất một tính trạng trội</strong> chiếm tỉ lệ bao nhiêu?",
                 options: [
                     "7/8 (hoặc 87,5%).",
                     "3/8 (hoặc 37,5%).",
                     "1/8 (hoặc 12,5%).",
                     "5/8 (hoặc 62,5%)."
                 ],
-                correctIndex: 0,
-                explanation: "Áp dụng phương pháp phần bù:<br>• Tách từng cặp gene: <strong>Aa × Aa</strong> → tỉ lệ lặn <strong>aa = 1/4</strong>; <strong>Bb × bb</strong> → tỉ lệ lặn <strong>bb = 1/2</strong>.<br>• Tỉ lệ kiểu hình lặn cả 2 tính trạng (thân thấp, hoa trắng: <strong>aabb</strong>) = <strong>1/4 × 1/2 = 1/8</strong>.<br>→ Tỉ lệ kiểu hình có ít nhất 1 tính trạng trội = <strong>1 - 1/8 = 7/8</strong> (87,5%)."
+                ans: 0,
+                exp: "Áp dụng phương pháp phần bù:<br>• Tách từng cặp gene: <strong>Aa × Aa</strong> → tỉ lệ lặn <strong>aa = 1/4</strong>; <strong>Bb × bb</strong> → tỉ lệ lặn <strong>bb = 1/2</strong>.<br>• Tỉ lệ kiểu hình lặn cả 2 tính trạng (thân thấp, hoa trắng: <strong>aabb</strong>) = <strong>1/4 × 1/2 = 1/8</strong>.<br>→ Tỉ lệ kiểu hình có ít nhất 1 tính trạng trội = <strong>1 - 1/8 = 7/8</strong> (87,5%)."
             },
             {
                 id: 23,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Vận dụng thấp",
                 type: "Tìm tỉ lệ cá thể thuần chủng / đồng hợp tất cả cặp gene",
-                question: "Cho phép lai <strong>P: AaBbDd × AaBbdd</strong>, biết mỗi gene quy định một tính trạng, các gene phân ly độc lập và trội hoàn toàn. Theo lý thuyết, ở đời con F<sub>1</sub>, tỉ lệ cá thể có kiểu gene <strong>đồng hợp về tất cả các cặp gene</strong> là bao nhiêu?",
+                q: "Cho phép lai <strong>P: AaBbDd × AaBbdd</strong>, biết mỗi gene quy định một tính trạng, các gene phân ly độc lập và trội hoàn toàn. Theo lý thuyết, ở đời con F<sub>1</sub>, tỉ lệ cá thể có kiểu gene <strong>đồng hợp về tất cả các cặp gene</strong> là bao nhiêu?",
                 options: [
                     "1/8.",
                     "1/16.",
                     "1/4.",
                     "3/8."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp gene phân ly độc lập và tính tỉ lệ kiểu gene đồng hợp ở mỗi cặp:<br>• <strong>Aa × Aa</strong> → cho 1/4 AA : 2/4 Aa : 1/4 aa → tỉ lệ đồng hợp (AA + aa) = 1/4 + 1/4 = <strong>1/2</strong>.<br>• <strong>Bb × Bb</strong> → cho 1/4 BB : 2/4 Bb : 1/4 bb → tỉ lệ đồng hợp (BB + bb) = 1/4 + 1/4 = <strong>1/2</strong>.<br>• <strong>Dd × dd</strong> → cho 1/2 Dd : 1/2 dd → tỉ lệ đồng hợp (dd) = <strong>1/2</strong>.<br>→ Tỉ lệ cá thể đồng hợp về cả 3 cặp gene = <strong>1/2 × 1/2 × 1/2 = 1/8</strong>."
+                ans: 0,
+                exp: "Tách riêng từng cặp gene phân ly độc lập và tính tỉ lệ kiểu gene đồng hợp ở mỗi cặp:<br>• <strong>Aa × Aa</strong> → cho 1/4 AA : 2/4 Aa : 1/4 aa → tỉ lệ đồng hợp (AA + aa) = 1/4 + 1/4 = <strong>1/2</strong>.<br>• <strong>Bb × Bb</strong> → cho 1/4 BB : 2/4 Bb : 1/4 bb → tỉ lệ đồng hợp (BB + bb) = 1/4 + 1/4 = <strong>1/2</strong>.<br>• <strong>Dd × dd</strong> → cho 1/2 Dd : 1/2 dd → tỉ lệ đồng hợp (dd) = <strong>1/2</strong>.<br>→ Tỉ lệ cá thể đồng hợp về cả 3 cặp gene = <strong>1/2 × 1/2 × 1/2 = 1/8</strong>."
             },
             {
                 id: 24,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Vận dụng thấp",
                 type: "Xác suất có điều kiện trong nhóm kiểu hình trội",
-                question: "Ở đậu Hà Lan, gene A quy định thân cao trội hoàn toàn so với gene a quy định thân thấp; gene B quy định hoa tím trội hoàn toàn so với gene b quy định hoa trắng. Hai cặp gene phân ly độc lập. Cho cây thân cao, hoa tím dị hợp hai cặp gene (<strong>AaBb</strong>) tự thụ phấn thu được F<sub>1</sub>. Lấy ngẫu nhiên <strong>1 cây thân cao, hoa tím ở F<sub>1</sub></strong>, xác suất thu được cây thuần chủng là bao nhiêu?",
+                q: "Ở đậu Hà Lan, gene A quy định thân cao trội hoàn toàn so với gene a quy định thân thấp; gene B quy định hoa tím trội hoàn toàn so với gene b quy định hoa trắng. Hai cặp gene phân ly độc lập. Cho cây thân cao, hoa tím dị hợp hai cặp gene (<strong>AaBb</strong>) tự thụ phấn thu được F<sub>1</sub>. Lấy ngẫu nhiên <strong>1 cây thân cao, hoa tím ở F<sub>1</sub></strong>, xác suất thu được cây thuần chủng là bao nhiêu?",
                 options: [
                     "1/9.",
                     "1/16.",
                     "4/9.",
                     "1/4."
                 ],
-                correctIndex: 0,
-                explanation: "Tính xác suất có điều kiện trong phạm vi nhóm kiểu hình thân cao, hoa tím (<strong>A-B-</strong>):<br>• Trong toàn bộ đời con F<sub>1</sub> (16 tổ hợp), cây thân cao, hoa tím (<strong>A-B-</strong>) chiếm tỉ lệ <strong>3/4 × 3/4 = 9/16</strong>.<br>• Cây thân cao, hoa tím thuần chủng (<strong>AABB</strong>) chiếm tỉ lệ <strong>1/4 × 1/4 = 1/16</strong>.<br>→ Xác suất lấy được cây thuần chủng trong số các cây thân cao, hoa tím ở F<sub>1</sub> = <strong>(1/16) : (9/16) = 1/9</strong>."
+                ans: 0,
+                exp: "Tính xác suất có điều kiện trong phạm vi nhóm kiểu hình thân cao, hoa tím (<strong>A-B-</strong>):<br>• Trong toàn bộ đời con F<sub>1</sub> (16 tổ hợp), cây thân cao, hoa tím (<strong>A-B-</strong>) chiếm tỉ lệ <strong>3/4 × 3/4 = 9/16</strong>.<br>• Cây thân cao, hoa tím thuần chủng (<strong>AABB</strong>) chiếm tỉ lệ <strong>1/4 × 1/4 = 1/16</strong>.<br>→ Xác suất lấy được cây thuần chủng trong số các cây thân cao, hoa tím ở F<sub>1</sub> = <strong>(1/16) : (9/16) = 1/9</strong>."
             },
             {
                 id: 25,
                 part: 2,
-                partName: "Quy luật phân ly độc lập",
+                law: "Quy luật phân ly độc lập",
                 level: "Vận dụng thấp",
                 type: "Tìm tỉ lệ kiểu hình mang 2 tính trạng trội, 1 tính trạng lặn",
-                question: "Ở một loài thực vật, mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn và các gene phân ly độc lập. Cho phép lai <strong>P: AaBbDd × AabbDd</strong>. Theo lý thuyết, ở đời con F<sub>1</sub>, loại cá thể có kiểu hình mang <strong>2 tính trạng trội và 1 tính trạng lặn</strong> chiếm tỉ lệ bao nhiêu?",
+                q: "Ở một loài thực vật, mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn và các gene phân ly độc lập. Cho phép lai <strong>P: AaBbDd × AabbDd</strong>. Theo lý thuyết, ở đời con F<sub>1</sub>, loại cá thể có kiểu hình mang <strong>2 tính trạng trội và 1 tính trạng lặn</strong> chiếm tỉ lệ bao nhiêu?",
                 options: [
                     "15/32.",
                     "9/32.",
                     "3/8.",
                     "1/4."
                 ],
-                correctIndex: 0,
-                explanation: "Tách riêng từng cặp gene phân ly độc lập:<br>• <strong>Aa × Aa</strong> → <strong>3/4 A- : 1/4 aa</strong>.<br>• <strong>Bb × bb</strong> → <strong>1/2 B- : 1/2 bb</strong>.<br>• <strong>Dd × Dd</strong> → <strong>3/4 D- : 1/4 dd</strong>.<br>Kiểu hình mang 2 tính trạng trội và 1 tính trạng lặn gồm 3 trường hợp:<br>• Trường hợp 1 (<strong>A-B-dd</strong>) = 3/4 × 1/2 × 1/4 = <strong>3/32</strong>.<br>• Trường hợp 2 (<strong>A-bbD-</strong>) = 3/4 × 1/2 × 3/4 = <strong>9/32</strong>.<br>• Trường hợp 3 (<strong>aaB-D-</strong>) = 1/4 × 1/2 × 3/4 = <strong>3/32</strong>.<br>→ Tổng tỉ lệ = <strong>3/32 + 9/32 + 3/32 = 15/32</strong>."
+                ans: 0,
+                exp: "Tách riêng từng cặp gene phân ly độc lập:<br>• <strong>Aa × Aa</strong> → <strong>3/4 A- : 1/4 aa</strong>.<br>• <strong>Bb × bb</strong> → <strong>1/2 B- : 1/2 bb</strong>.<br>• <strong>Dd × Dd</strong> → <strong>3/4 D- : 1/4 dd</strong>.<br>Kiểu hình mang 2 tính trạng trội và 1 tính trạng lặn gồm 3 trường hợp:<br>• Trường hợp 1 (<strong>A-B-dd</strong>) = 3/4 × 1/2 × 1/4 = <strong>3/32</strong>.<br>• Trường hợp 2 (<strong>A-bbD-</strong>) = 3/4 × 1/2 × 3/4 = <strong>9/32</strong>.<br>• Trường hợp 3 (<strong>aaB-D-</strong>) = 1/4 × 1/2 × 3/4 = <strong>3/32</strong>.<br>→ Tổng tỉ lệ = <strong>3/32 + 9/32 + 3/32 = 15/32</strong>."
             }
         ];
 
@@ -1038,133 +1131,40 @@
             "Ối giời ơi, bẫy đề bài hơi gắt! Xem ngay lời giải để không bao giờ sập bẫy nữa!"
         ];
 
-        // State Variables
+        // ==================== APPLICATION STATE ====================
+        const STORAGE_KEY = 'mendel_student_records_v3';
+        let memoryRecordsBackup = []; // Fallback in-memory registry if localStorage is blocked by sandbox
+        let selectedClassOption = ''; // '12A4' | '12A5' | 'OTHER' | ''
         let sfxEnabled = true;
         let mcEnabled = true;
+        let audioCtx = null;
+        let vietnameseMaleVoice = null;
+
         let currentQuestions = [];
         let currentIndex = 0;
-        let score = 0;
-        let userAnswers = []; // { question, selectedIndex, isCorrect }
+        let userAnswers = []; // Array of { selectedIndex: number | null, isCorrect: boolean }
         let timerInterval = null;
         let elapsedSeconds = 0;
         let lastMCQuote = "";
-        let vietnameseMaleVoice = null;
         let currentQuizModeType = 'all'; // 'all' | 'wrong'
+        let activeStudent = { name: '', className: '' };
 
-        // Audio Context for Web Audio API
-        // Class Select Handler (12A4, 12A5 or Custom)
-        function handleClassSelect() {
-            const sel = document.getElementById('class-select').value;
-            const inp = document.getElementById('student-class');
-            if (sel === 'custom') {
-                inp.readOnly = false;
-                inp.value = '';
-                inp.placeholder = 'Nhập tên lớp (VD: 12A1)...';
-                inp.classList.remove('bg-slate-100');
-                inp.classList.add('bg-white');
-                inp.focus();
-            } else if (sel === '') {
-                inp.readOnly = true;
-                inp.value = '';
-                inp.placeholder = 'Chọn hoặc nhập lớp...';
-                inp.classList.add('bg-slate-100');
-                inp.classList.remove('bg-white');
-            } else {
-                inp.readOnly = true;
-                inp.value = sel;
-                inp.classList.add('bg-slate-100');
-                inp.classList.remove('bg-white');
-            }
-        }
-
-        // Shuffle Helper (Fisher-Yates)
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        // Always Shuffle Questions & Options (Mandatory Anti-Cheating Shuffle Mode)
-        function buildShuffledQuizQuestions(sourceList) {
-            let list = sourceList.map(q => ({
-                ...q,
-                options: [...q.options]
-            }));
-
-            list = shuffleArray(list);
-            list = list.map(q => {
-                const correctText = q.options[q.correctIndex];
-                const shuffledOpts = shuffleArray(q.options);
-                const newCorrectIdx = shuffledOpts.indexOf(correctText);
-                return {
-                    ...q,
-                    options: shuffledOpts,
-                    correctIndex: newCorrectIdx
-                };
-            });
-            return list;
-        }
-
-        // Start Quiz (Enforces Student Name & Class + Mandatory Shuffle Mode)
-        function startQuiz(type) {
-            const nameInput = document.getElementById('student-name').value.trim();
-            const classSelectVal = document.getElementById('class-select').value;
-            const classInput = document.getElementById('student-class').value.trim();
-
-            if (!nameInput || nameInput.length < 2) {
-                showToast("⚠️ Vui lòng nhập đầy đủ Họ và tên học sinh trước khi vào thi!");
-                document.getElementById('student-name').focus();
-                return;
-            }
-            if (!classSelectVal || !classInput) {
-                showToast("⚠️ Vui lòng chọn Lớp (12A4, 12A5 hoặc Khác) trước khi bắt đầu!");
-                if (classSelectVal === 'custom') {
-                    document.getElementById('student-class').focus();
-                } else {
-                    document.getElementById('class-select').focus();
+        // ==================== SAFE AUDIO & SPEECH WRAPPERS ====================
+        function initAudio() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
                 }
-                return;
-            }
-
-            initAudio();
-            currentQuizModeType = type;
-
-            if (type === 'wrong') {
-                const wrongOriginalQuestions = userAnswers
-                    .filter(item => !item.isCorrect)
-                    .map(item => QUESTION_BANK.find(q => q.id === item.question.id));
-                if (wrongOriginalQuestions.length === 0) return;
-                currentQuestions = buildShuffledQuizQuestions(wrongOriginalQuestions);
-            } else {
-                currentQuestions = buildShuffledQuizQuestions(QUESTION_BANK);
-            }
-
-            currentIndex = 0;
-            score = 0;
-            userAnswers = [];
-            elapsedSeconds = 0;
-
-            document.getElementById('student-badge').textContent = `${nameInput} • Lớp ${classInput}`;
-            document.getElementById('live-score').textContent = `0 điểm`;
-            document.getElementById('live-timer').textContent = `00:00`;
-
-            // Switch Screens
-            document.getElementById('screen-start').classList.add('hidden');
-            document.getElementById('screen-summary').classList.add('hidden');
-            document.getElementById('screen-quiz').classList.remove('hidden');
-
-            startTimer();
-            renderQuestion();
-
-            if (mcEnabled) {
-                speakMC(`Chào mừng ${nameInput} lớp ${classInput} bước vào đề thi xáo trộn 25 câu di truyền Mendel! Chúc em đạt điểm cao nhất!`);
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            } catch (e) {
+                // Ignore AudioContext restriction in strict sandbox
             }
         }
 
-        // Sound Effects: Ting (Correct) & Buzzer (Wrong) & Fanfare
         function playSoundEffect(type) {
             if (!sfxEnabled) return;
             try {
@@ -1173,7 +1173,6 @@
 
                 const now = audioCtx.currentTime;
                 if (type === 'correct') {
-                    // Pleasant ascending chime (C5 -> E5 -> G5)
                     const freqs = [523.25, 659.25, 783.99];
                     freqs.forEach((f, idx) => {
                         const osc = audioCtx.createOscillator();
@@ -1188,7 +1187,6 @@
                         osc.stop(now + idx * 0.08 + 0.36);
                     });
                 } else if (type === 'wrong') {
-                    // Gentle low buzzer
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = 'sawtooth';
@@ -1216,45 +1214,51 @@
                     });
                 }
             } catch (e) {
-                console.warn("Audio play skipped:", e);
+                // Safe fallback
             }
         }
 
-        // Load Vietnamese Male Voice if available
         function loadVoices() {
-            if (!('speechSynthesis' in window)) return;
-            const voices = window.speechSynthesis.getVoices();
-            const viVoices = voices.filter(v => v.lang.toLowerCase().includes('vi'));
-            if (viVoices.length > 0) {
-                // Prioritize male voice names (Nam, An, Minh, Google Tiếng Việt)
-                const maleCandidate = viVoices.find(v =>
-                    /nam|minh|an|male/i.test(v.name)
-                );
-                vietnameseMaleVoice = maleCandidate || viVoices[0];
-            }
+            try {
+                if (!('speechSynthesis' in window)) return;
+                const voices = window.speechSynthesis.getVoices();
+                const viVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes('vi'));
+                if (viVoices.length > 0) {
+                    const maleCandidate = viVoices.find(v => /nam|minh|an|male/i.test(v.name));
+                    vietnameseMaleVoice = maleCandidate || viVoices[0];
+                }
+            } catch (e) {}
         }
 
-        if ('speechSynthesis' in window) {
-            loadVoices();
-            window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
+        try {
+            if ('speechSynthesis' in window) {
+                loadVoices();
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        } catch (e) {}
 
         function speakMC(text) {
-            if (!mcEnabled || !('speechSynthesis' in window)) return;
+            if (!mcEnabled) return;
             try {
+                if (!('speechSynthesis' in window)) return;
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'vi-VN';
                 if (vietnameseMaleVoice) {
                     utterance.voice = vietnameseMaleVoice;
                 }
-                // Warm, slightly deep and lively pitch & rate
                 utterance.pitch = 0.92;
                 utterance.rate = 1.06;
                 window.speechSynthesis.speak(utterance);
-            } catch (e) {
-                console.warn("Speech synthesis unavailable:", e);
-            }
+            } catch (e) {}
+        }
+
+        function stopSpeechSafe() {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (e) {}
         }
 
         function replayMCComment() {
@@ -1288,16 +1292,17 @@
                 showToast("Đã bật MC giọng nam cổ vũ");
             } else {
                 icon.className = 'fa-solid fa-microphone-slash text-slate-300';
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                stopSpeechSafe();
                 showToast("Đã tắt giọng đọc MC");
             }
         }
 
-        // Toast Helper
+        // ==================== TOAST HELPER ====================
         let toastTimeout = null;
         function showToast(message) {
             const box = document.getElementById('toast-box');
             const txt = document.getElementById('toast-text');
+            if (!box || !txt) return;
             txt.textContent = message;
             box.classList.remove('hidden');
             clearTimeout(toastTimeout);
@@ -1306,19 +1311,51 @@
             }, 2600);
         }
 
-        // Class Select Handler
-        function handleClassSelect() {
-            const sel = document.getElementById('class-select').value;
-            const inp = document.getElementById('student-class');
-            if (sel === 'custom') {
-                inp.value = '';
-                inp.focus();
+        // ==================== FORM & CLASS SELECTION ====================
+        function selectClassPill(option) {
+            selectedClassOption = option;
+            clearFormError('class');
+
+            const pills = ['12A4', '12A5', 'OTHER'];
+            pills.forEach(p => {
+                const btn = document.getElementById(`pill-${p}`);
+                if (!btn) return;
+                if (p === option) {
+                    btn.className = 'class-pill py-3 px-3 rounded-xl border-2 border-teal-600 bg-teal-600 text-white font-bold text-sm shadow-sm transition';
+                } else {
+                    btn.className = 'class-pill py-3 px-3 rounded-xl border-2 border-slate-300 bg-white hover:border-teal-500 font-bold text-sm text-slate-700 transition';
+                }
+            });
+
+            const customBox = document.getElementById('custom-class-box');
+            const customInput = document.getElementById('custom-class-input');
+            if (option === 'OTHER') {
+                customBox.classList.remove('hidden');
+                customInput.focus();
             } else {
-                inp.value = sel;
+                customBox.classList.add('hidden');
             }
         }
 
-        // Shuffle Helper (Fisher-Yates)
+        function clearFormError(field) {
+            if (field === 'name') {
+                document.getElementById('error-name').classList.add('hidden');
+                document.getElementById('student-name').classList.remove('border-rose-500');
+            } else if (field === 'class') {
+                document.getElementById('error-class').classList.add('hidden');
+            }
+        }
+
+        function getResolvedClassName() {
+            if (selectedClassOption === '12A4') return '12A4';
+            if (selectedClassOption === '12A5') return '12A5';
+            if (selectedClassOption === 'OTHER') {
+                return document.getElementById('custom-class-input').value.trim().toUpperCase();
+            }
+            return '';
+        }
+
+        // ==================== SHUFFLE & QUIZ START ====================
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -1328,85 +1365,103 @@
             return copy;
         }
 
-        // Prepare Questions (Standard or Shuffled)
-        function buildQuizQuestions(mode, sourceList) {
-            let list = sourceList.map(q => ({
+        function buildShuffledQuizQuestions(sourceList) {
+            const shuffledQs = shuffleArray(sourceList.map(q => ({
                 ...q,
                 options: [...q.options]
-            }));
+            })));
 
-            if (mode === 'shuffle') {
-                list = shuffleArray(list);
-                list = list.map(q => {
-                    const correctText = q.options[q.correctIndex];
-                    const shuffledOpts = shuffleArray(q.options);
-                    const newCorrectIdx = shuffledOpts.indexOf(correctText);
-                    return {
-                        ...q,
-                        options: shuffledOpts,
-                        correctIndex: newCorrectIdx
-                    };
-                });
-            }
-            return list;
+            return shuffledQs.map(q => {
+                const correctText = q.options[q.ans];
+                const shuffledOpts = shuffleArray(q.options);
+                const newAnsIdx = shuffledOpts.indexOf(correctText);
+                return {
+                    ...q,
+                    options: shuffledOpts,
+                    ans: newAnsIdx
+                };
+            });
         }
 
-        // Start Quiz
-        function startQuiz(type) {
-            const nameInput = document.getElementById('student-name').value.trim();
-            const classInput = document.getElementById('student-class').value.trim();
+        function startQuiz(type = 'all') {
+            const nameInputEl = document.getElementById('student-name');
+            const nameVal = nameInputEl ? nameInputEl.value.trim() : '';
+            const classVal = getResolvedClassName();
 
-            if (!nameInput) {
-                showToast("Vui lòng nhập Họ và tên học sinh trước khi bắt đầu!");
-                document.getElementById('student-name').focus();
+            // Validate Student Name
+            if (!nameVal || nameVal.length < 2) {
+                document.getElementById('error-name').classList.remove('hidden');
+                nameInputEl.classList.add('border-rose-500');
+                nameInputEl.focus();
+                showToast("⚠️ Vui lòng nhập Họ và tên học sinh trước khi vào thi!");
                 return;
             }
-            if (!classInput) {
-                showToast("Vui lòng chọn hoặc nhập Lớp học!");
-                document.getElementById('student-class').focus();
+
+            // Validate Student Class
+            if (!selectedClassOption) {
+                document.getElementById('error-class-text').textContent = "Vui lòng chọn lớp (12A4, 12A5 hoặc Khác)!";
+                document.getElementById('error-class').classList.remove('hidden');
+                showToast("⚠️ Vui lòng chọn lớp học của em!");
+                return;
+            }
+            if (selectedClassOption === 'OTHER' && !classVal) {
+                document.getElementById('error-class-text').textContent = "Vui lòng nhập tên lớp của em vào ô bên trên!";
+                document.getElementById('error-class').classList.remove('hidden');
+                document.getElementById('custom-class-input').focus();
+                showToast("⚠️ Vui lòng nhập tên lớp của em!");
                 return;
             }
 
-            initAudio();
-            const mode = document.querySelector('input[name="quiz-mode"]:checked').value;
+            // IMMEDIATELY SWITCH SCREENS FIRST (Never blocked by audio/storage)
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-summary').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (type === 'wrong') {
-                const wrongOriginalQuestions = userAnswers
-                    .filter(item => !item.isCorrect)
-                    .map(item => QUESTION_BANK.find(q => q.id === item.question.id));
-                if (wrongOriginalQuestions.length === 0) return;
-                currentQuestions = buildQuizQuestions(mode, wrongOriginalQuestions);
+            // Setup Quiz Data
+            currentQuizModeType = type || 'all';
+            activeStudent = { name: nameVal, className: classVal };
+
+            if (currentQuizModeType === 'wrong') {
+                const wrongOriginals = [];
+                currentQuestions.forEach((q, idx) => {
+                    const ansObj = userAnswers[idx];
+                    if (!ansObj || !ansObj.isCorrect) {
+                        const orig = QUESTION_BANK.find(item => item.id === q.id);
+                        if (orig) wrongOriginals.push(orig);
+                    }
+                });
+                currentQuestions = wrongOriginals.length > 0
+                    ? buildShuffledQuizQuestions(wrongOriginals)
+                    : buildShuffledQuizQuestions(QUESTION_BANK);
             } else {
-                currentQuestions = buildQuizQuestions(mode, QUESTION_BANK);
+                currentQuestions = buildShuffledQuizQuestions(QUESTION_BANK);
             }
 
             currentIndex = 0;
-            score = 0;
-            userAnswers = [];
+            userAnswers = new Array(currentQuestions.length).fill(null);
             elapsedSeconds = 0;
 
-            document.getElementById('student-badge').textContent = `${nameInput} (${classInput})`;
-            document.getElementById('live-score').textContent = `0 điểm`;
+            document.getElementById('student-badge').textContent = `${activeStudent.name} • Lớp ${activeStudent.className}`;
+            document.getElementById('live-score').textContent = `0/${currentQuestions.length}`;
             document.getElementById('live-timer').textContent = `00:00`;
 
-            // Switch Screens
-            document.getElementById('screen-start').classList.add('hidden');
-            document.getElementById('screen-summary').classList.add('hidden');
-            document.getElementById('screen-quiz').classList.remove('hidden');
-
             startTimer();
+            renderQuestionNav();
             renderQuestion();
 
-            if (mcEnabled) {
-                speakMC(`Chào mừng ${nameInput} lớp ${classInput} đến với đấu trường di truyền Mendel! Chúc em làm bài thật xuất sắc!`);
-            }
+            // Safe audio & MC greeting after screen transition
+            initAudio();
+            speakMC(`Chào mừng ${activeStudent.name} lớp ${activeStudent.className} bước vào đề thi xáo trộn ${currentQuestions.length} câu di truyền Mendel! Chúc em đạt điểm cao nhất!`);
         }
 
+        // ==================== TIMER ====================
         function startTimer() {
             clearInterval(timerInterval);
             timerInterval = setInterval(() => {
                 elapsedSeconds++;
-                document.getElementById('live-timer').textContent = formatTime(elapsedSeconds);
+                const timerEl = document.getElementById('live-timer');
+                if (timerEl) timerEl.textContent = formatTime(elapsedSeconds);
             }, 1000);
         }
 
@@ -1416,33 +1471,76 @@
             return `${m}:${s}`;
         }
 
-        // Render Current Question
+        // ==================== RENDER QUESTION & NAVIGATION ====================
+        function getCorrectCount() {
+            return userAnswers.filter(a => a && a.isCorrect).length;
+        }
+
+        function getAnsweredCount() {
+            return userAnswers.filter(a => a !== null).length;
+        }
+
+        function renderQuestionNav() {
+            const grid = document.getElementById('question-nav-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            currentQuestions.forEach((q, idx) => {
+                const ansObj = userAnswers[idx];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+
+                let baseCls = 'h-8 rounded-lg font-display font-bold text-xs transition flex items-center justify-center border ';
+                if (idx === currentIndex) {
+                    baseCls += 'ring-2 ring-sky-500 ring-offset-1 ';
+                }
+
+                if (!ansObj) {
+                    baseCls += 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300';
+                } else if (ansObj.isCorrect) {
+                    baseCls += 'bg-emerald-500 text-white border-emerald-600';
+                } else {
+                    baseCls += 'bg-rose-500 text-white border-rose-600';
+                }
+
+                btn.className = baseCls;
+                btn.onclick = () => {
+                    stopSpeechSafe();
+                    currentIndex = idx;
+                    renderQuestion();
+                    renderQuestionNav();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
         function renderQuestion() {
             const q = currentQuestions[currentIndex];
             const total = currentQuestions.length;
+            const existingAnswer = userAnswers[currentIndex];
 
             document.getElementById('q-counter-badge').textContent = `Câu ${currentIndex + 1} / ${total}`;
+
             const partBadge = document.getElementById('q-part-badge');
-            partBadge.textContent = q.partName;
-            if (q.part === 1) {
-                partBadge.className = "px-2.5 py-1 rounded-xl bg-teal-100 text-teal-800 font-bold text-xs";
-            } else {
-                partBadge.className = "px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs";
-            }
+            partBadge.textContent = q.law;
+            partBadge.className = q.part === 1
+                ? "px-2.5 py-1 rounded-xl bg-teal-100 text-teal-800 font-bold text-xs"
+                : "px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs";
 
             const levelBadge = document.getElementById('q-level-badge');
             levelBadge.textContent = `Mức độ: ${q.level}`;
-            if (q.level === "Vận dụng thấp") {
-                levelBadge.className = "px-2.5 py-1 rounded-xl bg-purple-100 text-purple-800 font-extrabold text-xs border border-purple-300";
-            } else {
-                levelBadge.className = "px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-bold text-xs border border-sky-200";
-            }
+            levelBadge.className = q.level === "Vận dụng thấp"
+                ? "px-2.5 py-1 rounded-xl bg-purple-100 text-purple-800 font-extrabold text-xs border border-purple-300"
+                : "px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-bold text-xs border border-sky-200";
 
-            const pct = Math.round(((currentIndex) / total) * 100);
-            document.getElementById('progress-bar').style.width = `${Math.max(5, pct)}%`;
+            const answeredCount = getAnsweredCount();
+            const pct = Math.max(4, Math.round((answeredCount / total) * 100));
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('live-score').textContent = `${getCorrectCount()}/${total}`;
             document.getElementById('q-type-tag').innerHTML = `<i class="fa-solid fa-tag mr-1"></i> Dạng: ${q.type}`;
 
-            document.getElementById('question-text').innerHTML = `<span class="text-teal-700 font-extrabold mr-1.5">Câu ${currentIndex + 1}:</span> ${q.question}`;
+            document.getElementById('question-text').innerHTML = `<span class="text-teal-700 font-extrabold mr-1.5">Câu ${currentIndex + 1}:</span> ${q.q}`;
 
             const optionsContainer = document.getElementById('options-container');
             optionsContainer.innerHTML = '';
@@ -1451,80 +1549,73 @@
             q.options.forEach((optText, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-start gap-3 shadow-sm cursor-pointer';
-                btn.onclick = () => selectAnswer(idx);
-                btn.innerHTML = `
-                    <span class="opt-letter w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-display font-bold text-sm flex items-center justify-center shrink-0 transition">
-                        ${letters[idx]}
-                    </span>
-                    <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">
-                        ${optText}
-                    </span>
-                    <span class="opt-status text-lg shrink-0 pt-0.5 hidden"></span>
-                `;
+
+                if (!existingAnswer) {
+                    btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-start gap-3 shadow-sm cursor-pointer';
+                    btn.onclick = () => selectAnswer(idx);
+                    btn.innerHTML = `
+                        <span class="opt-letter w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-display font-bold text-sm flex items-center justify-center shrink-0 transition">
+                            ${letters[idx]}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">
+                            ${optText}
+                        </span>
+                        <span class="opt-status text-lg shrink-0 pt-0.5 hidden"></span>
+                    `;
+                } else {
+                    btn.disabled = true;
+                    const isCorrectOpt = idx === q.ans;
+                    const isChosenWrong = idx === existingAnswer.selectedIndex && !existingAnswer.isCorrect;
+
+                    if (isCorrectOpt) {
+                        btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3 shadow-sm';
+                        btn.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">${optText}</span>
+                            <span class="text-lg shrink-0 pt-0.5"><i class="fa-solid fa-circle-check text-emerald-600"></i></span>
+                        `;
+                    } else if (isChosenWrong) {
+                        btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3 shadow-sm';
+                        btn.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">${optText}</span>
+                            <span class="text-lg shrink-0 pt-0.5"><i class="fa-solid fa-circle-xmark text-rose-600"></i></span>
+                        `;
+                    } else {
+                        btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white opacity-60 flex items-start gap-3';
+                        btn.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-display font-bold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">${optText}</span>
+                        `;
+                    }
+                }
                 optionsContainer.appendChild(btn);
             });
 
-            // Hide feedback area
-            document.getElementById('feedback-area').classList.add('hidden');
-
-            // Update Next button label
-            const nextBtnText = document.getElementById('next-btn-text');
-            if (currentIndex === total - 1) {
-                nextBtnText.textContent = "Xem kết quả tổng kết";
+            // Show or Hide Feedback Area
+            const fbArea = document.getElementById('feedback-area');
+            if (existingAnswer) {
+                populateFeedbackUI(q, existingAnswer.isCorrect, existingAnswer.mcQuote);
+                fbArea.classList.remove('hidden');
             } else {
-                nextBtnText.textContent = "Câu tiếp theo";
+                fbArea.classList.add('hidden');
+            }
+
+            // Prev / Next Buttons
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = currentIndex === 0;
+                prevBtn.classList.toggle('opacity-40', currentIndex === 0);
+            }
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (nextBtnText) {
+                nextBtnText.textContent = currentIndex === total - 1
+                    ? "Nộp bài & Xem tổng kết"
+                    : "Câu tiếp theo";
             }
         }
 
-        // Handle Answer Selection
-        function selectAnswer(selectedIdx) {
-            const q = currentQuestions[currentIndex];
-            const isCorrect = selectedIdx === q.correctIndex;
-            const buttons = document.querySelectorAll('#options-container button');
-
-            // Lock all buttons
-            buttons.forEach((btn, idx) => {
-                btn.disabled = true;
-                btn.classList.remove('cursor-pointer');
-                const letterSpan = btn.querySelector('.opt-letter');
-                const statusSpan = btn.querySelector('.opt-status');
-
-                if (idx === q.correctIndex) {
-                    btn.classList.remove('border-slate-200', 'bg-white');
-                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
-                    letterSpan.className = 'opt-letter w-8 h-8 rounded-xl bg-emerald-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0';
-                    statusSpan.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
-                    statusSpan.classList.remove('hidden');
-                } else if (idx === selectedIdx && !isCorrect) {
-                    btn.classList.remove('border-slate-200', 'bg-white');
-                    btn.classList.add('border-rose-500', 'bg-rose-50');
-                    letterSpan.className = 'opt-letter w-8 h-8 rounded-xl bg-rose-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0';
-                    statusSpan.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
-                    statusSpan.classList.remove('hidden');
-                } else {
-                    btn.classList.add('opacity-60');
-                }
-            });
-
-            // Record Answer
-            userAnswers.push({
-                question: q,
-                selectedIndex: selectedIdx,
-                isCorrect: isCorrect
-            });
-
-            if (isCorrect) {
-                score++;
-                document.getElementById('live-score').textContent = `${score} điểm`;
-                playSoundEffect('correct');
-                lastMCQuote = MC_PRAISES[Math.floor(Math.random() * MC_PRAISES.length)];
-            } else {
-                playSoundEffect('wrong');
-                lastMCQuote = MC_ENCOURAGES[Math.floor(Math.random() * MC_ENCOURAGES.length)];
-            }
-
-            // Update MC Feedback UI
+        function populateFeedbackUI(q, isCorrect, quoteText) {
             const mcBanner = document.getElementById('mc-banner');
             const mcAvatar = document.getElementById('mc-avatar');
             const fbTitle = document.getElementById('feedback-title');
@@ -1534,7 +1625,7 @@
                 mcBanner.className = 'p-3.5 sm:p-4 rounded-2xl flex items-start gap-3 border border-emerald-300 bg-emerald-50/90 text-emerald-950';
                 mcAvatar.className = 'w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm';
                 mcAvatar.innerHTML = '<i class="fa-solid fa-face-laugh-beam"></i>';
-                fbTitle.textContent = "CHÍNH XÁC! (+1 ĐIỂM)";
+                fbTitle.textContent = "CHÍNH XÁC! (+1 CÂU ĐÚNG)";
                 fbTitle.className = "font-extrabold text-sm sm:text-base text-emerald-700";
             } else {
                 mcBanner.className = 'p-3.5 sm:p-4 rounded-2xl flex items-start gap-3 border border-rose-300 bg-rose-50/90 text-rose-950';
@@ -1544,44 +1635,76 @@
                 fbTitle.className = "font-extrabold text-sm sm:text-base text-rose-700";
             }
 
-            mcQuoteEl.textContent = `"${lastMCQuote}"`;
-            document.getElementById('explanation-text').innerHTML = q.explanation;
-
-            // Show Feedback & Explanation
-            const fbArea = document.getElementById('feedback-area');
-            fbArea.classList.remove('hidden');
-
-            // Update progress bar
-            const pct = Math.round(((currentIndex + 1) / currentQuestions.length) * 100);
-            document.getElementById('progress-bar').style.width = `${pct}%`;
-
-            // Speak MC comment
-            speakMC(lastMCQuote);
-
-            // Smooth scroll to feedback on mobile
-            setTimeout(() => {
-                fbArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 100);
+            mcQuoteEl.textContent = `"${quoteText}"`;
+            document.getElementById('explanation-text').innerHTML = q.exp;
         }
 
-        // Next Question or Finish
-        function nextQuestion() {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            if (currentIndex < currentQuestions.length - 1) {
-                currentIndex++;
-                renderQuestion();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+        function selectAnswer(selectedIdx) {
+            if (userAnswers[currentIndex] !== null) return;
+
+            const q = currentQuestions[currentIndex];
+            const isCorrect = selectedIdx === q.ans;
+            const quote = isCorrect
+                ? MC_PRAISES[Math.floor(Math.random() * MC_PRAISES.length)]
+                : MC_ENCOURAGES[Math.floor(Math.random() * MC_ENCOURAGES.length)];
+
+            lastMCQuote = quote;
+            userAnswers[currentIndex] = {
+                selectedIndex: selectedIdx,
+                isCorrect: isCorrect,
+                mcQuote: quote
+            };
+
+            if (isCorrect) {
+                playSoundEffect('correct');
             } else {
-                finishQuiz();
+                playSoundEffect('wrong');
+            }
+
+            renderQuestion();
+            renderQuestionNav();
+            speakMC(quote);
+
+            const fbArea = document.getElementById('feedback-area');
+            setTimeout(() => {
+                if (fbArea) fbArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 90);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                stopSpeechSafe();
+                currentIndex--;
+                renderQuestion();
+                renderQuestionNav();
             }
         }
 
-        // Early Submit Handlers
+        function nextQuestion() {
+            stopSpeechSafe();
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                renderQuestionNav();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                // Check if all questions are answered; if not, ask via modal
+                const unanswered = currentQuestions.length - getAnsweredCount();
+                if (unanswered > 0) {
+                    openSubmitConfirmModal();
+                } else {
+                    finishQuiz();
+                }
+            }
+        }
+
+        // ==================== EARLY SUBMIT MODAL ====================
         function openSubmitConfirmModal() {
-            const answeredCount = userAnswers.length;
+            const answered = getAnsweredCount();
             const total = currentQuestions.length;
+            const correct = getCorrectCount();
             document.getElementById('early-submit-progress-text').textContent =
-                `Bạn đã trả lời ${answeredCount}/${total} câu hỏi (Đang đúng ${score} câu).`;
+                `Bạn đã trả lời ${answered}/${total} câu hỏi (Đang đúng ${correct} câu).`;
             document.getElementById('modal-submit-early').classList.remove('hidden');
         }
 
@@ -1591,142 +1714,86 @@
 
         function confirmEarlySubmit() {
             closeSubmitConfirmModal();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            // Fill remaining unanswered questions as incorrect so stats are complete
-            const answeredIds = new Set(userAnswers.map(a => a.question.id));
-            currentQuestions.forEach(q => {
-                if (!answeredIds.has(q.id)) {
-                    userAnswers.push({
-                        question: q,
-                        selectedIndex: -1,
-                        isCorrect: false
-                    });
-                }
-            });
+            stopSpeechSafe();
             finishQuiz();
         }
 
-        // Finish Quiz & Show Summary
+        // ==================== FINISH QUIZ & SUMMARY ====================
         function finishQuiz() {
             clearInterval(timerInterval);
             playSoundEffect('finish');
 
             const total = currentQuestions.length;
-            const wrongCount = total - score;
-            const score10 = ((score / total) * 10).toFixed(1);
+            const correctCount = getCorrectCount();
+            const wrongCount = total - correctCount;
+            const score10 = ((correctCount / total) * 10).toFixed(1);
 
-            const studentName = document.getElementById('student-name').value.trim();
-            const studentClass = document.getElementById('student-class').value.trim().toUpperCase();
-
-            document.getElementById('sum-student-name').textContent = studentName;
-            document.getElementById('sum-student-class').textContent = `Lớp: ${studentClass} • Chế độ: Đề xáo trộn`;
+            document.getElementById('sum-student-name').textContent = activeStudent.name;
+            document.getElementById('sum-student-class').textContent = `Lớp: ${activeStudent.className} • Chế độ: Đề xáo trộn`;
             document.getElementById('sum-score-10').textContent = score10;
-            document.getElementById('sum-correct').textContent = `${score}/${total}`;
+            document.getElementById('sum-correct').textContent = `${correctCount}/${total}`;
             document.getElementById('sum-wrong').textContent = wrongCount;
             document.getElementById('sum-time').textContent = formatTime(elapsedSeconds);
 
-            // Rank Title
+            // Rank Badge
             const rankBadge = document.getElementById('rank-badge');
-            let rankText = "";
-            if (score10 >= 9.0) {
-                rankText = "👑 DANH HIỆU: TRUYỀN NHÂN XUẤT SẮC CỦA MENDEL";
+            const numScore = parseFloat(score10);
+            if (numScore >= 9.0) {
+                rankBadge.textContent = "👑 DANH HIỆU: TRUYỀN NHÂN XUẤT SẮC CỦA MENDEL";
                 rankBadge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm mb-3 border border-amber-300";
                 triggerConfetti();
-            } else if (score10 >= 7.0) {
-                rankText = "🌟 DANH HIỆU: CHUYÊN GIA PHÂN LY ĐỘC LẬP";
+            } else if (numScore >= 7.0) {
+                rankBadge.textContent = "🌟 DANH HIỆU: CHUYÊN GIA PHÂN LY ĐỘC LẬP";
                 rankBadge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 text-teal-800 font-extrabold text-xs sm:text-sm mb-3 border border-teal-300";
                 triggerConfetti();
-            } else if (score10 >= 5.0) {
-                rankText = "🌱 DANH HIỆU: NHÀ DI TRUYỀN HỌC TRIỂN VỌNG";
+            } else if (numScore >= 5.0) {
+                rankBadge.textContent = "🌱 DANH HIỆU: NHÀ DI TRUYỀN HỌC TRIỂN VỌNG";
                 rankBadge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs sm:text-sm mb-3 border border-sky-300";
             } else {
-                rankText = "💪 DANH HIỆU: CHIẾN BINH ĐANG TĂNG TỐC";
+                rankBadge.textContent = "💪 DANH HIỆU: CHIẾN BINH ĐANG TĂNG TỐC";
                 rankBadge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs sm:text-sm mb-3 border border-rose-300";
             }
-            rankBadge.textContent = rankText;
 
             // Breakdown by Part
-            const part1Ans = userAnswers.filter(a => a.question.part === 1);
-            const part1Correct = part1Ans.filter(a => a.isCorrect).length;
-            const part2Ans = userAnswers.filter(a => a.question.part === 2);
-            const part2Correct = part2Ans.filter(a => a.isCorrect).length;
+            let p1Total = 0, p1Correct = 0, p2Total = 0, p2Correct = 0;
+            currentQuestions.forEach((q, idx) => {
+                const ansObj = userAnswers[idx];
+                const isOk = ansObj && ansObj.isCorrect;
+                if (q.part === 1) {
+                    p1Total++;
+                    if (isOk) p1Correct++;
+                } else {
+                    p2Total++;
+                    if (isOk) p2Correct++;
+                }
+            });
 
-            document.getElementById('sum-part1-detail').textContent = part1Ans.length > 0
-                ? `Đúng ${part1Correct}/${part1Ans.length} câu`
-                : `Không có câu nào trong lượt này`;
-            document.getElementById('sum-part1-pct').textContent = part1Ans.length > 0
-                ? `${Math.round((part1Correct / part1Ans.length) * 100)}%`
-                : `-`;
+            document.getElementById('sum-part1-detail').textContent = p1Total > 0 ? `Đúng ${p1Correct}/${p1Total} câu` : `Không có câu nào`;
+            document.getElementById('sum-part1-pct').textContent = p1Total > 0 ? `${Math.round((p1Correct / p1Total) * 100)}%` : `-`;
+            document.getElementById('sum-part2-detail').textContent = p2Total > 0 ? `Đúng ${p2Correct}/${p2Total} câu` : `Không có câu nào`;
+            document.getElementById('sum-part2-pct').textContent = p2Total > 0 ? `${Math.round((p2Correct / p2Total) * 100)}%` : `-`;
 
-            document.getElementById('sum-part2-detail').textContent = part2Ans.length > 0
-                ? `Đúng ${part2Correct}/${part2Ans.length} câu`
-                : `Không có câu nào trong lượt này`;
-            document.getElementById('sum-part2-pct').textContent = part2Ans.length > 0
-                ? `${Math.round((part2Correct / part2Ans.length) * 100)}%`
-                : `-`;
-
-            // Retry Wrong Button & Review List
+            // Retry Wrong Button
             const retryBtn = document.getElementById('retry-wrong-btn');
-            const reviewSection = document.getElementById('wrong-review-section');
-            const reviewList = document.getElementById('wrong-review-list');
-            reviewList.innerHTML = '';
-
             if (wrongCount > 0) {
                 retryBtn.classList.remove('hidden');
                 document.getElementById('wrong-count-btn').textContent = wrongCount;
-                reviewSection.classList.remove('hidden');
-
-                const letters = ['A', 'B', 'C', 'D'];
-                userAnswers.filter(a => !a.isCorrect).forEach((item, idx) => {
-                    const q = item.question;
-                    const chosenText = item.selectedIndex >= 0
-                        ? `${letters[item.selectedIndex]}. ${q.options[item.selectedIndex]}`
-                        : `Chưa chọn đáp án (Nộp bài sớm)`;
-                    const card = document.createElement('div');
-                    card.className = 'p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2';
-                    card.innerHTML = `
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-rose-100 text-rose-800">
-                                    Câu gốc #${q.id} • ${q.partName}
-                                </span>
-                                <span class="text-xs font-bold px-2 py-0.5 rounded ${q.level === 'Vận dụng thấp' ? 'bg-purple-100 text-purple-800' : 'bg-sky-100 text-sky-800'}">
-                                    ${q.level}
-                                </span>
-                            </div>
-                            <span class="text-xs font-semibold text-slate-500">${q.type}</span>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900">${q.question}</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                            <div class="p-2.5 rounded-xl bg-rose-100/80 text-rose-900 font-semibold">
-                                <i class="fa-solid fa-xmark mr-1"></i> Bạn chọn: ${chosenText}
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-emerald-100/90 text-emerald-900 font-semibold">
-                                <i class="fa-solid fa-check mr-1"></i> Đáp án đúng: ${letters[q.correctIndex]}. ${q.options[q.correctIndex]}
-                            </div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-white border border-sky-200 text-xs text-slate-700 leading-relaxed">
-                            <strong class="text-sky-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Hướng dẫn giải:</strong> ${q.explanation}
-                        </div>
-                    `;
-                    reviewList.appendChild(card);
-                });
+                renderReviewList('wrong');
             } else {
                 retryBtn.classList.add('hidden');
-                reviewSection.classList.add('hidden');
+                renderReviewList('all');
             }
 
-            // Record student submission result into localStorage (for full 25-question shuffled exam)
+            // Save Submission Record (for full 25-question shuffled exam)
             if (currentQuizModeType === 'all') {
                 saveStudentRecord({
                     id: Date.now(),
-                    name: studentName,
-                    className: studentClass,
-                    correctCount: score,
+                    name: activeStudent.name,
+                    className: activeStudent.className,
+                    correctCount: correctCount,
                     totalCount: total,
                     score10: score10,
                     timeText: formatTime(elapsedSeconds),
-                    elapsedSeconds: elapsedSeconds,
                     submittedAt: new Date().toLocaleString('vi-VN', {
                         hour: '2-digit',
                         minute: '2-digit',
@@ -1736,122 +1803,137 @@
                         year: 'numeric'
                     })
                 });
-                showToast(`✅ Đã ghi nhận kết quả của ${studentName} (${studentClass}): ${score10} điểm!`);
+                showToast(`✅ Đã ghi nhận kết quả của ${activeStudent.name} (${activeStudent.className}): ${score10} điểm!`);
             }
 
             renderStudentRecords();
 
-            // Switch Screen
+            // Switch to Summary Screen
             document.getElementById('screen-quiz').classList.add('hidden');
             document.getElementById('screen-summary').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (mcEnabled) {
-                speakMC(`Chúc mừng ${studentName} đã hoàn thành bài luyện tập với số điểm ${score10} trên 10! Cùng xem lại kết quả nhé!`);
+            speakMC(`Chúc mừng ${activeStudent.name} đã hoàn thành bài luyện tập với số điểm ${score10} trên 10!`);
+        }
+
+        function renderReviewList(filterMode) {
+            const container = document.getElementById('review-list-container');
+            const titleEl = document.getElementById('review-section-title');
+            const btnWrong = document.getElementById('btn-filter-wrong');
+            const btnAll = document.getElementById('btn-filter-all');
+            if (!container) return;
+
+            if (filterMode === 'wrong') {
+                btnWrong.className = 'px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-xs shadow-xs transition';
+                btnAll.className = 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 transition';
+                titleEl.textContent = "Xem lại các câu làm sai / chưa trả lời";
+            } else {
+                btnAll.className = 'px-3 py-1.5 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-xs transition';
+                btnWrong.className = 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 transition';
+                titleEl.textContent = "Xem lại toàn bộ 25 câu hỏi đã thi";
+            }
+
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            let displayedCount = 0;
+
+            currentQuestions.forEach((q, idx) => {
+                const ansObj = userAnswers[idx];
+                const isCorrect = ansObj && ansObj.isCorrect;
+
+                if (filterMode === 'wrong' && isCorrect) return;
+                displayedCount++;
+
+                const chosenText = (ansObj && ansObj.selectedIndex !== null)
+                    ? `${letters[ansObj.selectedIndex]}. ${q.options[ansObj.selectedIndex]}`
+                    : `Chưa chọn đáp án`;
+
+                const card = document.createElement('div');
+                card.className = isCorrect
+                    ? 'p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2'
+                    : 'p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2';
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                Câu ${idx + 1} (Gốc #${q.id}) • ${q.law}
+                            </span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded ${q.level === 'Vận dụng thấp' ? 'bg-purple-100 text-purple-800' : 'bg-sky-100 text-sky-800'}">
+                                ${q.level}
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">${q.type}</span>
+                    </div>
+                    <div class="text-sm font-bold text-slate-900">${q.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl ${isCorrect ? 'bg-emerald-100/80 text-emerald-900' : 'bg-rose-100/80 text-rose-900'} font-semibold">
+                            <i class="fa-solid ${isCorrect ? 'fa-check' : 'fa-xmark'} mr-1"></i> Bạn chọn: ${chosenText}
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-100/90 text-emerald-900 font-semibold">
+                            <i class="fa-solid fa-check mr-1"></i> Đáp án đúng: ${letters[q.ans]}. ${q.options[q.ans]}
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-sky-200 text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-sky-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Hướng dẫn giải:</strong> ${q.exp}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (displayedCount === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-emerald-700 font-bold py-4">🎉 Tuyệt vời! Em không có câu nào làm sai!</p>`;
             }
         }
 
         function triggerConfetti() {
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 90,
-                    spread: 70,
-                    origin: { y: 0.6 }
-                });
-            }
+            try {
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                }
+            } catch (e) {}
         }
 
         function goHome() {
             clearInterval(timerInterval);
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            stopSpeechSafe();
             document.getElementById('screen-quiz').classList.add('hidden');
             document.getElementById('screen-summary').classList.add('hidden');
-            document.getElementById('screen-start').classList.remove('hidden');
+            document.getElementById('screen-home').classList.remove('hidden');
             renderStudentRecords();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // LocalStorage Student Results Registry Management
-        const STORAGE_KEY = 'mendel_student_records_v2';
-
+        // ==================== SAFE STUDENT RECORDS STORAGE ====================
         function getStudentRecords() {
             try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-            } catch (e) {
-                console.warn("LocalStorage read error:", e);
-                return [];
-            }
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        memoryRecordsBackup = parsed;
+                        return parsed;
+                    }
+                }
+            } catch (e) {}
+            return memoryRecordsBackup;
         }
 
         function saveStudentRecord(record) {
+            const current = getStudentRecords();
+            const updated = [record, ...current].slice(0, 250);
+            memoryRecordsBackup = updated;
             try {
-                const existing = getStudentRecords();
-                existing.unshift(record);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 200)));
-            } catch (e) {
-                console.warn("LocalStorage save error:", e);
-            }
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+            } catch (e) {}
         }
 
-        function renderStudentRecords() {
-            const allRecords = getStudentRecords();
-            const totalBadge = document.getElementById('records-total-badge');
-            if (totalBadge) {
-                totalBadge.textContent = `${allRecords.length} lượt nộp`;
-            }
-
-            const searchInput = document.getElementById('filter-search-name');
-            const classFilterSelect = document.getElementById('filter-class-select');
-            const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
-            const classFilter = classFilterSelect ? classFilterSelect.value : 'ALL';
-
-            const filtered = allRecords.filter(rec => {
-                const matchName = !keyword || rec.name.toLowerCase().includes(keyword);
-                let matchClass = true;
-                if (classFilter === '12A4') {
-                    matchClass = rec.className.toUpperCase() === '12A4';
-                } else if (classFilter === '12A5') {
-                    matchClass = rec.className.toUpperCase() === '12A5';
-                } else if (classFilter === 'OTHER') {
-                    const up = rec.className.toUpperCase();
-                    matchClass = up !== '12A4' && up !== '12A5';
-                }
-                return matchName && matchClass;
-            });
-
-            // Populate Home Table
-            const homeTbody = document.getElementById('records-tbody');
-            if (homeTbody) {
-                if (filtered.length === 0) {
-                    homeTbody.innerHTML = `
-                        <tr>
-                            <td colspan="7" class="py-6 px-4 text-center text-slate-400 text-xs sm:text-sm italic">
-                                ${allRecords.length === 0
-                                    ? 'Chưa có học sinh nào nộp bài. Hãy nhập Họ tên, Lớp và bắt đầu thi để ghi nhận kết quả!'
-                                    : 'Không tìm thấy kết quả học sinh phù hợp với bộ lọc hiện tại.'}
-                            </td>
-                        </tr>
-                    `;
-                } else {
-                    homeTbody.innerHTML = filtered.map((rec, idx) => buildRecordRowHtml(rec, idx + 1)).join('');
-                }
-            }
-
-            // Populate Summary Table (shows latest 15 submissions)
-            const summaryTbody = document.getElementById('summary-records-tbody');
-            if (summaryTbody) {
-                if (allRecords.length === 0) {
-                    summaryTbody.innerHTML = `
-                        <tr>
-                            <td colspan="7" class="py-5 px-4 text-center text-slate-400 text-xs italic">
-                                Chưa có dữ liệu nộp bài chính thức (25 câu).
-                            </td>
-                        </tr>
-                    `;
-                } else {
-                    summaryTbody.innerHTML = allRecords.slice(0, 15).map((rec, idx) => buildRecordRowHtml(rec, idx + 1)).join('');
-                }
-            }
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
         function buildRecordRowHtml(rec, stt) {
@@ -1878,24 +1960,87 @@
             `;
         }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+        function filterRecordsList(allRecords, keyword, classFilter) {
+            return allRecords.filter(rec => {
+                const matchName = !keyword || rec.name.toLowerCase().includes(keyword);
+                let matchClass = true;
+                const up = rec.className.toUpperCase();
+                if (classFilter === '12A4') matchClass = up === '12A4';
+                else if (classFilter === '12A5') matchClass = up === '12A5';
+                else if (classFilter === 'OTHER') matchClass = up !== '12A4' && up !== '12A5';
+                return matchName && matchClass;
+            });
         }
 
-        // Teacher Password Modal for Clearing Records
-        function openDeleteModal() {
+        function renderStudentRecords() {
             const allRecords = getStudentRecords();
-            if (allRecords.length === 0) {
+            const totalBadge = document.getElementById('records-total-badge');
+            const homeBtnCount = document.getElementById('home-records-count');
+            if (totalBadge) totalBadge.textContent = `${allRecords.length} lượt nộp`;
+            if (homeBtnCount) homeBtnCount.textContent = allRecords.length;
+
+            const searchEl = document.getElementById('filter-search-name');
+            const classEl = document.getElementById('filter-class-select');
+            const keyword = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            const classFilter = classEl ? classEl.value : 'ALL';
+
+            const filtered = filterRecordsList(allRecords, keyword, classFilter);
+            const homeTbody = document.getElementById('records-tbody');
+            if (homeTbody) {
+                if (filtered.length === 0) {
+                    homeTbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="py-6 px-4 text-center text-slate-400 text-xs sm:text-sm italic">
+                                ${allRecords.length === 0
+                                    ? 'Chưa có học sinh nào nộp bài. Hãy nhập Họ tên, chọn Lớp và bấm Bắt Đầu Làm Bài!'
+                                    : 'Không tìm thấy kết quả học sinh phù hợp với bộ lọc hiện tại.'}
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    homeTbody.innerHTML = filtered.map((rec, idx) => buildRecordRowHtml(rec, idx + 1)).join('');
+                }
+            }
+        }
+
+        // ==================== RECORDS MODAL & EXPORT ====================
+        function openRecordsModal() {
+            renderModalRecords();
+            document.getElementById('modal-records').classList.remove('hidden');
+        }
+
+        function closeRecordsModal() {
+            document.getElementById('modal-records').classList.add('hidden');
+        }
+
+        function renderModalRecords() {
+            const allRecords = getStudentRecords();
+            const keyword = document.getElementById('modal-search-name').value.trim().toLowerCase();
+            const classFilter = document.getElementById('modal-filter-class').value;
+            const filtered = filterRecordsList(allRecords, keyword, classFilter);
+            const tbody = document.getElementById('modal-records-tbody');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-6 px-4 text-center text-slate-400 text-xs sm:text-sm italic">
+                            Chưa có dữ liệu kết quả học sinh phù hợp.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = filtered.map((rec, idx) => buildRecordRowHtml(rec, idx + 1)).join('');
+            }
+        }
+
+        function openDeleteModal() {
+            if (getStudentRecords().length === 0) {
                 showToast("Bảng kết quả hiện đang trống!");
                 return;
             }
             document.getElementById('teacher-pwd-input').value = '';
             document.getElementById('modal-delete-records').classList.remove('hidden');
-            setTimeout(() => document.getElementById('teacher-pwd-input').focus(), 100);
+            setTimeout(() => document.getElementById('teacher-pwd-input').focus(), 80);
         }
 
         function closeDeleteModal() {
@@ -1909,20 +2054,22 @@
                 document.getElementById('teacher-pwd-input').focus();
                 return;
             }
-            localStorage.removeItem(STORAGE_KEY);
+            memoryRecordsBackup = [];
+            try {
+                window.localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
             closeDeleteModal();
             renderStudentRecords();
+            renderModalRecords();
             showToast("🗑️ Đã xóa toàn bộ dữ liệu kết quả học sinh!");
         }
 
-        // Export Student Records to CSV/Excel (UTF-8 BOM)
         function exportRecordsCSV() {
             const records = getStudentRecords();
             if (records.length === 0) {
                 showToast("Chưa có dữ liệu kết quả học sinh để xuất!");
                 return;
             }
-
             const headers = ['STT', 'Họ và tên học sinh', 'Lớp', 'Số câu đúng', 'Tổng số câu', 'Điểm thang 10', 'Thời gian làm bài', 'Ngày giờ nộp bài'];
             const rows = records.map((rec, idx) => [
                 idx + 1,
@@ -1945,18 +2092,15 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-
             showToast("📊 Đang tải xuống bảng điểm Excel/CSV!");
         }
 
-        // Export Student Records to Word (.doc) in Times New Roman
         function exportRecordsWord() {
             const records = getStudentRecords();
             if (records.length === 0) {
                 showToast("Chưa có dữ liệu kết quả học sinh để xuất!");
                 return;
             }
-
             const rowsHtml = records.map((rec, idx) => `
                 <tr>
                     <td style="border: 1px solid #000; padding: 5pt; text-align: center;">${idx + 1}</td>
@@ -1977,23 +2121,17 @@
                     <meta charset="utf-8">
                     <title>Bảng Ghi Nhận Kết Quả Học Sinh - Quy Luật Mendel</title>
                     <style>
-                        body {
-                            font-family: 'Times New Roman', Times, serif;
-                            font-size: 12pt;
-                            line-height: 1.4;
-                            color: #000000;
-                        }
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.4; color: #000000; }
                     </style>
                 </head>
                 <body>
                     <div style="text-align: center; margin-bottom: 14pt;">
-                        <p style="margin: 0; font-size: 12pt; font-weight: bold;">TRƯỜNG THPT VÕ THỊ SÁU • TỔ SINH HỌC</p>
+                        <p style="margin: 0; font-size: 12pt; font-weight: bold;">TRƯỜNG THPT VÕ THỊ SÁU • TỔ SINH - CÔNG NGHỆ</p>
                         <p style="margin: 2pt 0; font-size: 11pt; font-style: italic;">Giáo viên phụ trách: Thầy Trương Trung Can</p>
                         <hr style="width: 40%; border: 1px solid #000;">
                         <h2 style="margin: 8pt 0 4pt 0; font-size: 14pt; text-transform: uppercase;">BẢNG GHI NHẬN KẾT QUẢ LUYỆN TẬP: QUY LUẬT DI TRUYỀN MENDEL</h2>
                         <p style="margin: 0; font-size: 11pt;"><i>(Hình thức: Đề xáo trộn 25 câu hỏi trắc nghiệm khách quan)</i></p>
                     </div>
-
                     <table style="width: 100%; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 12pt;">
                         <thead>
                             <tr style="background-color: #f1f5f9;">
@@ -2006,9 +2144,7 @@
                                 <th style="border: 1px solid #000; padding: 6pt; text-align: center;">Ngày giờ nộp bài</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            ${rowsHtml}
-                        </tbody>
+                        <tbody>${rowsHtml}</tbody>
                     </table>
                 </body>
                 </html>
@@ -2023,11 +2159,9 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-
             showToast("📄 Đang tải xuống Bảng điểm Word (.doc) chuẩn Times New Roman!");
         }
 
-        // Export 25 Questions & Detailed Answers to Word (.doc) in Times New Roman
         function exportWordDoc() {
             const letters = ['A', 'B', 'C', 'D'];
             let questionsHtml = '';
@@ -2045,7 +2179,7 @@
 
                 questionsHtml += `
                     <p style="margin-bottom: 4pt; text-align: justify;">
-                        <b>Câu ${q.id}.</b> <i>[${q.level} – ${q.type}]</i> ${q.question}
+                        <b>Câu ${q.id}.</b> <i>[${q.level} – ${q.type}]</i> ${q.q}
                     </p>
                     <table style="width: 100%; border-collapse: collapse; margin-bottom: 8pt; font-family: 'Times New Roman', serif; font-size: 12pt;">
                         <tr>
@@ -2061,18 +2195,16 @@
 
                 explanationsHtml += `
                     <p style="margin-bottom: 6pt; text-align: justify;">
-                        <b>Câu ${q.id} (Chọn ${letters[q.correctIndex]}):</b> ${q.explanation}
+                        <b>Câu ${q.id} (Chọn ${letters[q.ans]}):</b> ${q.exp}
                     </p>
                 `;
             });
 
-            // Build 5-row x 5-column Answer Key Table (25 questions)
             for (let r = 0; r < 5; r++) {
                 let cells = '';
                 for (let c = 0; c < 5; c++) {
-                    const qIdx = r * 5 + c;
-                    const qObj = QUESTION_BANK[qIdx];
-                    cells += `<td style="border: 1px solid #000; padding: 5pt; text-align: center;"><b>Câu ${qObj.id}:</b> ${letters[qObj.correctIndex]}</td>`;
+                    const qObj = QUESTION_BANK[r * 5 + c];
+                    cells += `<td style="border: 1px solid #000; padding: 5pt; text-align: center;"><b>Câu ${qObj.id}:</b> ${letters[qObj.ans]}</td>`;
                 }
                 answerTableRows += `<tr>${cells}</tr>`;
             }
@@ -2085,41 +2217,30 @@
                     <meta charset="utf-8">
                     <title>Đề Luyện Tập Quy Luật Di Truyền Mendel</title>
                     <style>
-                        body {
-                            font-family: 'Times New Roman', Times, serif;
-                            font-size: 12pt;
-                            line-height: 1.4;
-                            color: #000000;
-                        }
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.4; color: #000000; }
                     </style>
                 </head>
                 <body>
                     <div style="text-align: center; margin-bottom: 14pt;">
-                        <p style="margin: 0; font-size: 12pt; font-weight: bold;">TRƯỜNG THPT VÕ THỊ SÁU • TỔ SINH HỌC</p>
+                        <p style="margin: 0; font-size: 12pt; font-weight: bold;">TRƯỜNG THPT VÕ THỊ SÁU • TỔ SINH - CÔNG NGHỆ</p>
                         <p style="margin: 2pt 0; font-size: 11pt; font-style: italic;">Biên soạn: Thầy Trương Trung Can</p>
                         <hr style="width: 40%; border: 1px solid #000;">
                         <h2 style="margin: 8pt 0 4pt 0; font-size: 15pt; text-transform: uppercase;">BÀI TẬP TRẮC NGHIỆM: QUY LUẬT DI TRUYỀN MENDEL (25 CÂU)</h2>
                         <p style="margin: 0; font-size: 12pt;"><i>(Mức độ Biết, Hiểu &amp; Vận dụng thấp – Chuẩn chương trình Sinh học 12 – Kết nối tri thức)</i></p>
                     </div>
-
                     ${questionsHtml}
-
                     <br clear="all" style="page-break-before: always;" />
                     <h3 style="text-align: center; font-size: 14pt; text-transform: uppercase; margin-bottom: 8pt;">BẢNG ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT</h3>
-
                     <table style="width: 100%; border-collapse: collapse; margin-bottom: 14pt; font-family: 'Times New Roman', serif; font-size: 12pt;">
                         ${answerTableRows}
                     </table>
-
                     <p style="font-weight: bold; font-size: 13pt; margin-bottom: 6pt;">HƯỚNG DẪN GIẢI CHI TIẾT TỪNG CÂU:</p>
                     ${explanationsHtml}
                 </body>
                 </html>
             `;
 
-            const blob = new Blob(['\ufeff', docContent], {
-                type: 'application/msword'
-            });
+            const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
@@ -2128,13 +2249,33 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-
-            showToast("Đang tải xuống file Word (.doc) chuẩn Times New Roman!");
+            showToast("📄 Đang tải xuống file Word (.doc) chuẩn Times New Roman!");
         }
 
-        // Initialize on page load
-        window.addEventListener('DOMContentLoaded', () => {
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
             renderStudentRecords();
+
+            const startBtn = document.getElementById('btn-start-quiz');
+            if (startBtn) {
+                startBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    startQuiz('all');
+                });
+            }
+
+            const nameInp = document.getElementById('student-name');
+            const customClassInp = document.getElementById('custom-class-input');
+            [nameInp, customClassInp].forEach(inp => {
+                if (inp) {
+                    inp.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            startQuiz('all');
+                        }
+                    });
+                }
+            });
         });
     </script>
 </body>
